@@ -2,8 +2,10 @@ export const PHYSICS_ATLAS_ARTIFACT_ID = "physics_atlas" as const;
 export const PHYSICS_ATLAS_SCHEMA_VERSION = "physics_atlas/v1" as const;
 
 export const PHYSICS_ATLAS_BLOCK_IDS = [
+  "relativity_history",
   "stellar_evolution",
   "astrochemistry_prebiotic",
+  "evolutionary_biophysics",
   "cosmic_distance_ladder",
   "solar_surface_spectrum",
   "casimir_cavity_modes",

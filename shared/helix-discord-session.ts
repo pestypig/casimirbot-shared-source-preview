@@ -43,6 +43,8 @@ export type HelixDiscordVoiceSession = {
   status: HelixDiscordVoiceSessionStatus;
   linked_profile_id?: string | null;
   commander_discord_user_id?: string | null;
+  /** Identity provenance only; task-only recovery cannot admit legacy commands. */
+  account_identity?: import("./discord-account-identity").DiscordSessionIdentityBinding;
   thread_id?: string | null;
   room_id?: string | null;
   /** Explicit owner-approved Shared Live Room for a Discord voice invitation. */

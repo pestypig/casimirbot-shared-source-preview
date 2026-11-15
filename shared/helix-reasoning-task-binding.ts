@@ -1,4 +1,5 @@
 import { z } from "zod";
+import type { HelixNativeReviewedBuildPlan } from "./helix-native-reviewed-build-plan";
 
 export const HELIX_REASONING_TASK_BINDING_SCHEMA =
   "helix.reasoning_task_binding.v1" as const;
@@ -79,6 +80,14 @@ export type HelixReasoningSteeringEventProjection = z.infer<
 export type HelixReasoningSteeringDelivery = Readonly<{
   event: HelixReasoningSteeringEventProjection;
   instruction_text: string;
+  world_context?: Readonly<{
+    content_role: "minecraft_world_identity_advisory_not_action_authority";
+    hosted_source_binding_id: string;
+    local_environment_binding_id: string;
+    world_id: string;
+    expected_build?: HelixNativeReviewedBuildPlan;
+    command_authority_granted: false;
+  }>;
   content_role: "operator_steering_advisory_not_execution" | "agent_steering_advisory_not_execution" |
     "room_mission_suppressed_not_instruction";
   raw_provider_content_included: false;

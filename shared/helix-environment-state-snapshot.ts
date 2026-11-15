@@ -15,6 +15,15 @@ export type HelixEnvironmentDomain =
 
 export type EnvironmentPosition = { x: number; y: number; z?: number | null };
 
+export type EnvironmentHeardSoundCue = {
+  sound_event_id: string;
+  subtitle_key: string;
+  client_game_tick: number;
+  received_server_tick: number;
+  heard_at: string;
+  sensor_scope: "player_observable";
+};
+
 export type EnvironmentItemSummary = {
   item_ref?: string | null;
   item_type: string;
@@ -113,6 +122,10 @@ export type HelixEnvironmentStateSnapshot = {
   };
   actor_state?: {
     sensor_scope?: HelixEnvironmentSensorScope;
+    heard_sounds?: EnvironmentHeardSoundCue[];
+    active_player_count?: number | null;
+    day_time_tick?: number | null;
+    weather?: "clear" | "rain" | "thunder" | null;
     pose?: {
       position?: EnvironmentPosition;
       eye?: EnvironmentPosition;

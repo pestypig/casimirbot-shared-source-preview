@@ -1,0 +1,63 @@
+/** Registered meanings. Drawing definitions may refer to these, never extend them. */
+export const V2_OBJECT_KINDS = ["material", "elastic_element", "radiation_mode", "electron_ensemble", "atomic_core", "interface", "particle"] as const;
+export const V2_DOMAINS = ["matter", "quantum", "contact", "spring", "electrostatic", "optical", "other"] as const;
+export const V2_SOURCES = {
+  elasticity: { title: "Feynman II.38: Elasticity", url: "https://www.feynmanlectures.caltech.edu/II_38.html" },
+  spring: { title: "Feynman I.21: The harmonic oscillator", url: "https://www.feynmanlectures.caltech.edu/I_21.html" },
+  polarization: { title: "Feynman II.10: Dielectrics", url: "https://www.feynmanlectures.caltech.edu/II_10.html" },
+  dielectric: { title: "Feynman II.11: Inside dielectrics", url: "https://www.feynmanlectures.caltech.edu/II_11.html" },
+  optics: { title: "Feynman I.31: Origin of refractive index", url: "https://www.feynmanlectures.caltech.edu/I_31.html" },
+  optical_matter: { title: "Feynman II.32: Refractive index of dense materials", url: "https://www.feynmanlectures.caltech.edu/II_32.html" },
+  exclusion: { title: "Feynman III.4: Identical particles", url: "https://www.feynmanlectures.caltech.edu/III_04.html#Ch4-S7" },
+  electromagnetism: { title: "Feynman II.1: Electromagnetism", url: "https://www.feynmanlectures.caltech.edu/II_01.html" },
+} as const;
+type StateDefinition = { title: string; subjects: readonly string[]; values: readonly string[]; sourceId: keyof typeof V2_SOURCES; boundary: string; unit?: string; positive?: boolean; intrinsic?: boolean };
+export const V2_STATES = {
+  "matter.structure": { title: "Material structure", subjects: ["material", "elastic_element"], values: ["bonded", "unspecified"], sourceId: "electromagnetism", boundary: "Bonded matter is an assumption unless supplied; it does not identify its composition." },
+  "matter.composition": { title: "Composition", subjects: ["material", "elastic_element"], values: ["unspecified"], sourceId: "electromagnetism", boundary: "No element, polymer or microscopic Hamiltonian is inferred from a name." },
+  "matter.charge": { title: "Net charge", subjects: ["material", "elastic_element"], values: ["positive", "negative", "nonzero_sign_unspecified", "neutral", "unspecified"], sourceId: "polarization", boundary: "A declared sign is not a measured charge magnitude." },
+  "matter.polarization": { title: "Electric polarization", subjects: ["material"], values: ["induced", "none", "unspecified"], sourceId: "dielectric", boundary: "Electric polarization is distinct from spin polarization and net charge." },
+  "electron.statistics": { title: "Electron statistics", subjects: ["electron_ensemble"], values: ["fermionic"], intrinsic: true, sourceId: "exclusion", boundary: "Antisymmetry constrains complete states, not all spatial overlap." },
+  "electron.spin": { title: "Electron spin", subjects: ["electron_ensemble"], values: ["half"], intrinsic: true, sourceId: "exclusion", boundary: "Intrinsic spin is not a declared spin measurement or classical rotation." },
+  "electron.polarization": { title: "Spin polarization", subjects: ["electron_ensemble"], values: ["unpolarized", "unspecified"], sourceId: "exclusion", boundary: "Unknown polarization is not measured zero." },
+  "electron.many_body_state": { title: "Many-electron state", subjects: ["electron_ensemble"], values: ["unspecified"], sourceId: "exclusion", boundary: "No wavefunction is solved." },
+  "spring.deformation": { title: "Displacement from rest", subjects: ["elastic_element"], values: ["rest", "extended", "compressed", "unspecified"], sourceId: "spring", boundary: "Rest and displaced configurations are schematic, not measured lengths." },
+  "spring.regime": { title: "Elastic applicability", subjects: ["elastic_element"], values: ["elastic", "outside_elastic", "unspecified"], sourceId: "elasticity", boundary: "Restoration is not asserted after plastic deformation or failure." },
+  "spring.restoring_direction": { title: "Restoring response direction", subjects: ["elastic_element"], values: ["toward_rest", "zero_at_rest", "unspecified"], sourceId: "spring", boundary: "The restoring direction refers to displacement, not velocity." },
+  "spring.energy_change": { title: "Stored elastic energy relative to rest", subjects: ["elastic_element"], values: ["increased", "unchanged", "unspecified"], sourceId: "spring", boundary: "A qualitative comparison; no work or energy is computed." },
+  "spring.rest_length": { title: "Supplied rest length", subjects: ["elastic_element"], values: ["specified", "unspecified"], unit: "m", positive: true, sourceId: "spring", boundary: "Supplied input only." },
+  "spring.stiffness": { title: "Supplied stiffness", subjects: ["elastic_element"], values: ["specified", "unspecified"], unit: "N/m", positive: true, sourceId: "spring", boundary: "Not inferred from a material identity." },
+  "field.distribution": { title: "Electric field distribution", subjects: ["electric_field"], values: ["nonuniform", "uniform", "unspecified"], sourceId: "dielectric", boundary: "Field lines are not photon trajectories or a computed field map." },
+  "field.strength": { title: "Supplied field magnitude", subjects: ["electric_field"], values: ["specified", "unspecified"], unit: "V/m", sourceId: "dielectric", boundary: "No Maxwell boundary-value problem is solved." },
+  "radiation.band": { title: "Radiation band", subjects: ["radiation_mode"], values: ["visible", "infrared", "ultraviolet", "other", "unspecified"], sourceId: "optics", boundary: "A band is a declared context, not a material-wide transparency claim." },
+  "radiation.frequency": { title: "Supplied radiation frequency", subjects: ["radiation_mode"], values: ["specified", "unspecified"], unit: "Hz", positive: true, sourceId: "optics", boundary: "An input; no frequency is inferred from a color word." },
+  "optical.response_band": { title: "Band of declared material response", subjects: ["material"], values: ["visible", "infrared", "ultraviolet", "other", "unspecified"], sourceId: "optical_matter", boundary: "A response applies only to the stated band and conditions." },
+  "optical.response": { title: "Declared optical response", subjects: ["material"], values: ["transmitting", "reflecting", "absorbing", "mixed", "unspecified"], sourceId: "optical_matter", boundary: "A name such as glass or wood does not supply a spectrum, thickness or response." },
+} as const satisfies Record<string, StateDefinition>;
+export type V2StateConcept = keyof typeof V2_STATES;
+type Role = { kinds: readonly string[]; states: readonly V2StateConcept[] };
+type MechanismDefinition = { title: string; domain: (typeof V2_DOMAINS)[number]; roles: Record<string, Role>; sourceIds: readonly (keyof typeof V2_SOURCES)[]; badgeIds: readonly string[]; explanation: string; boundary: string; counterexamples: readonly string[] };
+export const V2_MECHANISMS = {
+  "matter.bonded_response": { title: "Collective bonded response", domain: "matter", roles: { body: { kinds: ["material", "elastic_element"], states: ["matter.structure", "matter.composition"] } }, sourceIds: ["electromagnetism", "elasticity"], badgeIds: ["physics.atomic.electromagnetic_molecular_binding_context"], explanation: "Electronic structure and bonding provide context for collective material response. The macroscopic constitutive model remains an additional approximation.", boundary: "A context link is not a derivation of a spring constant or optical spectrum.", counterexamples: ["Unbonded gas treated as a fixed elastic solid"] },
+  "quantum.fermionic_statistics": { title: "Fermionic state constraints", domain: "quantum", roles: { electrons: { kinds: ["electron_ensemble"], states: ["electron.statistics", "electron.spin", "electron.polarization", "electron.many_body_state"] } }, sourceIds: ["exclusion"], badgeIds: ["physics.atomic.pauli_shell_structure"], explanation: "Identical electrons require an antisymmetric many-electron state. Spatial overlap is allowed; opposite-spin electrons can share a spatial orbital.", boundary: "No Pauli force, hard particle radius or orbital solution is implied.", counterexamples: ["All spatial overlap is forbidden"] },
+  "spring.elastic_restoration": { title: "Elastic restoration", domain: "spring", roles: { spring: { kinds: ["elastic_element"], states: ["spring.deformation", "spring.regime", "spring.restoring_direction", "spring.energy_change"] } }, sourceIds: ["spring", "elasticity"], badgeIds: ["physics.glyph.elastic_restoration_context"], explanation: "Within the declared elastic regime, displacement from rest produces a response toward rest. Deforming the spring can store energy; this does not determine a numerical force or motion.", boundary: "No oscillation trajectory, Hooke constant, damping, failure threshold or computed energy.", counterexamples: ["Plastic failure still guaranteed to restore", "Restoring direction confused with velocity"] },
+  "electrostatic.polarization_attraction": { title: "Charge, polarization and attraction", domain: "electrostatic", roles: { source: { kinds: ["material"], states: ["matter.charge"] }, target: { kinds: ["material"], states: ["matter.charge", "matter.polarization"] }, field: { kinds: ["electric_field"], states: ["field.distribution"] } }, sourceIds: ["polarization", "dielectric"], badgeIds: ["physics.glyph.electrostatic_polarization_context"], explanation: "A charged source can polarize a neutral material. In the stated nonuniform field, the induced response can give an attraction without a net charge on the target.", boundary: "Attraction does not establish sustained attachment: weight, friction and other support may remain unresolved.", counterexamples: ["Uniform field assigned a guaranteed net translational attraction", "Rubbing alone used as a measured charge receipt"] },
+  "optical.material_response": { title: "Frequency-dependent optical response", domain: "optical", roles: { radiation: { kinds: ["radiation_mode"], states: ["radiation.band"] }, material: { kinds: ["material"], states: ["optical.response_band", "optical.response"] } }, sourceIds: ["optics", "optical_matter"], badgeIds: ["physics.radiation.mode_context", "physics.glyph.optical_response_context"], explanation: "The declared material response in the incident band determines which qualitative transmission, reflection and absorption channels are shown. Absorption transfers energy to matter; no spectrum or intensity is computed.", boundary: "The response is supplied or assumed for a band, not derived from the material name or a particle glyph.", counterexamples: ["Visible transparency asserted for all frequencies", "Unknown material response drawn as transmission"] },
+} as const satisfies Record<string, MechanismDefinition>;
+export type V2MechanismConcept = keyof typeof V2_MECHANISMS;
+export const V2_MARK_ROLES = ["state", "constraint", "interaction", "energy_transfer", "time_order", "scale_connection", "unresolved"] as const;
+export const V2_MARK_MEANINGS = {
+  identity: "Canonical particle identity only; representative unless a particle count is explicitly supplied.",
+  state: "A declared property, not a new particle identity.", constraint: "Allowed-state restriction, not an extra force.",
+  interaction: "Physical coupling, not a measured trajectory.", energy_transfer: "A qualitative transfer channel, not its computed amount.",
+  time_order: "Ordering of declared events, not a simulated clock.", scale_connection: "Context or model approximation, not an executed reduction.",
+  unresolved: "An explanatory requirement is missing, partial or unassessed.",
+} as const;
+export function inspectPhysicsScenarioV2Catalog() {
+  return { schema: "helix.physics_scenario_catalog.v2", scenarioSchema: "helix.physics_scenario.v2", objectKinds: V2_OBJECT_KINDS,
+    domains: V2_DOMAINS, states: V2_STATES, mechanisms: V2_MECHANISMS, sources: V2_SOURCES, markRoles: V2_MARK_MEANINGS,
+    coverage: "Host-authored intent and supporting references; deterministic compatibility and content-binding checks, not scientific truth or prompt interpretation.",
+    bindingProcedure: "Author a draft; validate_scenario returns expectedBinding. Attach it unchanged before compose_scenario. Revalidate after any question, semantic or presentation edit.",
+    invention: "Document-local declarative notation may reference registered meanings. It cannot register physics or replace canonical particle identities.",
+    quantityMeaning: "Supplied inputs only. Declared, calculated-input and observed-input provenance is visible and unauthenticated; no simulation is executed." };
+}

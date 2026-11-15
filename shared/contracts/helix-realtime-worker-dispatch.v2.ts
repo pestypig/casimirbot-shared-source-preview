@@ -19,7 +19,8 @@ export type HelixRealtimeWorkerDispatchKindV2 =
   | "none"
   | "ask_runtime"
   | "goal_wake"
-  | "ask_runtime_read_only";
+  | "ask_runtime_read_only"
+  | "ask_runtime_governed_world_command";
 
 export type HelixRealtimeWorkerDispatchStateV2 =
   | "not_required"
@@ -38,8 +39,8 @@ export type HelixRealtimeWorkerDispatchV2 = {
   goal_id: string | null;
   runtime_goal_session_ref: string | null;
   suppress_parallel_ask_turn: boolean;
-  read_only: true;
-  workstation_action_execution_allowed: false;
+  read_only: boolean;
+  workstation_action_execution_allowed: boolean;
   realtime_provider_tool_execution_allowed: false;
   answer_authority: false;
   assistant_answer: false;
@@ -67,7 +68,7 @@ export type HelixRealtimeWorkerAdmissionV2 = {
   dispatch: HelixRealtimeWorkerDispatchV2;
   worker_turn_dispatched: boolean;
   spoken_relay_eligible: boolean;
-  workstation_action_execution_allowed: false;
+  workstation_action_execution_allowed: boolean;
   realtime_provider_tool_execution_allowed: false;
   evidence_refs: string[];
   decided_at_ms: number;

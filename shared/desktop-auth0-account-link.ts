@@ -6,6 +6,8 @@ export const DESKTOP_AUTH0_ACCOUNT_LINK_COMPLETION_SCHEMA =
 
 export const DESKTOP_AUTH0_ACCOUNT_LINK_START_PATH =
   "/api/account/session/agent-bindings/auth0/start" as const;
+export const DESKTOP_AUTH0_PROGRAM_CONNECTION_START_PATH =
+  "/api/account/session/agent-bindings/auth0/program/start" as const;
 
 export const DESKTOP_AUTH0_ROOM_CONNECTION_START_PATH =
   "/api/account/session/agent-bindings/auth0/rooms/start" as const;
@@ -15,6 +17,8 @@ export const DESKTOP_AUTH0_ROOM_CONNECTION_DISCONNECT_PATH =
   "/api/account/session/agent-bindings/auth0/rooms/disconnect" as const;
 export const DESKTOP_AUTH0_ROOM_CONTROL_PATH =
   "/api/account/session/agent-bindings/auth0/rooms/control" as const;
+export const DESKTOP_AUTH0_ISOLATED_STT_PUBLISH_PATH =
+  "/api/account/session/agent-bindings/auth0/rooms/isolated-stt/publish" as const;
 
 export const DESKTOP_AUTH0_ACCOUNT_LINK_CALLBACK_PATH =
   "/api/account/session/agent-bindings/auth0/callback" as const;
@@ -43,6 +47,7 @@ export type DesktopAuth0AccountLinkCompletion = Readonly<{
   schema: typeof DESKTOP_AUTH0_ACCOUNT_LINK_COMPLETION_SCHEMA;
   ok: boolean;
   error?: string;
+  authorization_purpose?: "account_link" | "shared_live_rooms";
   bearer_included: false;
   subject_included: false;
 }>;
@@ -95,7 +100,10 @@ export const parseDesktopAuth0AccountLinkCompletion = (
     typeof value.ok !== "boolean" ||
     value.bearer_included !== false ||
     value.subject_included !== false ||
-    (value.error !== undefined && typeof value.error !== "string")
+    (value.error !== undefined && typeof value.error !== "string") ||
+    (value.authorization_purpose !== undefined &&
+      value.authorization_purpose !== "account_link" &&
+      value.authorization_purpose !== "shared_live_rooms")
   ) {
     return null;
   }

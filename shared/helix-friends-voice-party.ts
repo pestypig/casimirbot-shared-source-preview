@@ -188,6 +188,8 @@ export type HelixFriendsPartiesErrorCode =
   | "friends_parties_auth_required"
   | "friends_parties_locked_by_account_policy"
   | "friends_parties_coordination_unavailable"
+  | "friends_parties_connection_required"
+  | "friends_parties_not_configured"
   | "social_profile_invalid"
   | "social_handle_unavailable"
   | "social_profile_not_found"

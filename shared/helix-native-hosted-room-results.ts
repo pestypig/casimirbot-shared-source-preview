@@ -10,8 +10,13 @@ export const nativeHostedResultReviewRequestSchema = nativeHostedResultCatalogRe
   steering_event_ref: ref, result_ref: ref, result_sha256: hash,
 }).strict();
 export const nativeHostedResultShareRequestSchema = nativeHostedResultReviewRequestSchema.extend({ share_with_room: z.literal(true) }).strict();
+export const nativeHostedResultGptLiveRequestSchema = nativeHostedResultReviewRequestSchema.extend({
+  disclosure_ref: z.string().regex(/^room_task_disclosure:[a-f0-9]{32}$/u),
+  send_to_gpt_live: z.literal(true),
+}).strict();
 export const nativeHostedResultSummarySchema = z.object({
   result_ref: ref, steering_event_ref: ref, task_status: z.enum(["completed", "unable"]),
+  origin: z.literal("broker_reconciled_command_report").optional(),
   result_sha256: hash, created_at: z.string().datetime(),
 }).strict();
 const context = {
@@ -44,3 +49,19 @@ export const nativeHostedResultShareReceiptSchema = z.object({
   room_disclosure_recorded: z.literal(true), room_presentation_confirmed: z.literal(false),
   reentry_required: z.literal(true), assistant_answer: z.literal(false), raw_content_included: z.literal(false),
 }).strict();
+export const nativeHostedResultGptLiveReceiptSchema = z.object({
+  schema: z.literal("helix.native_hosted_command_report_gpt_live.v1"), ...context,
+  result: nativeHostedResultSummarySchema,
+  disclosure_ref: nativeHostedResultGptLiveRequestSchema.shape.disclosure_ref,
+  delivery_status: z.enum(["provider_acknowledged", "queued", "already_queued",
+    "not_current", "sensitive", "send_unavailable", "delivery_uncertain", "provider_rejected"]),
+  provider_item_acknowledged: z.boolean(),
+  model_response_requested: z.literal(false), speech_requested: z.literal(false),
+  assistant_answer: z.literal(false), raw_content_included: z.literal(false),
+}).strict().superRefine((value, ctx) => {
+  if (value.provider_item_acknowledged !==
+      (value.delivery_status === "provider_acknowledged")) {
+    ctx.addIssue({ code: z.ZodIssueCode.custom,
+      message: "Provider acknowledgment and delivery status disagree" });
+  }
+});

@@ -15,6 +15,7 @@ export const HELIX_WORKSPACE_STORAGE_STATUS_SCHEMA =
 
 export type HelixWorkspaceStorageBackend =
   | HelixWorkspaceMemoryStorageBackend
+  | "desktop_local"
   | "helix_ask_runtime"
   | "replit_app_storage"
   | "browser_estimate"

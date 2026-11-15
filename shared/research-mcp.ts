@@ -28,6 +28,7 @@ const ferrofluidImplementations = [
   ["untethered_flow_protocol", "shared/ferrofluid-untethered-flow-protocol.ts"],
   ["theory_context", "shared/theory/ferrofluid-thermal-apparatus-theory-badges.ts; shared/theory/relational-orientation-theory-badges.ts; shared/theory/qcd-spin-correlation-theory-badges.ts"],
   ["relative_axis", "shared/ferrofluid-relative-axis.ts"],
+  ["field_height_pair_preflight", "shared/field-height-pair-preflight.ts"],
   ["lab_profile", "shared/ferrofluid-lab-handoff.ts"],
   ["lab_handoff", "shared/ferrofluid-lab-handoff.ts"],
   ["geometry", "shared/ferrofluid-analogue-toy.ts"],

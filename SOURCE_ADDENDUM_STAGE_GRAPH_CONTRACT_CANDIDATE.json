@@ -1,0 +1,43 @@
+{
+  "schema": "casimirbot.stage_graph_contract_candidate.v1",
+  "observed_at": "2026-11-15T02:16:25.326844+00:00",
+  "canonical_base_commit": "2113d0e7547b018220da38d6adc4f36b5718fcd4",
+  "public_base_head": "91913418e1348cb47d2c2460086ebf8ec4e0dc3f",
+  "source_identity": "Exact dirty-source hashes; not a clean committed freeze.",
+  "files": [
+    {
+      "path": "shared/contracts/stage-play-badge-graph.v1.ts",
+      "canonical_sha256": "30fe6634da0ed250742474c8c0dec555a04ec40dfd9fe1bf8d5b0976ad73d54b",
+      "export_sha256": "742dab31d86c0972901e3a16f03dc7387fed84efef11fe31669ca688ab508e29",
+      "previous_export_sha256": "27f6229cd7bda2a033d006490801fa16bc27993b01b746f631b419c77ec48494",
+      "transformation": "CRLF to LF only",
+      "bytes": 39852
+    },
+    {
+      "path": "shared/contracts/__tests__/stage-play-badge-graph.v1.spec.ts",
+      "canonical_sha256": "ff81c31a118919c72ae2c8e263e2f94c10149d674854a80ad4c08aed508c9a36",
+      "export_sha256": "49555629242f64000c31f01ff418604f9b7acc4addfff5b279f3426d2462b46f",
+      "previous_export_sha256": "e8f09ca4f46a515fafea41b832d36fa7f1080c4743f761879832e53190006e08",
+      "transformation": "CRLF to LF only",
+      "bytes": 26601
+    }
+  ],
+  "scope": "Align the graph contract with blocked goal-update data trays and the two prediction reference kinds already consumed by the output reducer. Keep the completed-checkpoint requirement explicit for the voice-output edge.",
+  "qualification": {
+    "related_tests": 41,
+    "contract_regressions_reproduced": 3,
+    "new_lane_checks": 2,
+    "reviewed_production_diagnostics": 0,
+    "full_dependency_typecheck": "still fails",
+    "remaining_dependency_diagnostics": 47
+  },
+  "rights_review": "Bounded first-party contract, guard and synthetic test changes to already selected source; no new imports, third-party source, personal data or credentials.",
+  "dependencies": "Existing graph builders, validators and output reducer; no new packages or provider calls. The previews are source review artifacts, not standalone applications.",
+  "limits": [
+    "Contract and local reducer evidence, not installed panel or GPT Live acceptance.",
+    "Blocked remains blocked; prediction lanes remain nonterminal and cannot write checkpoint-only outputs. No consent or action authority is added.",
+    "Source freeze, publication approval and coordinated release remain pending."
+  ],
+  "published": false,
+  "source_frozen": false
+}

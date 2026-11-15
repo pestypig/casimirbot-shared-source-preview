@@ -99,7 +99,7 @@ export const helixSharedLiveRoomIdSchema = z
 export const helixSharedLiveRoomCreateRequestSchema = z
   .object({
     title: z.string().trim().min(1).max(120).optional(),
-    capacity_profile: z.enum(["two_person_voice", "three_human_text"]).optional(),
+    capacity_profile: z.enum(["two_person_voice", "three_person_voice", "three_human_text"]).optional(),
   })
   .strict();
 
@@ -486,8 +486,10 @@ export type HelixSharedLiveRoomAgentReceipt =
   | HelixSharedLiveRoomJoinReceipt
   | HelixSharedLiveRoomPresenceSetReceipt
   | HelixSharedLiveRoomConsentRevokeReceipt
+  | HelixSharedLiveRoomConsentGrantReceipt
   | HelixSharedLiveRoomFloorInspectReceipt
   | HelixSharedLiveRoomFloorReleaseReceipt
+  | HelixSharedLiveRoomFloorAcquireReceipt
   | HelixSharedLiveRoomSourceListReceipt
   | HelixSharedLiveRoomSourceCreateReceipt
   | HelixSharedLiveRoomRunBindReceipt
@@ -533,6 +535,7 @@ export const helixSharedLiveRoomControlErrorCodeSchema = z.enum([
   "discord_voice_bridge_room_unavailable",
   "discord_voice_bridge_unavailable",
   "discord_voice_bridge_invitation_unavailable",
+  "discord_voice_renewal_room_unavailable",
   "run_room_binding_conflict",
   "run_room_binding_not_found",
   "chat_binding_not_found",

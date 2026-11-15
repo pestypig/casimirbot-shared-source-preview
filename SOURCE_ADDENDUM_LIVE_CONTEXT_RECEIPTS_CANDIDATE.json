@@ -1,0 +1,51 @@
+{
+  "schema": "casimirbot.live_context_receipts_candidate.v1",
+  "observed_at": "2026-11-15T01:39:48.134194+00:00",
+  "canonical_base_commit": "2113d0e7547b018220da38d6adc4f36b5718fcd4",
+  "public_base_head": "91913418e1348cb47d2c2460086ebf8ec4e0dc3f",
+  "source_identity": "Exact dirty-source hashes; not a clean committed freeze.",
+  "files": [
+    {
+      "path": "shared/contracts/stage-play-live-source-mail.v1.ts",
+      "canonical_sha256": "1480160e49e9570478e738975952cead80d3edfee5585d7647227b94d996c866",
+      "export_sha256": "1480160e49e9570478e738975952cead80d3edfee5585d7647227b94d996c866",
+      "previous_export_sha256": "ebe06ea3f3988d6aead560ad23b4a9faa0c883c992f0481ee88d53af3087ab79",
+      "transformation": "CRLF to LF only",
+      "bytes": 59717
+    },
+    {
+      "path": "shared/contracts/stage-play-live-source-interpreter-profile.v1.ts",
+      "canonical_sha256": "6523e6d5ccf4ec27ff24c89dd35322a2eadb78e71488b7c66e3cbed643ab1324",
+      "export_sha256": "6523e6d5ccf4ec27ff24c89dd35322a2eadb78e71488b7c66e3cbed643ab1324",
+      "previous_export_sha256": "d4f38d44c0042ec437224efd0b2c88b009ac6e0d9acf50291b831e89ff0db8f3",
+      "transformation": "CRLF to LF only",
+      "bytes": 20299
+    },
+    {
+      "path": "shared/helix-live-agent-step.ts",
+      "canonical_sha256": "40daab1bfa280f15826a2048c87e8dada40447b4894594e4536a6b82e1840c6a",
+      "export_sha256": "40daab1bfa280f15826a2048c87e8dada40447b4894594e4536a6b82e1840c6a",
+      "previous_export_sha256": "2ed8fa294b2366b01f702b7f645aaad083be27f9ee5d9be31dec8d18e3c5de83",
+      "transformation": "CRLF to LF only",
+      "bytes": 9259
+    }
+  ],
+  "scope": "Existing shared context types preserve optional interpreter provenance, absent prior predictions and goal-context update IDs; the existing mail test checks ID preservation in artifact, produced and evidence refs.",
+  "qualification": {
+    "regression_before_fix": "one test fails on missing goalContextUpdateIds",
+    "related_tests": 27,
+    "adapter_type_diagnostics": 0,
+    "full_dependency_typecheck": "still fails",
+    "remaining_dependency_diagnostics": 72,
+    "shared_javascript_unchanged": true
+  },
+  "rights_review": "Changes to already selected first-party source. Only optional type fields and fixture assertions are added. No third-party implementation, personal data, account state or live credentials are added.",
+  "dependencies": "Existing imports are unchanged. The omitted private live-environment adapter runtime is not added by these exports; these previews are not a standalone deployment or test suite.",
+  "limits": [
+    "Synthetic source evidence, not installed Minecraft or attended GPT Live acceptance.",
+    "Context receipts remain evidence-only and grant no game action, voice consent or terminal authority.",
+    "Source freeze, exact publication approval and coordinated release remain pending."
+  ],
+  "published": false,
+  "source_frozen": false
+}

@@ -26,9 +26,17 @@ export const discordVoiceBridgeTicketReceiptSchema = z.object({
   model_input: z.literal(false),
   raw_content_included: z.literal(false),
   invitation_id: z.string().regex(/^discord_voice:[0-9a-f-]{36}$/iu),
+  realtime_session_id: z.string().min(1).max(200).optional(),
+  provider_call_ref: z.string().min(1).max(200).optional(),
+  personal_contract_audio_approved: z.boolean(),
   websocket_url: z.string().url().regex(/^wss:\/\//u),
   ticket: z.string().regex(/^[A-Za-z0-9_-]{120,1400}\.[A-Za-z0-9_-]{43}$/u),
   expires_at: z.string().datetime(),
 }).strict();
 
 export type DiscordVoiceBridgeTicketReceipt = z.infer<typeof discordVoiceBridgeTicketReceiptSchema>;
+
+export const ownerApprovedDiscordVoiceBridge = (
+  receipt: Pick<DiscordVoiceBridgeTicketReceipt, "personal_contract_audio_approved">,
+  manualApproval: boolean,
+): boolean => receipt.personal_contract_audio_approved || manualApproval;

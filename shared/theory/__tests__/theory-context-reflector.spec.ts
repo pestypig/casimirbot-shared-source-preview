@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { isTheoryContextReflectionV1 } from "../../contracts/theory-context-reflection.v1";
+import { isTheoryContextReflectionV1, validateTheoryContextReflectionV1 } from "../../contracts/theory-context-reflection.v1";
 import { buildNhm2TheoryBadgeGraphV1 } from "../nhm2-theory-badges";
 import { buildTheoryBiomeLayoutV1 } from "../theory-biome-layout";
 import { buildTheoryContextReflection } from "../theory-context-reflector";
@@ -9,6 +9,19 @@ function probabilitySum(values: Record<string, number>): number {
 }
 
 describe("theory context reflector", () => {
+  it("adds non-terminal generative readiness only when requested", () => {
+    const graph = buildNhm2TheoryBadgeGraphV1();
+    const prompt = "We are discussing E = h f photon energy and wavelength light calculations.";
+    const ordinary = buildTheoryContextReflection({ graph, prompt });
+    const generative = buildTheoryContextReflection({ graph, prompt, includeGenerative: true });
+    expect(ordinary.generative).toBeUndefined();
+    expect(generative.generative?.meaning).toBe("candidate_search_metadata_not_a_derivation_or_evidence");
+    expect(generative.generative?.readiness.length).toBeGreaterThan(0);
+    expect(generative.generative?.connectionLeads.every((lead) => lead.status === "unverified_candidate_only")).toBe(true);
+    expect(generative.terminal_eligible).toBe(false);
+    expect(validateTheoryContextReflectionV1(generative)).toEqual([]);
+  });
+
   it("reflects E=hf discussion into energy-frequency and photon-energy badges", () => {
     const reflection = buildTheoryContextReflection({
       graph: buildNhm2TheoryBadgeGraphV1(),

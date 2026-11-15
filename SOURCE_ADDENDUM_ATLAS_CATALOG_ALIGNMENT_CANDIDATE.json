@@ -1,0 +1,38 @@
+{
+  "observed_at": "2026-11-14T06:03:32.673301+00:00",
+  "public_base_head": "91913418e1348cb47d2c2460086ebf8ec4e0dc3f",
+  "files": [
+    {
+      "path": "shared/contracts/physics-atlas.v1.ts",
+      "canonical_sha256": "d00b8bf72c54f225248f3b87c4977bbda8634e76169a1c721abd237c7d686aba",
+      "export_sha256": "d00b8bf72c54f225248f3b87c4977bbda8634e76169a1c721abd237c7d686aba",
+      "previous_public_sha256": "761b68dbd62b0c94e422d354b4000daf06f1bd199aa9f7bd3134d97defdd68bc",
+      "bytes": 8263,
+      "transformation": "identity"
+    },
+    {
+      "path": "shared/contracts/__tests__/physics-atlas.v1.spec.ts",
+      "canonical_sha256": "7f2cf92b1aa4cb9dee09fc67a81dfd55ae197bd6177840d5ea2a8b58b48832df",
+      "export_sha256": "7f2cf92b1aa4cb9dee09fc67a81dfd55ae197bd6177840d5ea2a8b58b48832df",
+      "previous_public_sha256": "7d27b933dd563dc13c81af4f32090bf41de302e7e7e44f3d840b28b344651b44",
+      "bytes": 1259,
+      "transformation": "identity"
+    }
+  ],
+  "unchanged_reviewed_files": [],
+  "validation_tests": [],
+  "classification": "catalog validation and presentation",
+  "review": [
+    "Register the two IDs already present in the canonical atlas: relativity_history and evolutionary_biophysics. Existing catalog entries, equations, sources, statuses and actions are unchanged.",
+    "Test ID set equality separately from rendering order, retaining the prior allowlist ordering and verifying the actual 14-entry catalog.",
+    "Supply explicit rail and glow colors for those two entries and the existing casimir_dp_quantum_foam ID. Colors do not indicate maturity or permission."
+  ],
+  "source_frozen": false,
+  "published": false,
+  "qualification_status": "pending",
+  "limits": [
+    "No physical relation, NHM2 candidate, certificate or authority policy changed.",
+    "Validation must not be described as physical viability.",
+    "Final combined typecheck, integrated build and installed acceptance remain pending."
+  ]
+}

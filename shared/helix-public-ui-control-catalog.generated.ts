@@ -4,6 +4,13 @@ import type { HelixPublicUiControlCatalogEntry } from "./helix-public-ui-afforda
 export const HELIX_PUBLIC_UI_CONTROL_CATALOG = 
 [
   {
+    "control_id": "helix.ask.adapter-ai-activity-panel.adapter-ai-runs",
+    "surface_id": "helix.ask",
+    "account_scope": "user",
+    "interaction_kind": "configure",
+    "authority_state": "client_local"
+  },
+  {
     "control_id": "helix.ask.agent-run-observer-binding-surface.input",
     "surface_id": "helix.ask",
     "account_scope": "user",
@@ -151,21 +158,21 @@ export const HELIX_PUBLIC_UI_CONTROL_CATALOG =
     "authority_state": "client_local"
   },
   {
-    "control_id": "helix.ask:client/src/components/helix/ask-console/HelixAskComposerDestinationStrip.tsx:line:36:select:occurrence:0",
+    "control_id": "helix.ask.helix-ask-composer-destination-strip.composer-destination",
     "surface_id": "helix.ask",
     "account_scope": "user",
     "interaction_kind": "configure",
     "authority_state": "client_local"
   },
   {
-    "control_id": "helix.ask:client/src/components/helix/ask-console/HelixAskComposerDestinationStrip.tsx:line:63:button:occurrence:0",
+    "control_id": "helix.ask.helix-ask-composer-destination-strip.set-up-task",
     "surface_id": "helix.ask",
     "account_scope": "user",
     "interaction_kind": "human_only",
     "authority_state": "client_local"
   },
   {
-    "control_id": "helix.ask:client/src/components/helix/ask-console/HelixAskConsoleRuntimeShell.tsx:line:52:button:occurrence:0",
+    "control_id": "helix.ask.helix-ask-console-runtime-shell.open-agent-access",
     "surface_id": "helix.ask",
     "account_scope": "user",
     "interaction_kind": "human_only",
@@ -270,6 +277,48 @@ export const HELIX_PUBLIC_UI_CONTROL_CATALOG =
     "authority_state": "client_local"
   },
   {
+    "control_id": "helix.ask.helix-ask-live-runtime-controls.live-runtime-agent-lifecycle",
+    "surface_id": "helix.ask",
+    "account_scope": "user",
+    "interaction_kind": "configure",
+    "authority_state": "client_local"
+  },
+  {
+    "control_id": "helix.ask.helix-ask-live-runtime-controls.renew-gpt-live-s",
+    "surface_id": "helix.ask",
+    "account_scope": "user",
+    "interaction_kind": "human_only",
+    "authority_state": "client_local"
+  },
+  {
+    "control_id": "helix.ask.helix-ask-live-runtime-controls.void-approve-renewal",
+    "surface_id": "helix.ask",
+    "account_scope": "user",
+    "interaction_kind": "human_only",
+    "authority_state": "client_local"
+  },
+  {
+    "control_id": "helix.ask.helix-ask-live-runtime-controls.not-now",
+    "surface_id": "helix.ask",
+    "account_scope": "user",
+    "interaction_kind": "human_only",
+    "authority_state": "client_local"
+  },
+  {
+    "control_id": "helix.ask.helix-ask-live-runtime-controls.voice-settings",
+    "surface_id": "helix.ask",
+    "account_scope": "user",
+    "interaction_kind": "human_only",
+    "authority_state": "client_local"
+  },
+  {
+    "control_id": "helix.ask.helix-ask-live-runtime-controls.personal-voice-destination",
+    "surface_id": "helix.ask",
+    "account_scope": "user",
+    "interaction_kind": "configure",
+    "authority_state": "client_local"
+  },
+  {
     "control_id": "helix.ask.helix-ask-live-runtime-controls.live-runtime-agent-mode",
     "surface_id": "helix.ask",
     "account_scope": "user",
@@ -284,10 +333,17 @@ export const HELIX_PUBLIC_UI_CONTROL_CATALOG =
     "authority_state": "client_local"
   },
   {
-    "control_id": "helix.ask.helix-ask-live-runtime-controls.live-runtime-agent-lifecycle",
+    "control_id": "helix.ask.helix-ask-live-runtime-controls.input",
     "surface_id": "helix.ask",
     "account_scope": "user",
     "interaction_kind": "configure",
+    "authority_state": "client_local"
+  },
+  {
+    "control_id": "helix.ask.helix-ask-live-runtime-controls.enable-windows-renewal-reminders",
+    "surface_id": "helix.ask",
+    "account_scope": "user",
+    "interaction_kind": "human_only",
     "authority_state": "client_local"
   },
   {
@@ -410,6 +466,13 @@ export const HELIX_PUBLIC_UI_CONTROL_CATALOG =
     "authority_state": "client_local"
   },
   {
+    "control_id": "helix.ask.helix-ask-turn-stream-panel.turn",
+    "surface_id": "helix.ask",
+    "account_scope": "user",
+    "interaction_kind": "human_only",
+    "authority_state": "client_local"
+  },
+  {
     "control_id": "helix.ask.helix-ask-voice-confirmation-panel.confirm",
     "surface_id": "helix.ask",
     "account_scope": "user",
@@ -473,45 +536,444 @@ export const HELIX_PUBLIC_UI_CONTROL_CATALOG =
     "authority_state": "client_local"
   },
   {
-    "control_id": "helix.ask:client/src/components/helix/ask-console/HelixOperatorActivityPanel.tsx:line:142:button:occurrence:0",
+    "control_id": "helix.ask.helix-console-conversation-workspace.on-select-channel-managed-text",
     "surface_id": "helix.ask",
     "account_scope": "user",
     "interaction_kind": "human_only",
     "authority_state": "client_local"
   },
   {
-    "control_id": "helix.ask:client/src/components/helix/ask-console/HelixOperatorActivityPanel.tsx:line:155:select:occurrence:0",
+    "control_id": "helix.ask.helix-console-conversation-workspace.on-select-channel-adapter-ai",
+    "surface_id": "helix.ask",
+    "account_scope": "user",
+    "interaction_kind": "human_only",
+    "authority_state": "client_local"
+  },
+  {
+    "control_id": "helix.ask.helix-console-conversation-workspace.on-select-channel-local-room",
+    "surface_id": "helix.ask",
+    "account_scope": "user",
+    "interaction_kind": "human_only",
+    "authority_state": "client_local"
+  },
+  {
+    "control_id": "helix.ask.helix-console-conversation-workspace.on-select-channel-local-room-agent",
+    "surface_id": "helix.ask",
+    "account_scope": "user",
+    "interaction_kind": "human_only",
+    "authority_state": "client_local"
+  },
+  {
+    "control_id": "helix.ask.helix-console-conversation-workspace.on-select-channel-hosted-room",
+    "surface_id": "helix.ask",
+    "account_scope": "user",
+    "interaction_kind": "human_only",
+    "authority_state": "client_local"
+  },
+  {
+    "control_id": "helix.ask.helix-console-conversation-workspace.on-select-channel-hosted-room-agent",
+    "surface_id": "helix.ask",
+    "account_scope": "user",
+    "interaction_kind": "human_only",
+    "authority_state": "client_local"
+  },
+  {
+    "control_id": "helix.ask.helix-console-conversation-workspace.set-api-overlay-mode-all-void-toggle-message-cloud-private-api",
+    "surface_id": "helix.ask",
+    "account_scope": "user",
+    "interaction_kind": "human_only",
+    "authority_state": "client_local"
+  },
+  {
+    "control_id": "helix.ask.helix-console-conversation-workspace.void-toggle-message-cloud",
+    "surface_id": "helix.ask",
+    "account_scope": "user",
+    "interaction_kind": "human_only",
+    "authority_state": "client_local"
+  },
+  {
+    "control_id": "helix.ask.helix-console-conversation-workspace.select",
     "surface_id": "helix.ask",
     "account_scope": "user",
     "interaction_kind": "configure",
     "authority_state": "client_local"
   },
   {
-    "control_id": "helix.ask:client/src/components/helix/ask-console/HelixOperatorActivityPanel.tsx:line:171:button:occurrence:0",
-    "surface_id": "helix.ask",
-    "account_scope": "user",
-    "interaction_kind": "human_only",
-    "authority_state": "client_local"
-  },
-  {
-    "control_id": "helix.ask:client/src/components/helix/ask-console/HelixOperatorActivityPanel.tsx:line:243:button:occurrence:0",
-    "surface_id": "helix.ask",
-    "account_scope": "user",
-    "interaction_kind": "human_only",
-    "authority_state": "client_local"
-  },
-  {
-    "control_id": "helix.ask:client/src/components/helix/ask-console/PrivateAskConnectionMenu.tsx:line:44:button:occurrence:0",
+    "control_id": "helix.ask.helix-console-conversation-workspace.select.2",
     "surface_id": "helix.ask",
     "account_scope": "user",
     "interaction_kind": "configure",
     "authority_state": "client_local"
+  },
+  {
+    "control_id": "helix.ask.helix-console-conversation-workspace.open-voice-controls",
+    "surface_id": "helix.ask",
+    "account_scope": "user",
+    "interaction_kind": "human_only",
+    "authority_state": "client_local"
+  },
+  {
+    "control_id": "helix.ask.helix-console-conversation-workspace.chat",
+    "surface_id": "helix.ask",
+    "account_scope": "user",
+    "interaction_kind": "human_only",
+    "authority_state": "client_local"
+  },
+  {
+    "control_id": "helix.ask.helix-console-conversation-workspace.mission",
+    "surface_id": "helix.ask",
+    "account_scope": "user",
+    "interaction_kind": "human_only",
+    "authority_state": "client_local"
+  },
+  {
+    "control_id": "helix.ask.helix-console-conversation-workspace.chat.2",
+    "surface_id": "helix.ask",
+    "account_scope": "user",
+    "interaction_kind": "human_only",
+    "authority_state": "client_local"
+  },
+  {
+    "control_id": "helix.ask.helix-console-conversation-workspace.mission.2",
+    "surface_id": "helix.ask",
+    "account_scope": "user",
+    "interaction_kind": "human_only",
+    "authority_state": "client_local"
+  },
+  {
+    "control_id": "helix.ask.helix-console-conversation-workspace.select-or-inspect-the-codex-task-in-mission",
+    "surface_id": "helix.ask",
+    "account_scope": "user",
+    "interaction_kind": "human_only",
+    "authority_state": "client_local"
+  },
+  {
+    "control_id": "helix.ask.helix-console-conversation-workspace.return-to-ask-helix",
+    "surface_id": "helix.ask",
+    "account_scope": "user",
+    "interaction_kind": "human_only",
+    "authority_state": "client_local"
+  },
+  {
+    "control_id": "helix.ask.helix-console-conversation-workspace.discord-stream-destination",
+    "surface_id": "helix.ask",
+    "account_scope": "user",
+    "interaction_kind": "configure",
+    "authority_state": "client_local"
+  },
+  {
+    "control_id": "helix.ask.helix-console-conversation-workspace.exact-codex-chat-link",
+    "surface_id": "helix.ask",
+    "account_scope": "user",
+    "interaction_kind": "configure",
+    "authority_state": "client_local"
+  },
+  {
+    "control_id": "helix.ask.helix-console-conversation-workspace.chat-label",
+    "surface_id": "helix.ask",
+    "account_scope": "user",
+    "interaction_kind": "configure",
+    "authority_state": "client_local"
+  },
+  {
+    "control_id": "helix.ask.helix-console-conversation-workspace.associated-helix-chat",
+    "surface_id": "helix.ask",
+    "account_scope": "user",
+    "interaction_kind": "configure",
+    "authority_state": "client_local"
+  },
+  {
+    "control_id": "helix.ask.helix-console-conversation-workspace.grant-read-access",
+    "surface_id": "helix.ask",
+    "account_scope": "user",
+    "interaction_kind": "human_only",
+    "authority_state": "client_local"
+  },
+  {
+    "control_id": "helix.ask.helix-console-conversation-workspace.discord-stream-sources",
+    "surface_id": "helix.ask",
+    "account_scope": "user",
+    "interaction_kind": "configure",
+    "authority_state": "client_local"
+  },
+  {
+    "control_id": "helix.ask.helix-console-conversation-workspace.discord-stream-duration",
+    "surface_id": "helix.ask",
+    "account_scope": "user",
+    "interaction_kind": "configure",
+    "authority_state": "client_local"
+  },
+  {
+    "control_id": "helix.ask.helix-console-conversation-workspace.input",
+    "surface_id": "helix.ask",
+    "account_scope": "user",
+    "interaction_kind": "configure",
+    "authority_state": "client_local"
+  },
+  {
+    "control_id": "helix.ask.helix-console-conversation-workspace.revoke-read",
+    "surface_id": "helix.ask",
+    "account_scope": "user",
+    "interaction_kind": "human_only",
+    "authority_state": "client_local"
+  },
+  {
+    "control_id": "helix.ask.helix-console-conversation-workspace.void-apply-discord-stream-selection",
+    "surface_id": "helix.ask",
+    "account_scope": "user",
+    "interaction_kind": "human_only",
+    "authority_state": "client_local"
+  },
+  {
+    "control_id": "helix.ask.helix-console-conversation-workspace.stop-sharing",
+    "surface_id": "helix.ask",
+    "account_scope": "user",
+    "interaction_kind": "human_only",
+    "authority_state": "client_local"
+  },
+  {
+    "control_id": "helix.ask.helix-console-conversation-workspace.stop-prior-device-s-stream",
+    "surface_id": "helix.ask",
+    "account_scope": "user",
+    "interaction_kind": "human_only",
+    "authority_state": "client_local"
+  },
+  {
+    "control_id": "helix.ask.helix-console-conversation-workspace.approve-this-switch",
+    "surface_id": "helix.ask",
+    "account_scope": "user",
+    "interaction_kind": "human_only",
+    "authority_state": "client_local"
+  },
+  {
+    "control_id": "helix.ask.helix-console-conversation-workspace.on-select-channel-bound-task",
+    "surface_id": "helix.ask",
+    "account_scope": "user",
+    "interaction_kind": "human_only",
+    "authority_state": "client_local"
+  },
+  {
+    "control_id": "helix.ask.helix-console-conversation-workspace.saved-codex-chats",
+    "surface_id": "helix.ask",
+    "account_scope": "user",
+    "interaction_kind": "configure",
+    "authority_state": "client_local"
+  },
+  {
+    "control_id": "helix.ask.helix-console-conversation-workspace.on-select-channel-private-ask",
+    "surface_id": "helix.ask",
+    "account_scope": "user",
+    "interaction_kind": "human_only",
+    "authority_state": "client_local"
+  },
+  {
+    "control_id": "helix.ask.helix-console-conversation-workspace.on-select-channel-private-api",
+    "surface_id": "helix.ask",
+    "account_scope": "user",
+    "interaction_kind": "human_only",
+    "authority_state": "client_local"
+  },
+  {
+    "control_id": "helix.ask.helix-operator-activity-panel.void-refresh",
+    "surface_id": "helix.ask",
+    "account_scope": "user",
+    "interaction_kind": "human_only",
+    "authority_state": "client_local"
+  },
+  {
+    "control_id": "helix.ask.helix-operator-activity-panel.select",
+    "surface_id": "helix.ask",
+    "account_scope": "user",
+    "interaction_kind": "configure",
+    "authority_state": "client_local"
+  },
+  {
+    "control_id": "helix.ask.helix-operator-activity-panel.set-detail-level-level",
+    "surface_id": "helix.ask",
+    "account_scope": "user",
+    "interaction_kind": "human_only",
+    "authority_state": "client_local"
+  },
+  {
+    "control_id": "helix.ask.helix-operator-activity-panel.void-load-stream-selected-stream-next-cursor",
+    "surface_id": "helix.ask",
+    "account_scope": "user",
+    "interaction_kind": "human_only",
+    "authority_state": "client_local"
+  },
+  {
+    "control_id": "helix.ask.managed-ai-text-console.recheck-managed-ai-allowance",
+    "surface_id": "helix.ask",
+    "account_scope": "user",
+    "interaction_kind": "human_only",
+    "authority_state": "client_local"
+  },
+  {
+    "control_id": "helix.ask.managed-ai-text-console.event-void-send-event",
+    "surface_id": "helix.ask",
+    "account_scope": "user",
+    "interaction_kind": "act",
+    "authority_state": "client_local"
+  },
+  {
+    "control_id": "helix.ask.managed-ai-text-console.managed-ai-console-question",
+    "surface_id": "helix.ask",
+    "account_scope": "user",
+    "interaction_kind": "configure",
+    "authority_state": "client_local"
+  },
+  {
+    "control_id": "helix.ask.managed-ai-text-console.button",
+    "surface_id": "helix.ask",
+    "account_scope": "user",
+    "interaction_kind": "act",
+    "authority_state": "client_local"
+  },
+  {
+    "control_id": "helix.ask.private-ask-connection-menu.set-up-open-ai-key",
+    "surface_id": "helix.ask",
+    "account_scope": "user",
+    "interaction_kind": "human_only",
+    "authority_state": "client_local"
+  },
+  {
+    "control_id": "helix.ask.private-ask-connection-menu.configure-connection",
+    "surface_id": "helix.ask",
+    "account_scope": "user",
+    "interaction_kind": "configure",
+    "authority_state": "client_local"
+  },
+  {
+    "control_id": "helix.ask.private-ask-connection-menu.cloud-agent-dm",
+    "surface_id": "helix.ask",
+    "account_scope": "user",
+    "interaction_kind": "configure",
+    "authority_state": "client_local"
+  },
+  {
+    "control_id": "helix.ask.private-ask-connection-menu.connections",
+    "surface_id": "helix.ask",
+    "account_scope": "user",
+    "interaction_kind": "human_only",
+    "authority_state": "client_local"
+  },
+  {
+    "control_id": "helix.ask.private-ask-connection-menu.cloud-agent-dm.2",
+    "surface_id": "helix.ask",
+    "account_scope": "user",
+    "interaction_kind": "human_only",
+    "authority_state": "client_local"
+  },
+  {
+    "control_id": "helix.ask.private-ask-connection-menu.recheck-private-setup",
+    "surface_id": "helix.ask",
+    "account_scope": "user",
+    "interaction_kind": "human_only",
+    "authority_state": "client_local"
+  },
+  {
+    "control_id": "helix.ask.shared_live_room.discord-speaker-links.check",
+    "surface_id": "helix.ask.shared_live_room",
+    "account_scope": "user_feature_gated",
+    "interaction_kind": "human_only",
+    "authority_state": "blocked_pending_contract"
+  },
+  {
+    "control_id": "helix.ask.shared_live_room.discord-room-speaker-link-panel.select",
+    "surface_id": "helix.ask.shared_live_room",
+    "account_scope": "user_feature_gated",
+    "interaction_kind": "configure",
+    "authority_state": "blocked_pending_contract"
+  },
+  {
+    "control_id": "helix.ask.shared_live_room.discord-speaker-links.stage",
+    "surface_id": "helix.ask.shared_live_room",
+    "account_scope": "user_feature_gated",
+    "interaction_kind": "act",
+    "authority_state": "blocked_pending_contract"
+  },
+  {
+    "control_id": "helix.ask.shared_live_room.discord-room-speaker-link-panel.one-use-room-speaker-code",
+    "surface_id": "helix.ask.shared_live_room",
+    "account_scope": "user_feature_gated",
+    "interaction_kind": "configure",
+    "authority_state": "blocked_pending_contract"
+  },
+  {
+    "control_id": "helix.ask.shared_live_room.discord-room-speaker-link-panel.set-show-code-current-current",
+    "surface_id": "helix.ask.shared_live_room",
+    "account_scope": "user_feature_gated",
+    "interaction_kind": "human_only",
+    "authority_state": "blocked_pending_contract"
+  },
+  {
+    "control_id": "helix.ask.shared_live_room.discord-room-speaker-link-panel.copy",
+    "surface_id": "helix.ask.shared_live_room",
+    "account_scope": "user_feature_gated",
+    "interaction_kind": "human_only",
+    "authority_state": "blocked_pending_contract"
+  },
+  {
+    "control_id": "helix.ask.shared_live_room.discord-room-speaker-link-panel.input",
+    "surface_id": "helix.ask.shared_live_room",
+    "account_scope": "user_feature_gated",
+    "interaction_kind": "configure",
+    "authority_state": "blocked_pending_contract"
+  },
+  {
+    "control_id": "helix.ask.shared_live_room.discord-speaker-links.approve",
+    "surface_id": "helix.ask.shared_live_room",
+    "account_scope": "user_feature_gated",
+    "interaction_kind": "act",
+    "authority_state": "blocked_pending_contract"
   },
   {
     "control_id": "helix.ask.shared_live_room.open_dialog",
     "surface_id": "helix.ask.shared_live_room",
     "account_scope": "user_feature_gated",
     "interaction_kind": "navigate",
+    "authority_state": "blocked_pending_contract"
+  },
+  {
+    "control_id": "helix.ask.shared_live_room.hosted-room-console-channel.review-sharing-and-room-details",
+    "surface_id": "helix.ask.shared_live_room",
+    "account_scope": "user_feature_gated",
+    "interaction_kind": "human_only",
+    "authority_state": "blocked_pending_contract"
+  },
+  {
+    "control_id": "helix.ask.shared_live_room.hosted-room-console-channel.helix-hosted-room-text-draft",
+    "surface_id": "helix.ask.shared_live_room",
+    "account_scope": "user_feature_gated",
+    "interaction_kind": "configure",
+    "authority_state": "blocked_pending_contract"
+  },
+  {
+    "control_id": "helix.ask.shared_live_room.hosted-room-console-channel.button",
+    "surface_id": "helix.ask.shared_live_room",
+    "account_scope": "user_feature_gated",
+    "interaction_kind": "act",
+    "authority_state": "blocked_pending_contract"
+  },
+  {
+    "control_id": "helix.ask.shared_live_room.local-room-console-channel.review-ai-sharing-and-room-details",
+    "surface_id": "helix.ask.shared_live_room",
+    "account_scope": "user_feature_gated",
+    "interaction_kind": "human_only",
+    "authority_state": "blocked_pending_contract"
+  },
+  {
+    "control_id": "helix.ask.shared_live_room.local-room-console-channel.helix-local-room-text-draft",
+    "surface_id": "helix.ask.shared_live_room",
+    "account_scope": "user_feature_gated",
+    "interaction_kind": "configure",
+    "authority_state": "blocked_pending_contract"
+  },
+  {
+    "control_id": "helix.ask.shared_live_room.local-room-console-channel.button",
+    "surface_id": "helix.ask.shared_live_room",
+    "account_scope": "user_feature_gated",
+    "interaction_kind": "act",
     "authority_state": "blocked_pending_contract"
   },
   {
@@ -522,206 +984,675 @@ export const HELIX_PUBLIC_UI_CONTROL_CATALOG =
     "authority_state": "blocked_pending_contract"
   },
   {
-    "control_id": "helix.ask.shared_live_room:client/src/components/helix/ask-console/shared-live-room/NativeHostedRoomResultsPanel.tsx:line:103:button:occurrence:0",
+    "control_id": "helix.ask.shared_live_room.native-discord-task-transcript-offer-panel.check-current-voice-invitation",
     "surface_id": "helix.ask.shared_live_room",
     "account_scope": "user_feature_gated",
     "interaction_kind": "human_only",
     "authority_state": "blocked_pending_contract"
   },
   {
-    "control_id": "helix.ask.shared_live_room:client/src/components/helix/ask-console/shared-live-room/NativeHostedRoomResultsPanel.tsx:line:112:button:occurrence:0",
+    "control_id": "helix.ask.shared_live_room.native-discord-task-transcript-offer-panel.select",
     "surface_id": "helix.ask.shared_live_room",
     "account_scope": "user_feature_gated",
-    "interaction_kind": "human_only",
+    "interaction_kind": "configure",
     "authority_state": "blocked_pending_contract"
   },
   {
-    "control_id": "helix.ask.shared_live_room:client/src/components/helix/ask-console/shared-live-room/NativeHostedRoomResultsPanel.tsx:line:97:button:occurrence:0",
+    "control_id": "helix.ask.shared_live_room.native-discord-task-transcript-offer-panel.input",
     "surface_id": "helix.ask.shared_live_room",
     "account_scope": "user_feature_gated",
-    "interaction_kind": "human_only",
+    "interaction_kind": "configure",
     "authority_state": "blocked_pending_contract"
   },
   {
-    "control_id": "helix.ask.shared_live_room:client/src/components/helix/ask-console/shared-live-room/NativeHostedRoomTaskPanel.tsx:line:75:button:occurrence:0",
-    "surface_id": "helix.ask.shared_live_room",
-    "account_scope": "user_feature_gated",
-    "interaction_kind": "human_only",
-    "authority_state": "blocked_pending_contract"
-  },
-  {
-    "control_id": "helix.ask.shared_live_room:client/src/components/helix/ask-console/shared-live-room/NativeHostedRoomTaskPanel.tsx:line:85:button:occurrence:0",
-    "surface_id": "helix.ask.shared_live_room",
-    "account_scope": "user_feature_gated",
-    "interaction_kind": "human_only",
-    "authority_state": "blocked_pending_contract"
-  },
-  {
-    "control_id": "helix.ask.shared_live_room:client/src/components/helix/ask-console/shared-live-room/NativeRoomConnectionPanel.tsx:line:177:button:occurrence:0",
-    "surface_id": "helix.ask.shared_live_room",
-    "account_scope": "user_feature_gated",
-    "interaction_kind": "human_only",
-    "authority_state": "blocked_pending_contract"
-  },
-  {
-    "control_id": "helix.ask.shared_live_room:client/src/components/helix/ask-console/shared-live-room/NativeRoomConnectionPanel.tsx:line:178:button:occurrence:0",
-    "surface_id": "helix.ask.shared_live_room",
-    "account_scope": "user_feature_gated",
-    "interaction_kind": "human_only",
-    "authority_state": "blocked_pending_contract"
-  },
-  {
-    "control_id": "helix.ask.shared_live_room:client/src/components/helix/ask-console/shared-live-room/NativeRoomConnectionPanel.tsx:line:179:button:occurrence:0",
-    "surface_id": "helix.ask.shared_live_room",
-    "account_scope": "user_feature_gated",
-    "interaction_kind": "human_only",
-    "authority_state": "blocked_pending_contract"
-  },
-  {
-    "control_id": "helix.ask.shared_live_room:client/src/components/helix/ask-console/shared-live-room/NativeRoomConnectionPanel.tsx:line:180:button:occurrence:0",
-    "surface_id": "helix.ask.shared_live_room",
-    "account_scope": "user_feature_gated",
-    "interaction_kind": "human_only",
-    "authority_state": "blocked_pending_contract"
-  },
-  {
-    "control_id": "helix.ask.shared_live_room:client/src/components/helix/ask-console/shared-live-room/NativeRoomConnectionPanel.tsx:line:183:form:occurrence:0",
+    "control_id": "helix.ask.shared_live_room.native-discord-task-transcript-offer-panel.stage-exact-task-offer",
     "surface_id": "helix.ask.shared_live_room",
     "account_scope": "user_feature_gated",
     "interaction_kind": "act",
     "authority_state": "blocked_pending_contract"
   },
   {
-    "control_id": "helix.ask.shared_live_room:client/src/components/helix/ask-console/shared-live-room/NativeRoomConnectionPanel.tsx:line:185:input:occurrence:0",
+    "control_id": "helix.ask.shared_live_room.native-discord-task-transcript-offer-panel.revoke-this-offer",
+    "surface_id": "helix.ask.shared_live_room",
+    "account_scope": "user_feature_gated",
+    "interaction_kind": "human_only",
+    "authority_state": "blocked_pending_contract"
+  },
+  {
+    "control_id": "helix.ask.shared_live_room.native-hosted-discord-speaker-review.check-speaker-claims",
+    "surface_id": "helix.ask.shared_live_room",
+    "account_scope": "user_feature_gated",
+    "interaction_kind": "human_only",
+    "authority_state": "blocked_pending_contract"
+  },
+  {
+    "control_id": "helix.ask.shared_live_room.native-hosted-discord-speaker-review.select",
     "surface_id": "helix.ask.shared_live_room",
     "account_scope": "user_feature_gated",
     "interaction_kind": "configure",
     "authority_state": "blocked_pending_contract"
   },
   {
-    "control_id": "helix.ask.shared_live_room:client/src/components/helix/ask-console/shared-live-room/NativeRoomConnectionPanel.tsx:line:187:input:occurrence:0",
-    "surface_id": "helix.ask.shared_live_room",
-    "account_scope": "user_feature_gated",
-    "interaction_kind": "configure",
-    "authority_state": "blocked_pending_contract"
-  },
-  {
-    "control_id": "helix.ask.shared_live_room:client/src/components/helix/ask-console/shared-live-room/NativeRoomConnectionPanel.tsx:line:188:button:occurrence:0",
+    "control_id": "helix.ask.shared_live_room.native-hosted-discord-speaker-review.start-my-identity-link",
     "surface_id": "helix.ask.shared_live_room",
     "account_scope": "user_feature_gated",
     "interaction_kind": "act",
     "authority_state": "blocked_pending_contract"
   },
   {
-    "control_id": "helix.ask.shared_live_room:client/src/components/helix/ask-console/shared-live-room/NativeRoomConnectionPanel.tsx:line:190:button:occurrence:0",
-    "surface_id": "helix.ask.shared_live_room",
-    "account_scope": "user_feature_gated",
-    "interaction_kind": "human_only",
-    "authority_state": "blocked_pending_contract"
-  },
-  {
-    "control_id": "helix.ask.shared_live_room:client/src/components/helix/ask-console/shared-live-room/NativeRoomConnectionPanel.tsx:line:192:button:occurrence:0",
-    "surface_id": "helix.ask.shared_live_room",
-    "account_scope": "user_feature_gated",
-    "interaction_kind": "human_only",
-    "authority_state": "blocked_pending_contract"
-  },
-  {
-    "control_id": "helix.ask.shared_live_room:client/src/components/helix/ask-console/shared-live-room/NativeRoomInstructionsPanel.tsx:line:48:button:occurrence:0",
-    "surface_id": "helix.ask.shared_live_room",
-    "account_scope": "user_feature_gated",
-    "interaction_kind": "human_only",
-    "authority_state": "blocked_pending_contract"
-  },
-  {
-    "control_id": "helix.ask.shared_live_room:client/src/components/helix/ask-console/shared-live-room/NativeRoomInstructionsPanel.tsx:line:51:select:occurrence:0",
+    "control_id": "helix.ask.shared_live_room.native-hosted-discord-speaker-review.one-use-discord-speaker-code",
     "surface_id": "helix.ask.shared_live_room",
     "account_scope": "user_feature_gated",
     "interaction_kind": "configure",
     "authority_state": "blocked_pending_contract"
   },
   {
-    "control_id": "helix.ask.shared_live_room:client/src/components/helix/ask-console/shared-live-room/NativeRoomInstructionsPanel.tsx:line:60:input:occurrence:0",
+    "control_id": "helix.ask.shared_live_room.native-hosted-discord-speaker-review.set-show-code-value-value",
+    "surface_id": "helix.ask.shared_live_room",
+    "account_scope": "user_feature_gated",
+    "interaction_kind": "human_only",
+    "authority_state": "blocked_pending_contract"
+  },
+  {
+    "control_id": "helix.ask.shared_live_room.native-hosted-discord-speaker-review.input",
     "surface_id": "helix.ask.shared_live_room",
     "account_scope": "user_feature_gated",
     "interaction_kind": "configure",
     "authority_state": "blocked_pending_contract"
   },
   {
-    "control_id": "helix.ask.shared_live_room:client/src/components/helix/ask-console/shared-live-room/NativeRoomInstructionsPanel.tsx:line:61:button:occurrence:0",
-    "surface_id": "helix.ask.shared_live_room",
-    "account_scope": "user_feature_gated",
-    "interaction_kind": "human_only",
-    "authority_state": "blocked_pending_contract"
-  },
-  {
-    "control_id": "helix.ask.shared_live_room:client/src/components/helix/ask-console/shared-live-room/NativeSharedRoomReportsPanel.tsx:line:64:button:occurrence:0",
-    "surface_id": "helix.ask.shared_live_room",
-    "account_scope": "user_feature_gated",
-    "interaction_kind": "human_only",
-    "authority_state": "blocked_pending_contract"
-  },
-  {
-    "control_id": "helix.ask.shared_live_room:client/src/components/helix/ask-console/shared-live-room/NativeSharedRoomReportsPanel.tsx:line:70:button:occurrence:0",
-    "surface_id": "helix.ask.shared_live_room",
-    "account_scope": "user_feature_gated",
-    "interaction_kind": "human_only",
-    "authority_state": "blocked_pending_contract"
-  },
-  {
-    "control_id": "helix.ask.shared_live_room:client/src/components/helix/ask-console/shared-live-room/ReviewedRoomInstructionPanel.tsx:line:65:button:occurrence:0",
-    "surface_id": "helix.ask.shared_live_room",
-    "account_scope": "user_feature_gated",
-    "interaction_kind": "human_only",
-    "authority_state": "blocked_pending_contract"
-  },
-  {
-    "control_id": "helix.ask.shared_live_room:client/src/components/helix/ask-console/shared-live-room/ReviewedRoomInstructionPanel.tsx:line:68:select:occurrence:0",
-    "surface_id": "helix.ask.shared_live_room",
-    "account_scope": "user_feature_gated",
-    "interaction_kind": "configure",
-    "authority_state": "blocked_pending_contract"
-  },
-  {
-    "control_id": "helix.ask.shared_live_room:client/src/components/helix/ask-console/shared-live-room/ReviewedRoomInstructionPanel.tsx:line:79:input:occurrence:0",
-    "surface_id": "helix.ask.shared_live_room",
-    "account_scope": "user_feature_gated",
-    "interaction_kind": "configure",
-    "authority_state": "blocked_pending_contract"
-  },
-  {
-    "control_id": "helix.ask.shared_live_room:client/src/components/helix/ask-console/shared-live-room/ReviewedRoomInstructionPanel.tsx:line:80:button:occurrence:0",
-    "surface_id": "helix.ask.shared_live_room",
-    "account_scope": "user_feature_gated",
-    "interaction_kind": "human_only",
-    "authority_state": "blocked_pending_contract"
-  },
-  {
-    "control_id": "helix.ask.shared_live_room:client/src/components/helix/ask-console/shared-live-room/RoomServiceEntry.tsx:line:53:button:occurrence:0",
-    "surface_id": "helix.ask.shared_live_room",
-    "account_scope": "user_feature_gated",
-    "interaction_kind": "human_only",
-    "authority_state": "blocked_pending_contract"
-  },
-  {
-    "control_id": "helix.ask.shared_live_room:client/src/components/helix/ask-console/shared-live-room/RoomServiceEntry.tsx:line:54:button:occurrence:0",
-    "surface_id": "helix.ask.shared_live_room",
-    "account_scope": "user_feature_gated",
-    "interaction_kind": "human_only",
-    "authority_state": "blocked_pending_contract"
-  },
-  {
-    "control_id": "helix.ask.shared_live_room.shared-live-room-active-panel.resume-room-playback",
-    "surface_id": "helix.ask.shared_live_room",
-    "account_scope": "user_feature_gated",
-    "interaction_kind": "configure",
-    "authority_state": "blocked_pending_contract"
-  },
-  {
-    "control_id": "helix.ask.shared_live_room.shared-live-room-active-panel.void-leave",
+    "control_id": "helix.ask.shared_live_room.native-hosted-discord-speaker-review.approve-identity-link",
     "surface_id": "helix.ask.shared_live_room",
     "account_scope": "user_feature_gated",
     "interaction_kind": "act",
+    "authority_state": "blocked_pending_contract"
+  },
+  {
+    "control_id": "helix.ask.shared_live_room.native-hosted-room-interpreter-proposal-review.load-completed-ai-replies",
+    "surface_id": "helix.ask.shared_live_room",
+    "account_scope": "user_feature_gated",
+    "interaction_kind": "human_only",
+    "authority_state": "blocked_pending_contract"
+  },
+  {
+    "control_id": "helix.ask.shared_live_room.native-hosted-room-interpreter-proposal-review.ai-reply-to-review",
+    "surface_id": "helix.ask.shared_live_room",
+    "account_scope": "user_feature_gated",
+    "interaction_kind": "configure",
+    "authority_state": "blocked_pending_contract"
+  },
+  {
+    "control_id": "helix.ask.shared_live_room.native-hosted-room-interpreter-proposal-review.review-exact-source-and-task",
+    "surface_id": "helix.ask.shared_live_room",
+    "account_scope": "user_feature_gated",
+    "interaction_kind": "human_only",
+    "authority_state": "blocked_pending_contract"
+  },
+  {
+    "control_id": "helix.ask.shared_live_room.native-hosted-room-interpreter-proposal-review.textarea",
+    "surface_id": "helix.ask.shared_live_room",
+    "account_scope": "user_feature_gated",
+    "interaction_kind": "configure",
+    "authority_state": "blocked_pending_contract"
+  },
+  {
+    "control_id": "helix.ask.shared_live_room.native-hosted-room-interpreter-proposal-review.input",
+    "surface_id": "helix.ask.shared_live_room",
+    "account_scope": "user_feature_gated",
+    "interaction_kind": "configure",
+    "authority_state": "blocked_pending_contract"
+  },
+  {
+    "control_id": "helix.ask.shared_live_room.native-hosted-room-interpreter-proposal-review.queue-my-reviewed-instruction",
+    "surface_id": "helix.ask.shared_live_room",
+    "account_scope": "user_feature_gated",
+    "interaction_kind": "human_only",
+    "authority_state": "blocked_pending_contract"
+  },
+  {
+    "control_id": "helix.ask.shared_live_room.native-hosted-room-interpreter-proposal-review.retry-the-exact-queue-request",
+    "surface_id": "helix.ask.shared_live_room",
+    "account_scope": "user_feature_gated",
+    "interaction_kind": "human_only",
+    "authority_state": "blocked_pending_contract"
+  },
+  {
+    "control_id": "helix.ask.shared_live_room.native-hosted-room-interpreter-results-panel.refresh-ai-sourced-task-results",
+    "surface_id": "helix.ask.shared_live_room",
+    "account_scope": "user_feature_gated",
+    "interaction_kind": "human_only",
+    "authority_state": "blocked_pending_contract"
+  },
+  {
+    "control_id": "helix.ask.shared_live_room.native-hosted-room-interpreter-results-panel.review-result",
+    "surface_id": "helix.ask.shared_live_room",
+    "account_scope": "user_feature_gated",
+    "interaction_kind": "human_only",
+    "authority_state": "blocked_pending_contract"
+  },
+  {
+    "control_id": "helix.ask.shared_live_room.native-hosted-room-interpreter-results-panel.share-reviewed-ai-task-result",
+    "surface_id": "helix.ask.shared_live_room",
+    "account_scope": "user_feature_gated",
+    "interaction_kind": "human_only",
+    "authority_state": "blocked_pending_contract"
+  },
+  {
+    "control_id": "helix.ask.shared_live_room.native-hosted-room-interpreter-status.refresh-ai-status",
+    "surface_id": "helix.ask.shared_live_room",
+    "account_scope": "user_feature_gated",
+    "interaction_kind": "human_only",
+    "authority_state": "blocked_pending_contract"
+  },
+  {
+    "control_id": "helix.ask.shared_live_room.native-hosted-room-interpreter-status.prepare-shared-ai-for-this-room",
+    "surface_id": "helix.ask.shared_live_room",
+    "account_scope": "user_feature_gated",
+    "interaction_kind": "human_only",
+    "authority_state": "blocked_pending_contract"
+  },
+  {
+    "control_id": "helix.ask.shared_live_room.native-hosted-room-interpreter-status.use-my-configured-api-key-for-this-hosted-room",
+    "surface_id": "helix.ask.shared_live_room",
+    "account_scope": "user_feature_gated",
+    "interaction_kind": "human_only",
+    "authority_state": "blocked_pending_contract"
+  },
+  {
+    "control_id": "helix.ask.shared_live_room.native-hosted-room-interpreter-status.enable-three-member-text-evaluation",
+    "surface_id": "helix.ask.shared_live_room",
+    "account_scope": "user_feature_gated",
+    "interaction_kind": "human_only",
+    "authority_state": "blocked_pending_contract"
+  },
+  {
+    "control_id": "helix.ask.shared_live_room.native-hosted-room-interpreter-turn-history.void-review-turn",
+    "surface_id": "helix.ask.shared_live_room",
+    "account_scope": "user_feature_gated",
+    "interaction_kind": "human_only",
+    "authority_state": "blocked_pending_contract"
+  },
+  {
+    "control_id": "helix.ask.shared_live_room.native-hosted-room-interpreter-turn-history.run-one-shared-ai-turn-with-my-open-ai-api-key-api-charges-may-apply",
+    "surface_id": "helix.ask.shared_live_room",
+    "account_scope": "user_feature_gated",
+    "interaction_kind": "human_only",
+    "authority_state": "blocked_pending_contract"
+  },
+  {
+    "control_id": "helix.ask.shared_live_room.native-hosted-room-interpreter-turn-history.run-with-my-open-ai-api-key-api-charges-may-apply",
+    "surface_id": "helix.ask.shared_live_room",
+    "account_scope": "user_feature_gated",
+    "interaction_kind": "human_only",
+    "authority_state": "blocked_pending_contract"
+  },
+  {
+    "control_id": "helix.ask.shared_live_room.native-hosted-room-interpreter-turn-history.void-stop-turn-request-id",
+    "surface_id": "helix.ask.shared_live_room",
+    "account_scope": "user_feature_gated",
+    "interaction_kind": "human_only",
+    "authority_state": "blocked_pending_contract"
+  },
+  {
+    "control_id": "helix.ask.shared_live_room.native-hosted-room-results-panel.refresh-private-reports",
+    "surface_id": "helix.ask.shared_live_room",
+    "account_scope": "user_feature_gated",
+    "interaction_kind": "human_only",
+    "authority_state": "blocked_pending_contract"
+  },
+  {
+    "control_id": "helix.ask.shared_live_room.native-hosted-room-results-panel.review-report",
+    "surface_id": "helix.ask.shared_live_room",
+    "account_scope": "user_feature_gated",
+    "interaction_kind": "human_only",
+    "authority_state": "blocked_pending_contract"
+  },
+  {
+    "control_id": "helix.ask.shared_live_room.native-hosted-room-results-panel.share-report",
+    "surface_id": "helix.ask.shared_live_room",
+    "account_scope": "user_feature_gated",
+    "interaction_kind": "human_only",
+    "authority_state": "blocked_pending_contract"
+  },
+  {
+    "control_id": "helix.ask.shared_live_room.native-hosted-room-results-panel.send-shared-command-report-to-gpt-live",
+    "surface_id": "helix.ask.shared_live_room",
+    "account_scope": "user_feature_gated",
+    "interaction_kind": "human_only",
+    "authority_state": "blocked_pending_contract"
+  },
+  {
+    "control_id": "helix.ask.shared_live_room.native-hosted-room-task-panel.refresh-owner-selection",
+    "surface_id": "helix.ask.shared_live_room",
+    "account_scope": "user_feature_gated",
+    "interaction_kind": "human_only",
+    "authority_state": "blocked_pending_contract"
+  },
+  {
+    "control_id": "helix.ask.shared_live_room.native-hosted-room-task-panel.void-run-true",
+    "surface_id": "helix.ask.shared_live_room",
+    "account_scope": "user_feature_gated",
+    "interaction_kind": "human_only",
+    "authority_state": "blocked_pending_contract"
+  },
+  {
+    "control_id": "helix.ask.shared_live_room.native-hosted-room-text-conversation.write-in-console",
+    "surface_id": "helix.ask.shared_live_room",
+    "account_scope": "user_feature_gated",
+    "interaction_kind": "human_only",
+    "authority_state": "blocked_pending_contract"
+  },
+  {
+    "control_id": "helix.ask.shared_live_room.native-hosted-room-text-conversation.textarea",
+    "surface_id": "helix.ask.shared_live_room",
+    "account_scope": "user_feature_gated",
+    "interaction_kind": "configure",
+    "authority_state": "blocked_pending_contract"
+  },
+  {
+    "control_id": "helix.ask.shared_live_room.native-hosted-room-text-conversation.send-to-room",
+    "surface_id": "helix.ask.shared_live_room",
+    "account_scope": "user_feature_gated",
+    "interaction_kind": "human_only",
+    "authority_state": "blocked_pending_contract"
+  },
+  {
+    "control_id": "helix.ask.shared_live_room.native-hosted-room-text-release-controls.refresh-my-ai-access",
+    "surface_id": "helix.ask.shared_live_room",
+    "account_scope": "user_feature_gated",
+    "interaction_kind": "human_only",
+    "authority_state": "blocked_pending_contract"
+  },
+  {
+    "control_id": "helix.ask.shared_live_room.native-hosted-room-text-release-controls.void-change-message-message-id-release-revoke-release",
+    "surface_id": "helix.ask.shared_live_room",
+    "account_scope": "user_feature_gated",
+    "interaction_kind": "human_only",
+    "authority_state": "blocked_pending_contract"
+  },
+  {
+    "control_id": "helix.ask.shared_live_room.native-hosted-room-text-release-controls.void-request-turn-message-message-id",
+    "surface_id": "helix.ask.shared_live_room",
+    "account_scope": "user_feature_gated",
+    "interaction_kind": "human_only",
+    "authority_state": "blocked_pending_contract"
+  },
+  {
+    "control_id": "helix.ask.shared_live_room.native-hosted-room-voice-channel.void-state-active-bridge-current-stop-bridge-current-start",
+    "surface_id": "helix.ask.shared_live_room",
+    "account_scope": "user_feature_gated",
+    "interaction_kind": "human_only",
+    "authority_state": "blocked_pending_contract"
+  },
+  {
+    "control_id": "helix.ask.shared_live_room.native-minecraft-player-sharing-queue.void-refresh",
+    "surface_id": "helix.ask.shared_live_room",
+    "account_scope": "user_feature_gated",
+    "interaction_kind": "human_only",
+    "authority_state": "blocked_pending_contract"
+  },
+  {
+    "control_id": "helix.ask.shared_live_room.native-minecraft-player-sharing-queue.fabric-world-for-sharing-requests",
+    "surface_id": "helix.ask.shared_live_room",
+    "account_scope": "user_feature_gated",
+    "interaction_kind": "configure",
+    "authority_state": "blocked_pending_contract"
+  },
+  {
+    "control_id": "helix.ask.shared_live_room.native-room-connection-panel.authorize-room-service",
+    "surface_id": "helix.ask.shared_live_room",
+    "account_scope": "user_feature_gated",
+    "interaction_kind": "human_only",
+    "authority_state": "blocked_pending_contract"
+  },
+  {
+    "control_id": "helix.ask.shared_live_room.native-room-connection-panel.refresh-connection",
+    "surface_id": "helix.ask.shared_live_room",
+    "account_scope": "user_feature_gated",
+    "interaction_kind": "human_only",
+    "authority_state": "blocked_pending_contract"
+  },
+  {
+    "control_id": "helix.ask.shared_live_room.native-room-connection-panel.void-disconnect",
+    "surface_id": "helix.ask.shared_live_room",
+    "account_scope": "user_feature_gated",
+    "interaction_kind": "human_only",
+    "authority_state": "blocked_pending_contract"
+  },
+  {
+    "control_id": "helix.ask.shared_live_room.native-room-connection-panel.load-service-rooms",
+    "surface_id": "helix.ask.shared_live_room",
+    "account_scope": "user_feature_gated",
+    "interaction_kind": "human_only",
+    "authority_state": "blocked_pending_contract"
+  },
+  {
+    "control_id": "helix.ask.shared_live_room.native-room-connection-panel.event-event-prevent-default-void-control-join",
+    "surface_id": "helix.ask.shared_live_room",
+    "account_scope": "user_feature_gated",
+    "interaction_kind": "act",
+    "authority_state": "blocked_pending_contract"
+  },
+  {
+    "control_id": "helix.ask.shared_live_room.native-room-connection-panel.input",
+    "surface_id": "helix.ask.shared_live_room",
+    "account_scope": "user_feature_gated",
+    "interaction_kind": "configure",
+    "authority_state": "blocked_pending_contract"
+  },
+  {
+    "control_id": "helix.ask.shared_live_room.native-room-connection-panel.input.2",
+    "surface_id": "helix.ask.shared_live_room",
+    "account_scope": "user_feature_gated",
+    "interaction_kind": "configure",
+    "authority_state": "blocked_pending_contract"
+  },
+  {
+    "control_id": "helix.ask.shared_live_room.native-room-connection-panel.join-service-room",
+    "surface_id": "helix.ask.shared_live_room",
+    "account_scope": "user_feature_gated",
+    "interaction_kind": "act",
+    "authority_state": "blocked_pending_contract"
+  },
+  {
+    "control_id": "helix.ask.shared_live_room.native-room-connection-panel.void-control-inspect-room-room-id",
+    "surface_id": "helix.ask.shared_live_room",
+    "account_scope": "user_feature_gated",
+    "interaction_kind": "human_only",
+    "authority_state": "blocked_pending_contract"
+  },
+  {
+    "control_id": "helix.ask.shared_live_room.native-room-connection-panel.open-selected-room-in-browser",
+    "surface_id": "helix.ask.shared_live_room",
+    "account_scope": "user_feature_gated",
+    "interaction_kind": "human_only",
+    "authority_state": "blocked_pending_contract"
+  },
+  {
+    "control_id": "helix.ask.shared_live_room.native-room-connection-panel.input.3",
+    "surface_id": "helix.ask.shared_live_room",
+    "account_scope": "user_feature_gated",
+    "interaction_kind": "configure",
+    "authority_state": "blocked_pending_contract"
+  },
+  {
+    "control_id": "helix.ask.shared_live_room.native-room-connection-panel.connect-discord-call-to-gpt-live",
+    "surface_id": "helix.ask.shared_live_room",
+    "account_scope": "user_feature_gated",
+    "interaction_kind": "human_only",
+    "authority_state": "blocked_pending_contract"
+  },
+  {
+    "control_id": "helix.ask.shared_live_room.native-room-connection-panel.stop-discord-gpt-live-bridge",
+    "surface_id": "helix.ask.shared_live_room",
+    "account_scope": "user_feature_gated",
+    "interaction_kind": "human_only",
+    "authority_state": "blocked_pending_contract"
+  },
+  {
+    "control_id": "helix.ask.shared_live_room.native-room-connection-panel.load-this-room-s-sources",
+    "surface_id": "helix.ask.shared_live_room",
+    "account_scope": "user_feature_gated",
+    "interaction_kind": "human_only",
+    "authority_state": "blocked_pending_contract"
+  },
+  {
+    "control_id": "helix.ask.shared_live_room.native-room-connection-panel.button",
+    "surface_id": "helix.ask.shared_live_room",
+    "account_scope": "user_feature_gated",
+    "interaction_kind": "human_only",
+    "authority_state": "blocked_pending_contract"
+  },
+  {
+    "control_id": "helix.ask.shared_live_room.native-room-connection-panel.review-mission-in-console",
+    "surface_id": "helix.ask.shared_live_room",
+    "account_scope": "user_feature_gated",
+    "interaction_kind": "human_only",
+    "authority_state": "blocked_pending_contract"
+  },
+  {
+    "control_id": "helix.ask.shared_live_room.native-room-instructions-panel.load-captured-instructions",
+    "surface_id": "helix.ask.shared_live_room",
+    "account_scope": "user_feature_gated",
+    "interaction_kind": "human_only",
+    "authority_state": "blocked_pending_contract"
+  },
+  {
+    "control_id": "helix.ask.shared_live_room.native-room-instructions-panel.minecraft-world-for-reviewed-instruction",
+    "surface_id": "helix.ask.shared_live_room",
+    "account_scope": "user_feature_gated",
+    "interaction_kind": "configure",
+    "authority_state": "blocked_pending_contract"
+  },
+  {
+    "control_id": "helix.ask.shared_live_room.native-room-instructions-panel.input",
+    "surface_id": "helix.ask.shared_live_room",
+    "account_scope": "user_feature_gated",
+    "interaction_kind": "configure",
+    "authority_state": "blocked_pending_contract"
+  },
+  {
+    "control_id": "helix.ask.shared_live_room.native-room-instructions-panel.52-69-4",
+    "surface_id": "helix.ask.shared_live_room",
+    "account_scope": "user_feature_gated",
+    "interaction_kind": "configure",
+    "authority_state": "blocked_pending_contract"
+  },
+  {
+    "control_id": "helix.ask.shared_live_room.native-room-instructions-panel.48-71-4",
+    "surface_id": "helix.ask.shared_live_room",
+    "account_scope": "user_feature_gated",
+    "interaction_kind": "configure",
+    "authority_state": "blocked_pending_contract"
+  },
+  {
+    "control_id": "helix.ask.shared_live_room.native-room-instructions-panel.minecraft-stone-bricks",
+    "surface_id": "helix.ask.shared_live_room",
+    "account_scope": "user_feature_gated",
+    "interaction_kind": "configure",
+    "authority_state": "blocked_pending_contract"
+  },
+  {
+    "control_id": "helix.ask.shared_live_room.native-room-instructions-panel.remove-region",
+    "surface_id": "helix.ask.shared_live_room",
+    "account_scope": "user_feature_gated",
+    "interaction_kind": "human_only",
+    "authority_state": "blocked_pending_contract"
+  },
+  {
+    "control_id": "helix.ask.shared_live_room.native-room-instructions-panel.add-region",
+    "surface_id": "helix.ask.shared_live_room",
+    "account_scope": "user_feature_gated",
+    "interaction_kind": "human_only",
+    "authority_state": "blocked_pending_contract"
+  },
+  {
+    "control_id": "helix.ask.shared_live_room.native-room-instructions-panel.captured-instruction-to-queue",
+    "surface_id": "helix.ask.shared_live_room",
+    "account_scope": "user_feature_gated",
+    "interaction_kind": "configure",
+    "authority_state": "blocked_pending_contract"
+  },
+  {
+    "control_id": "helix.ask.shared_live_room.native-room-instructions-panel.input.2",
+    "surface_id": "helix.ask.shared_live_room",
+    "account_scope": "user_feature_gated",
+    "interaction_kind": "configure",
+    "authority_state": "blocked_pending_contract"
+  },
+  {
+    "control_id": "helix.ask.shared_live_room.native-room-instructions-panel.queue-reviewed-instruction",
+    "surface_id": "helix.ask.shared_live_room",
+    "account_scope": "user_feature_gated",
+    "interaction_kind": "human_only",
+    "authority_state": "blocked_pending_contract"
+  },
+  {
+    "control_id": "helix.ask.shared_live_room.native-shared-interpreter-reports-panel.load-shared-ai-task-reports",
+    "surface_id": "helix.ask.shared_live_room",
+    "account_scope": "user_feature_gated",
+    "interaction_kind": "human_only",
+    "authority_state": "blocked_pending_contract"
+  },
+  {
+    "control_id": "helix.ask.shared_live_room.native-shared-interpreter-reports-panel.open-ai-task-report",
+    "surface_id": "helix.ask.shared_live_room",
+    "account_scope": "user_feature_gated",
+    "interaction_kind": "human_only",
+    "authority_state": "blocked_pending_contract"
+  },
+  {
+    "control_id": "helix.ask.shared_live_room.native-shared-room-reports-panel.load-shared-reports",
+    "surface_id": "helix.ask.shared_live_room",
+    "account_scope": "user_feature_gated",
+    "interaction_kind": "human_only",
+    "authority_state": "blocked_pending_contract"
+  },
+  {
+    "control_id": "helix.ask.shared_live_room.native-shared-room-reports-panel.open-shared-report",
+    "surface_id": "helix.ask.shared_live_room",
+    "account_scope": "user_feature_gated",
+    "interaction_kind": "human_only",
+    "authority_state": "blocked_pending_contract"
+  },
+  {
+    "control_id": "helix.ask.shared_live_room.private-managed-discord-voice.start-one-contract-approved-managed-call",
+    "surface_id": "helix.ask.shared_live_room",
+    "account_scope": "user_feature_gated",
+    "interaction_kind": "human_only",
+    "authority_state": "blocked_pending_contract"
+  },
+  {
+    "control_id": "helix.ask.shared_live_room.reviewed-room-instruction-panel.load-captures-for-native-transfer",
+    "surface_id": "helix.ask.shared_live_room",
+    "account_scope": "user_feature_gated",
+    "interaction_kind": "human_only",
+    "authority_state": "blocked_pending_contract"
+  },
+  {
+    "control_id": "helix.ask.shared_live_room.reviewed-room-instruction-panel.captured-instruction-to-transfer",
+    "surface_id": "helix.ask.shared_live_room",
+    "account_scope": "user_feature_gated",
+    "interaction_kind": "configure",
+    "authority_state": "blocked_pending_contract"
+  },
+  {
+    "control_id": "helix.ask.shared_live_room.reviewed-room-instruction-panel.input",
+    "surface_id": "helix.ask.shared_live_room",
+    "account_scope": "user_feature_gated",
+    "interaction_kind": "configure",
+    "authority_state": "blocked_pending_contract"
+  },
+  {
+    "control_id": "helix.ask.shared_live_room.reviewed-room-instruction-panel.transfer-reviewed-instruction",
+    "surface_id": "helix.ask.shared_live_room",
+    "account_scope": "user_feature_gated",
+    "interaction_kind": "human_only",
+    "authority_state": "blocked_pending_contract"
+  },
+  {
+    "control_id": "helix.ask.shared_live_room.room-mission-activity-preview.if-overlay-requested-current-set-overlay-status-stopping-over-game-hud-v",
+    "surface_id": "helix.ask.shared_live_room",
+    "account_scope": "user_feature_gated",
+    "interaction_kind": "human_only",
+    "authority_state": "blocked_pending_contract"
+  },
+  {
+    "control_id": "helix.ask.shared_live_room.room-mission-text-owner-review-panel.void-load",
+    "surface_id": "helix.ask.shared_live_room",
+    "account_scope": "user_feature_gated",
+    "interaction_kind": "human_only",
+    "authority_state": "blocked_pending_contract"
+  },
+  {
+    "control_id": "helix.ask.shared_live_room.room-mission-text-owner-review-panel.verify-displayed-message",
+    "surface_id": "helix.ask.shared_live_room",
+    "account_scope": "user_feature_gated",
+    "interaction_kind": "human_only",
+    "authority_state": "blocked_pending_contract"
+  },
+  {
+    "control_id": "helix.ask.shared_live_room.room-mission-text-owner-review-panel.input",
+    "surface_id": "helix.ask.shared_live_room",
+    "account_scope": "user_feature_gated",
+    "interaction_kind": "configure",
+    "authority_state": "blocked_pending_contract"
+  },
+  {
+    "control_id": "helix.ask.shared_live_room.room-mission-text-owner-review-panel.record-owner-approval",
+    "surface_id": "helix.ask.shared_live_room",
+    "account_scope": "user_feature_gated",
+    "interaction_kind": "human_only",
+    "authority_state": "blocked_pending_contract"
+  },
+  {
+    "control_id": "helix.ask.shared_live_room.room-mission-text-owner-review-panel.input.2",
+    "surface_id": "helix.ask.shared_live_room",
+    "account_scope": "user_feature_gated",
+    "interaction_kind": "configure",
+    "authority_state": "blocked_pending_contract"
+  },
+  {
+    "control_id": "helix.ask.shared_live_room.room-mission-text-owner-review-panel.send-approved-text-to-codex",
+    "surface_id": "helix.ask.shared_live_room",
+    "account_scope": "user_feature_gated",
+    "interaction_kind": "human_only",
+    "authority_state": "blocked_pending_contract"
+  },
+  {
+    "control_id": "helix.ask.shared_live_room.room-mission-text-owner-review-panel.check-task-pickup",
+    "surface_id": "helix.ask.shared_live_room",
+    "account_scope": "user_feature_gated",
+    "interaction_kind": "human_only",
+    "authority_state": "blocked_pending_contract"
+  },
+  {
+    "control_id": "helix.ask.shared_live_room.room-service-entry.open",
+    "surface_id": "helix.ask.shared_live_room",
+    "account_scope": "user_feature_gated",
+    "interaction_kind": "human_only",
+    "authority_state": "blocked_pending_contract"
+  },
+  {
+    "control_id": "helix.ask.shared_live_room.room-service-entry.dismiss",
+    "surface_id": "helix.ask.shared_live_room",
+    "account_scope": "user_feature_gated",
+    "interaction_kind": "human_only",
+    "authority_state": "blocked_pending_contract"
+  },
+  {
+    "control_id": "helix.ask.shared_live_room.shared-live-room-active-panel.write-to-room-members",
+    "surface_id": "helix.ask.shared_live_room",
+    "account_scope": "user_feature_gated",
+    "interaction_kind": "human_only",
+    "authority_state": "blocked_pending_contract"
+  },
+  {
+    "control_id": "helix.ask.shared_live_room.shared-live-room-active-panel.open-ask-helix",
+    "surface_id": "helix.ask.shared_live_room",
+    "account_scope": "user_feature_gated",
+    "interaction_kind": "human_only",
+    "authority_state": "blocked_pending_contract"
+  },
+  {
+    "control_id": "helix.ask.shared_live_room.shared-live-room-active-panel.open-cloud-agent-dm",
+    "surface_id": "helix.ask.shared_live_room",
+    "account_scope": "user_feature_gated",
+    "interaction_kind": "human_only",
+    "authority_state": "blocked_pending_contract"
+  },
+  {
+    "control_id": "helix.ask.shared_live_room.shared-live-room-active-panel.review-task-handoff",
+    "surface_id": "helix.ask.shared_live_room",
+    "account_scope": "user_feature_gated",
+    "interaction_kind": "human_only",
+    "authority_state": "blocked_pending_contract"
+  },
+  {
+    "control_id": "helix.ask.shared_live_room.shared-live-room-active-panel.people-amp-permissions",
+    "surface_id": "helix.ask.shared_live_room",
+    "account_scope": "user_feature_gated",
+    "interaction_kind": "human_only",
     "authority_state": "blocked_pending_contract"
   },
   {
@@ -733,6 +1664,20 @@ export const HELIX_PUBLIC_UI_CONTROL_CATALOG =
   },
   {
     "control_id": "helix.ask.shared_live_room.shared-live-room-active-panel.disconnect-audio",
+    "surface_id": "helix.ask.shared_live_room",
+    "account_scope": "user_feature_gated",
+    "interaction_kind": "act",
+    "authority_state": "blocked_pending_contract"
+  },
+  {
+    "control_id": "helix.ask.shared_live_room.shared-live-room-active-panel.resume-room-playback",
+    "surface_id": "helix.ask.shared_live_room",
+    "account_scope": "user_feature_gated",
+    "interaction_kind": "configure",
+    "authority_state": "blocked_pending_contract"
+  },
+  {
+    "control_id": "helix.ask.shared_live_room.shared-live-room-active-panel.void-leave",
     "surface_id": "helix.ask.shared_live_room",
     "account_scope": "user_feature_gated",
     "interaction_kind": "act",
@@ -816,6 +1761,13 @@ export const HELIX_PUBLIC_UI_CONTROL_CATALOG =
     "authority_state": "blocked_pending_contract"
   },
   {
+    "control_id": "helix.ask.shared_live_room.shared-live-room-dialog.close-shared-gpt-live-room-dialog",
+    "surface_id": "helix.ask.shared_live_room",
+    "account_scope": "user_feature_gated",
+    "interaction_kind": "navigate",
+    "authority_state": "blocked_pending_contract"
+  },
+  {
     "control_id": "helix.ask.shared_live_room.shared-live-room-dialog.close-shared-gpt-live-room",
     "surface_id": "helix.ask.shared_live_room",
     "account_scope": "user_feature_gated",
@@ -837,98 +1789,126 @@ export const HELIX_PUBLIC_UI_CONTROL_CATALOG =
     "authority_state": "blocked_pending_contract"
   },
   {
-    "control_id": "helix.ask.shared_live_room.shared-live-room-dialog.close-shared-gpt-live-room-dialog",
-    "surface_id": "helix.ask.shared_live_room",
-    "account_scope": "user_feature_gated",
-    "interaction_kind": "navigate",
-    "authority_state": "blocked_pending_contract"
-  },
-  {
-    "control_id": "helix.ask.shared_live_room:client/src/components/helix/ask-console/shared-live-room/SharedLiveRoomMissionPanel.tsx:line:102:select:occurrence:0",
-    "surface_id": "helix.ask.shared_live_room",
-    "account_scope": "user_feature_gated",
-    "interaction_kind": "configure",
-    "authority_state": "blocked_pending_contract"
-  },
-  {
-    "control_id": "helix.ask.shared_live_room:client/src/components/helix/ask-console/shared-live-room/SharedLiveRoomMissionPanel.tsx:line:113:input:occurrence:0",
-    "surface_id": "helix.ask.shared_live_room",
-    "account_scope": "user_feature_gated",
-    "interaction_kind": "configure",
-    "authority_state": "blocked_pending_contract"
-  },
-  {
-    "control_id": "helix.ask.shared_live_room:client/src/components/helix/ask-console/shared-live-room/SharedLiveRoomMissionPanel.tsx:line:115:button:occurrence:0",
+    "control_id": "helix.ask.shared_live_room.shared-live-room-mission-panel.refresh-room-task",
     "surface_id": "helix.ask.shared_live_room",
     "account_scope": "user_feature_gated",
     "interaction_kind": "human_only",
     "authority_state": "blocked_pending_contract"
   },
   {
-    "control_id": "helix.ask.shared_live_room:client/src/components/helix/ask-console/shared-live-room/SharedLiveRoomMissionPanel.tsx:line:70:button:occurrence:0",
+    "control_id": "helix.ask.shared_live_room.shared-live-room-mission-panel.load-retained-handoff-status",
     "surface_id": "helix.ask.shared_live_room",
     "account_scope": "user_feature_gated",
     "interaction_kind": "human_only",
     "authority_state": "blocked_pending_contract"
   },
   {
-    "control_id": "helix.ask.shared_live_room:client/src/components/helix/ask-console/shared-live-room/SharedLiveRoomMissionPanel.tsx:line:76:button:occurrence:0",
+    "control_id": "helix.ask.shared_live_room.shared-live-room-mission-panel.check-verified-task-reports",
     "surface_id": "helix.ask.shared_live_room",
     "account_scope": "user_feature_gated",
     "interaction_kind": "human_only",
     "authority_state": "blocked_pending_contract"
   },
   {
-    "control_id": "helix.ask.shared_live_room:client/src/components/helix/ask-console/shared-live-room/SharedLiveRoomMissionPanel.tsx:line:86:input:occurrence:0",
-    "surface_id": "helix.ask.shared_live_room",
-    "account_scope": "user_feature_gated",
-    "interaction_kind": "configure",
-    "authority_state": "blocked_pending_contract"
-  },
-  {
-    "control_id": "helix.ask.shared_live_room:client/src/components/helix/ask-console/shared-live-room/SharedLiveRoomMissionPanel.tsx:line:88:button:occurrence:0",
+    "control_id": "helix.ask.shared_live_room.shared-live-room-mission-panel.revoke-room-mission",
     "surface_id": "helix.ask.shared_live_room",
     "account_scope": "user_feature_gated",
     "interaction_kind": "human_only",
     "authority_state": "blocked_pending_contract"
   },
   {
-    "control_id": "helix.ask.shared_live_room:client/src/components/helix/ask-console/shared-live-room/SharedLiveRoomOwnerResultsPanel.tsx:line:100:select:occurrence:0",
-    "surface_id": "helix.ask.shared_live_room",
-    "account_scope": "user_feature_gated",
-    "interaction_kind": "configure",
-    "authority_state": "blocked_pending_contract"
-  },
-  {
-    "control_id": "helix.ask.shared_live_room:client/src/components/helix/ask-console/shared-live-room/SharedLiveRoomOwnerResultsPanel.tsx:line:114:select:occurrence:0",
-    "surface_id": "helix.ask.shared_live_room",
-    "account_scope": "user_feature_gated",
-    "interaction_kind": "configure",
-    "authority_state": "blocked_pending_contract"
-  },
-  {
-    "control_id": "helix.ask.shared_live_room:client/src/components/helix/ask-console/shared-live-room/SharedLiveRoomOwnerResultsPanel.tsx:line:125:textarea:occurrence:0",
-    "surface_id": "helix.ask.shared_live_room",
-    "account_scope": "user_feature_gated",
-    "interaction_kind": "configure",
-    "authority_state": "blocked_pending_contract"
-  },
-  {
-    "control_id": "helix.ask.shared_live_room:client/src/components/helix/ask-console/shared-live-room/SharedLiveRoomOwnerResultsPanel.tsx:line:129:input:occurrence:0",
-    "surface_id": "helix.ask.shared_live_room",
-    "account_scope": "user_feature_gated",
-    "interaction_kind": "configure",
-    "authority_state": "blocked_pending_contract"
-  },
-  {
-    "control_id": "helix.ask.shared_live_room:client/src/components/helix/ask-console/shared-live-room/SharedLiveRoomOwnerResultsPanel.tsx:line:133:button:occurrence:0",
+    "control_id": "helix.ask.shared_live_room.shared-live-room-mission-panel.open-agent-access-for-task-pairing",
     "surface_id": "helix.ask.shared_live_room",
     "account_scope": "user_feature_gated",
     "interaction_kind": "human_only",
     "authority_state": "blocked_pending_contract"
   },
   {
-    "control_id": "helix.ask.shared_live_room:client/src/components/helix/ask-console/shared-live-room/SharedLiveRoomOwnerResultsPanel.tsx:line:96:button:occurrence:0",
+    "control_id": "helix.ask.shared_live_room.shared-live-room-mission-panel.input",
+    "surface_id": "helix.ask.shared_live_room",
+    "account_scope": "user_feature_gated",
+    "interaction_kind": "configure",
+    "authority_state": "blocked_pending_contract"
+  },
+  {
+    "control_id": "helix.ask.shared_live_room.shared-live-room-mission-panel.select-room-task",
+    "surface_id": "helix.ask.shared_live_room",
+    "account_scope": "user_feature_gated",
+    "interaction_kind": "human_only",
+    "authority_state": "blocked_pending_contract"
+  },
+  {
+    "control_id": "helix.ask.shared_live_room.shared-live-room-mission-panel.open-agent-access-for-task-pairing.2",
+    "surface_id": "helix.ask.shared_live_room",
+    "account_scope": "user_feature_gated",
+    "interaction_kind": "human_only",
+    "authority_state": "blocked_pending_contract"
+  },
+  {
+    "control_id": "helix.ask.shared_live_room.shared-live-room-mission-panel.captured-room-instruction",
+    "surface_id": "helix.ask.shared_live_room",
+    "account_scope": "user_feature_gated",
+    "interaction_kind": "configure",
+    "authority_state": "blocked_pending_contract"
+  },
+  {
+    "control_id": "helix.ask.shared_live_room.shared-live-room-mission-panel.input.2",
+    "surface_id": "helix.ask.shared_live_room",
+    "account_scope": "user_feature_gated",
+    "interaction_kind": "configure",
+    "authority_state": "blocked_pending_contract"
+  },
+  {
+    "control_id": "helix.ask.shared_live_room.shared-live-room-mission-panel.send-reviewed-instruction",
+    "surface_id": "helix.ask.shared_live_room",
+    "account_scope": "user_feature_gated",
+    "interaction_kind": "human_only",
+    "authority_state": "blocked_pending_contract"
+  },
+  {
+    "control_id": "helix.ask.shared_live_room.shared-live-room-mission-panel.check-task-pickup",
+    "surface_id": "helix.ask.shared_live_room",
+    "account_scope": "user_feature_gated",
+    "interaction_kind": "human_only",
+    "authority_state": "blocked_pending_contract"
+  },
+  {
+    "control_id": "helix.ask.shared_live_room.shared-live-room-owner-results-panel.report-location",
+    "surface_id": "helix.ask.shared_live_room",
+    "account_scope": "user_feature_gated",
+    "interaction_kind": "configure",
+    "authority_state": "blocked_pending_contract"
+  },
+  {
+    "control_id": "helix.ask.shared_live_room.shared-live-room-owner-results-panel.task-report",
+    "surface_id": "helix.ask.shared_live_room",
+    "account_scope": "user_feature_gated",
+    "interaction_kind": "configure",
+    "authority_state": "blocked_pending_contract"
+  },
+  {
+    "control_id": "helix.ask.shared_live_room.shared-live-room-owner-results-panel.what-should-the-room-understand",
+    "surface_id": "helix.ask.shared_live_room",
+    "account_scope": "user_feature_gated",
+    "interaction_kind": "configure",
+    "authority_state": "blocked_pending_contract"
+  },
+  {
+    "control_id": "helix.ask.shared_live_room.shared-live-room-owner-results-panel.input",
+    "surface_id": "helix.ask.shared_live_room",
+    "account_scope": "user_feature_gated",
+    "interaction_kind": "configure",
+    "authority_state": "blocked_pending_contract"
+  },
+  {
+    "control_id": "helix.ask.shared_live_room.shared-live-room-owner-results-panel.void-explain",
+    "surface_id": "helix.ask.shared_live_room",
+    "account_scope": "user_feature_gated",
+    "interaction_kind": "human_only",
+    "authority_state": "blocked_pending_contract"
+  },
+  {
+    "control_id": "helix.ask.shared_live_room.shared-live-room-owner-results-panel.refresh-results",
     "surface_id": "helix.ask.shared_live_room",
     "account_scope": "user_feature_gated",
     "interaction_kind": "human_only",
@@ -1180,6 +2160,27 @@ export const HELIX_PUBLIC_UI_CONTROL_CATALOG =
     "authority_state": "blocked_pending_contract"
   },
   {
+    "control_id": "helix.ask.shared_live_room.shared-live-room-player-embodiment-panel.select",
+    "surface_id": "helix.ask.shared_live_room",
+    "account_scope": "user_feature_gated",
+    "interaction_kind": "configure",
+    "authority_state": "blocked_pending_contract"
+  },
+  {
+    "control_id": "helix.ask.shared_live_room.shared-live-room-player-embodiment-panel.select.2",
+    "surface_id": "helix.ask.shared_live_room",
+    "account_scope": "user_feature_gated",
+    "interaction_kind": "configure",
+    "authority_state": "blocked_pending_contract"
+  },
+  {
+    "control_id": "helix.ask.shared_live_room.shared-live-room-player-embodiment-panel.select.3",
+    "surface_id": "helix.ask.shared_live_room",
+    "account_scope": "user_feature_gated",
+    "interaction_kind": "configure",
+    "authority_state": "blocked_pending_contract"
+  },
+  {
     "control_id": "helix.ask.shared_live_room.shared-live-room-player-embodiment-panel.input",
     "surface_id": "helix.ask.shared_live_room",
     "account_scope": "user_feature_gated",
@@ -1251,7 +2252,7 @@ export const HELIX_PUBLIC_UI_CONTROL_CATALOG =
     "authority_state": "blocked_pending_contract"
   },
   {
-    "control_id": "helix.ask.shared_live_room:client/src/components/helix/ask-console/shared-live-room/SharedLiveRoomPlayerEmbodimentPanel.tsx:line:894:textarea:occurrence:0",
+    "control_id": "helix.ask.shared_live_room.shared-live-room-player-embodiment-panel.minecraft-play-objective",
     "surface_id": "helix.ask.shared_live_room",
     "account_scope": "user_feature_gated",
     "interaction_kind": "configure",
@@ -1262,27 +2263,6 @@ export const HELIX_PUBLIC_UI_CONTROL_CATALOG =
     "surface_id": "helix.ask.shared_live_room",
     "account_scope": "user_feature_gated",
     "interaction_kind": "act",
-    "authority_state": "blocked_pending_contract"
-  },
-  {
-    "control_id": "helix.ask.shared_live_room.shared-live-room-player-embodiment-panel.select",
-    "surface_id": "helix.ask.shared_live_room",
-    "account_scope": "user_feature_gated",
-    "interaction_kind": "configure",
-    "authority_state": "blocked_pending_contract"
-  },
-  {
-    "control_id": "helix.ask.shared_live_room.shared-live-room-player-embodiment-panel.select.2",
-    "surface_id": "helix.ask.shared_live_room",
-    "account_scope": "user_feature_gated",
-    "interaction_kind": "configure",
-    "authority_state": "blocked_pending_contract"
-  },
-  {
-    "control_id": "helix.ask.shared_live_room.shared-live-room-player-embodiment-panel.select.3",
-    "surface_id": "helix.ask.shared_live_room",
-    "account_scope": "user_feature_gated",
-    "interaction_kind": "configure",
     "authority_state": "blocked_pending_contract"
   },
   {
@@ -1309,6 +2289,13 @@ export const HELIX_PUBLIC_UI_CONTROL_CATALOG =
     "route_contract_id": "room.floor.release"
   },
   {
+    "control_id": "helix.ask.shared-live-rooms-access",
+    "surface_id": "helix.ask.shared_live_room",
+    "account_scope": "user_feature_gated",
+    "interaction_kind": "configure",
+    "authority_state": "blocked_pending_contract"
+  },
+  {
     "control_id": "helix.ask.shared_live_room.open_existing_room",
     "surface_id": "helix.ask.shared_live_room",
     "account_scope": "user_feature_gated",
@@ -1324,6 +2311,13 @@ export const HELIX_PUBLIC_UI_CONTROL_CATALOG =
   },
   {
     "control_id": "helix.ask.shared_live_room.room_title_input",
+    "surface_id": "helix.ask.shared_live_room",
+    "account_scope": "user_feature_gated",
+    "interaction_kind": "configure",
+    "authority_state": "blocked_pending_contract"
+  },
+  {
+    "control_id": "helix.ask.shared_live_room.shared-live-room-setup-panel.select",
     "surface_id": "helix.ask.shared_live_room",
     "account_scope": "user_feature_gated",
     "interaction_kind": "configure",
@@ -1355,6 +2349,27 @@ export const HELIX_PUBLIC_UI_CONTROL_CATALOG =
     "surface_id": "helix.ask.shared_live_room",
     "account_scope": "user_feature_gated",
     "interaction_kind": "act",
+    "authority_state": "blocked_pending_contract"
+  },
+  {
+    "control_id": "helix.ask.shared_live_room.shared-live-room-source-bindings-panel.select",
+    "surface_id": "helix.ask.shared_live_room",
+    "account_scope": "user_feature_gated",
+    "interaction_kind": "configure",
+    "authority_state": "blocked_pending_contract"
+  },
+  {
+    "control_id": "helix.ask.shared_live_room.shared-live-room-source-bindings-panel.pair-in-game",
+    "surface_id": "helix.ask.shared_live_room",
+    "account_scope": "user_feature_gated",
+    "interaction_kind": "act",
+    "authority_state": "blocked_pending_contract"
+  },
+  {
+    "control_id": "helix.ask.shared_live_room.shared-live-room-source-bindings-panel.advanced-fallback-reveal-and-install-the-full-source-configuration-manua",
+    "surface_id": "helix.ask.shared_live_room",
+    "account_scope": "user_feature_gated",
+    "interaction_kind": "navigate",
     "authority_state": "blocked_pending_contract"
   },
   {
@@ -1505,24 +2520,24 @@ export const HELIX_PUBLIC_UI_CONTROL_CATALOG =
     "authority_state": "blocked_pending_contract"
   },
   {
-    "control_id": "helix.ask.shared_live_room.shared-live-room-source-bindings-panel.select",
+    "control_id": "helix.ask.shared_live_room.shared-live-room-text-conversation.write-in-console",
+    "surface_id": "helix.ask.shared_live_room",
+    "account_scope": "user_feature_gated",
+    "interaction_kind": "human_only",
+    "authority_state": "blocked_pending_contract"
+  },
+  {
+    "control_id": "helix.ask.shared_live_room.shared-live-room-text-conversation.textarea",
     "surface_id": "helix.ask.shared_live_room",
     "account_scope": "user_feature_gated",
     "interaction_kind": "configure",
     "authority_state": "blocked_pending_contract"
   },
   {
-    "control_id": "helix.ask.shared_live_room.shared-live-room-source-bindings-panel.pair-in-game",
+    "control_id": "helix.ask.shared_live_room.shared-live-room-text-conversation.send-to-room",
     "surface_id": "helix.ask.shared_live_room",
     "account_scope": "user_feature_gated",
-    "interaction_kind": "act",
-    "authority_state": "blocked_pending_contract"
-  },
-  {
-    "control_id": "helix.ask.shared_live_room.shared-live-room-source-bindings-panel.advanced-fallback-reveal-and-install-the-full-source-configuration-manua",
-    "surface_id": "helix.ask.shared_live_room",
-    "account_scope": "user_feature_gated",
-    "interaction_kind": "navigate",
+    "interaction_kind": "human_only",
     "authority_state": "blocked_pending_contract"
   },
   {
@@ -1530,6 +2545,97 @@ export const HELIX_PUBLIC_UI_CONTROL_CATALOG =
     "surface_id": "helix.ask.shared_live_room",
     "account_scope": "user_feature_gated",
     "interaction_kind": "act",
+    "authority_state": "blocked_pending_contract"
+  },
+  {
+    "control_id": "helix.ask.shared_live_room.shared-room-interpreter-preparation-panel.void-change-boolean-preparation",
+    "surface_id": "helix.ask.shared_live_room",
+    "account_scope": "user_feature_gated",
+    "interaction_kind": "human_only",
+    "authority_state": "blocked_pending_contract"
+  },
+  {
+    "control_id": "helix.ask.shared_live_room.shared-room-interpreter-preparation-panel.use-my-configured-api-key-for-room-ai-evaluation",
+    "surface_id": "helix.ask.shared_live_room",
+    "account_scope": "user_feature_gated",
+    "interaction_kind": "human_only",
+    "authority_state": "blocked_pending_contract"
+  },
+  {
+    "control_id": "helix.ask.shared_live_room.shared-room-mission-text-choices.void-show",
+    "surface_id": "helix.ask.shared_live_room",
+    "account_scope": "user_feature_gated",
+    "interaction_kind": "human_only",
+    "authority_state": "blocked_pending_contract"
+  },
+  {
+    "control_id": "helix.ask.shared_live_room.shared-room-mission-text-choices.revoke-mission-selection",
+    "surface_id": "helix.ask.shared_live_room",
+    "account_scope": "user_feature_gated",
+    "interaction_kind": "human_only",
+    "authority_state": "blocked_pending_contract"
+  },
+  {
+    "control_id": "helix.ask.shared_live_room.shared-room-mission-text-choices.review-selection",
+    "surface_id": "helix.ask.shared_live_room",
+    "account_scope": "user_feature_gated",
+    "interaction_kind": "human_only",
+    "authority_state": "blocked_pending_contract"
+  },
+  {
+    "control_id": "helix.ask.shared_live_room.shared-room-mission-text-choices.revoke-earlier-selection",
+    "surface_id": "helix.ask.shared_live_room",
+    "account_scope": "user_feature_gated",
+    "interaction_kind": "human_only",
+    "authority_state": "blocked_pending_contract"
+  },
+  {
+    "control_id": "helix.ask.shared_live_room.shared-room-mission-text-choices.select-this-message-for-owner-review",
+    "surface_id": "helix.ask.shared_live_room",
+    "account_scope": "user_feature_gated",
+    "interaction_kind": "human_only",
+    "authority_state": "blocked_pending_contract"
+  },
+  {
+    "control_id": "helix.ask.shared_live_room.shared-room-mission-text-choices.cancel",
+    "surface_id": "helix.ask.shared_live_room",
+    "account_scope": "user_feature_gated",
+    "interaction_kind": "human_only",
+    "authority_state": "blocked_pending_contract"
+  },
+  {
+    "control_id": "helix.ask.shared_live_room.shared-room-text-release-controls.revoke-future-ai-use",
+    "surface_id": "helix.ask.shared_live_room",
+    "account_scope": "user_feature_gated",
+    "interaction_kind": "human_only",
+    "authority_state": "blocked_pending_contract"
+  },
+  {
+    "control_id": "helix.ask.shared_live_room.shared-room-text-release-controls.review-ai-release",
+    "surface_id": "helix.ask.shared_live_room",
+    "account_scope": "user_feature_gated",
+    "interaction_kind": "human_only",
+    "authority_state": "blocked_pending_contract"
+  },
+  {
+    "control_id": "helix.ask.shared_live_room.shared-room-text-release-controls.approve-this-message-for-evaluation",
+    "surface_id": "helix.ask.shared_live_room",
+    "account_scope": "user_feature_gated",
+    "interaction_kind": "human_only",
+    "authority_state": "blocked_pending_contract"
+  },
+  {
+    "control_id": "helix.ask.shared_live_room.shared-room-text-release-controls.cancel",
+    "surface_id": "helix.ask.shared_live_room",
+    "account_scope": "user_feature_gated",
+    "interaction_kind": "human_only",
+    "authority_state": "blocked_pending_contract"
+  },
+  {
+    "control_id": "helix.ask.shared_live_room.unavailable-room-pill-surface.return-to-ask-helix",
+    "surface_id": "helix.ask.shared_live_room",
+    "account_scope": "user_feature_gated",
+    "interaction_kind": "human_only",
     "authority_state": "blocked_pending_contract"
   },
   {
@@ -1652,31 +2758,101 @@ export const HELIX_PUBLIC_UI_CONTROL_CATALOG =
     "authority_state": "client_local"
   },
   {
-    "control_id": "workstation.panel.account-session:client/src/components/agent-access/LocalHostedSubscription.tsx:line:32:button:occurrence:0",
+    "control_id": "workstation.panel.account-session.discord-task-connections.refresh-saved-setup",
     "surface_id": "workstation.panel.account-session",
     "account_scope": "user",
     "interaction_kind": "human_only",
     "authority_state": "client_local"
   },
   {
-    "control_id": "workstation.panel.account-session:client/src/components/agent-access/LocalHostedSubscription.tsx:line:33:button:occurrence:0",
+    "control_id": "workstation.panel.account-session.captain-keyes-task-access.captain-keyes-desktop-access",
+    "surface_id": "workstation.panel.account-session",
+    "account_scope": "user",
+    "interaction_kind": "configure",
+    "authority_state": "client_local"
+  },
+  {
+    "control_id": "workstation.panel.account-session.captain-keyes-task-access.authorize-access",
     "surface_id": "workstation.panel.account-session",
     "account_scope": "user",
     "interaction_kind": "human_only",
     "authority_state": "client_local"
   },
   {
-    "control_id": "workstation.panel.account-session:client/src/components/agent-access/LocalHostedSubscription.tsx:line:34:button:occurrence:0",
+    "control_id": "workstation.panel.account-session.captain-keyes-task-access.refresh-access",
     "surface_id": "workstation.panel.account-session",
     "account_scope": "user",
     "interaction_kind": "human_only",
     "authority_state": "client_local"
   },
   {
-    "control_id": "workstation.panel.account-session:client/src/components/agent-access/LocalHostedSubscription.tsx:line:35:button:occurrence:0",
+    "control_id": "workstation.panel.account-session.captain-keyes-task-access.disconnect-this-desktop",
     "surface_id": "workstation.panel.account-session",
     "account_scope": "user",
     "interaction_kind": "human_only",
+    "authority_state": "client_local"
+  },
+  {
+    "control_id": "workstation.panel.account-session.captain-keyes-task-access.load-saved-discord-setup",
+    "surface_id": "workstation.panel.account-session",
+    "account_scope": "user",
+    "interaction_kind": "human_only",
+    "authority_state": "client_local"
+  },
+  {
+    "control_id": "workstation.panel.account-session.captain-keyes-task-access.captain-keyes-task-id",
+    "surface_id": "workstation.panel.account-session",
+    "account_scope": "user",
+    "interaction_kind": "configure",
+    "authority_state": "client_local"
+  },
+  {
+    "control_id": "workstation.panel.account-session.captain-keyes-task-access.inspect-task",
+    "surface_id": "workstation.panel.account-session",
+    "account_scope": "user",
+    "interaction_kind": "human_only",
+    "authority_state": "client_local"
+  },
+  {
+    "control_id": "workstation.panel.account-session.captain-keyes-task-access.stop-this-task",
+    "surface_id": "workstation.panel.account-session",
+    "account_scope": "user",
+    "interaction_kind": "human_only",
+    "authority_state": "client_local"
+  },
+  {
+    "control_id": "workstation.panel.account-session.local-hosted-subscription.start-local-trial",
+    "surface_id": "workstation.panel.account-session",
+    "account_scope": "user",
+    "interaction_kind": "human_only",
+    "authority_state": "client_local"
+  },
+  {
+    "control_id": "workstation.panel.account-session.local-hosted-subscription.refresh",
+    "surface_id": "workstation.panel.account-session",
+    "account_scope": "user",
+    "interaction_kind": "human_only",
+    "authority_state": "client_local"
+  },
+  {
+    "control_id": "workstation.panel.account-session.local-hosted-subscription.end-local-hosted-eligibility",
+    "surface_id": "workstation.panel.account-session",
+    "account_scope": "user",
+    "interaction_kind": "human_only",
+    "authority_state": "client_local"
+  },
+  {
+    "control_id": "workstation.panel.account-session.local-hosted-subscription.enroll-sandbox-p50-fixture",
+    "surface_id": "workstation.panel.account-session",
+    "account_scope": "user",
+    "interaction_kind": "human_only",
+    "authority_state": "client_local"
+  },
+  {
+    "control_id": "workstation.panel.account-session.account-session-panel.export-profile-storage",
+    "surface_id": "workstation.panel.account-session",
+    "account_scope": "user",
+    "interaction_kind": "act",
     "authority_state": "client_local"
   },
   {
@@ -1736,10 +2912,17 @@ export const HELIX_PUBLIC_UI_CONTROL_CATALOG =
     "authority_state": "client_local"
   },
   {
-    "control_id": "workstation.panel.account-session.account-session-panel.shared-live-rooms",
+    "control_id": "workstation.panel.account-session.account-session-panel.show-unfinished-launch-panels",
     "surface_id": "workstation.panel.account-session",
     "account_scope": "user",
-    "interaction_kind": "navigate",
+    "interaction_kind": "configure",
+    "authority_state": "client_local"
+  },
+  {
+    "control_id": "workstation.panel.account-session.account-session-panel.show-experimental-ask-helix-chat",
+    "surface_id": "workstation.panel.account-session",
+    "account_scope": "user",
+    "interaction_kind": "configure",
     "authority_state": "client_local"
   },
   {
@@ -1848,13 +3031,6 @@ export const HELIX_PUBLIC_UI_CONTROL_CATALOG =
     "authority_state": "client_local"
   },
   {
-    "control_id": "workstation.panel.account-session.account-session-panel.export-profile-storage",
-    "surface_id": "workstation.panel.account-session",
-    "account_scope": "user",
-    "interaction_kind": "act",
-    "authority_state": "client_local"
-  },
-  {
     "control_id": "workstation.panel.account-session.brokerage-connections-card.refresh",
     "surface_id": "workstation.panel.account-session",
     "account_scope": "user",
@@ -1883,6 +3059,139 @@ export const HELIX_PUBLIC_UI_CONTROL_CATALOG =
     "authority_state": "client_local"
   },
   {
+    "control_id": "workstation.panel.account-session.local-developer-access.void-run-action-argument",
+    "surface_id": "workstation.panel.account-session",
+    "account_scope": "user",
+    "interaction_kind": "human_only",
+    "authority_state": "client_local"
+  },
+  {
+    "control_id": "workstation.panel.account-session.local-developer-access.developer-grant-to-revoke",
+    "surface_id": "workstation.panel.account-session",
+    "account_scope": "user",
+    "interaction_kind": "configure",
+    "authority_state": "client_local"
+  },
+  {
+    "control_id": "workstation.panel.account-session.managed-website-connection.void-invoke-start",
+    "surface_id": "workstation.panel.account-session",
+    "account_scope": "user",
+    "interaction_kind": "human_only",
+    "authority_state": "client_local"
+  },
+  {
+    "control_id": "workstation.panel.account-session.managed-website-connection.check-connection",
+    "surface_id": "workstation.panel.account-session",
+    "account_scope": "user",
+    "interaction_kind": "human_only",
+    "authority_state": "client_local"
+  },
+  {
+    "control_id": "workstation.panel.account-session.managed-website-connection.disconnect-this-app",
+    "surface_id": "workstation.panel.account-session",
+    "account_scope": "user",
+    "interaction_kind": "human_only",
+    "authority_state": "client_local"
+  },
+  {
+    "control_id": "workstation.panel.account-session.managed-website-connection.manage-on-website",
+    "surface_id": "workstation.panel.account-session",
+    "account_scope": "user",
+    "interaction_kind": "human_only",
+    "authority_state": "client_local"
+  },
+  {
+    "control_id": "workstation.panel.account-session.managed-website-connection.event-void-ask-managed-text-event",
+    "surface_id": "workstation.panel.account-session",
+    "account_scope": "user",
+    "interaction_kind": "act",
+    "authority_state": "client_local"
+  },
+  {
+    "control_id": "workstation.panel.account-session.managed-website-connection.managed-ai-private-text-question",
+    "surface_id": "workstation.panel.account-session",
+    "account_scope": "user",
+    "interaction_kind": "configure",
+    "authority_state": "client_local"
+  },
+  {
+    "control_id": "workstation.panel.account-session.managed-website-connection.button",
+    "surface_id": "workstation.panel.account-session",
+    "account_scope": "user",
+    "interaction_kind": "act",
+    "authority_state": "client_local"
+  },
+  {
+    "control_id": "workstation.panel.account-session.managed-website-connection.event-void-ask-capped-text-event",
+    "surface_id": "workstation.panel.account-session",
+    "account_scope": "user",
+    "interaction_kind": "act",
+    "authority_state": "client_local"
+  },
+  {
+    "control_id": "workstation.panel.account-session.managed-website-connection.capped-membership-private-question",
+    "surface_id": "workstation.panel.account-session",
+    "account_scope": "user",
+    "interaction_kind": "configure",
+    "authority_state": "client_local"
+  },
+  {
+    "control_id": "workstation.panel.account-session.managed-website-connection.button.2",
+    "surface_id": "workstation.panel.account-session",
+    "account_scope": "user",
+    "interaction_kind": "act",
+    "authority_state": "client_local"
+  },
+  {
+    "control_id": "workstation.panel.account-session.managed-website-connection.input",
+    "surface_id": "workstation.panel.account-session",
+    "account_scope": "user",
+    "interaction_kind": "configure",
+    "authority_state": "client_local"
+  },
+  {
+    "control_id": "workstation.panel.account-session.managed-website-connection.run-one-installed-responses-check",
+    "surface_id": "workstation.panel.account-session",
+    "account_scope": "user",
+    "interaction_kind": "human_only",
+    "authority_state": "client_local"
+  },
+  {
+    "control_id": "workstation.panel.account-session.personal-mcp-device-registration.retry-setup-check",
+    "surface_id": "workstation.panel.account-session",
+    "account_scope": "user",
+    "interaction_kind": "human_only",
+    "authority_state": "client_local"
+  },
+  {
+    "control_id": "workstation.panel.account-session.personal-mcp-device-registration.approve-this-computer",
+    "surface_id": "workstation.panel.account-session",
+    "account_scope": "user",
+    "interaction_kind": "human_only",
+    "authority_state": "client_local"
+  },
+  {
+    "control_id": "workstation.panel.account-session.personal-mcp-device-registration.check-approval",
+    "surface_id": "workstation.panel.account-session",
+    "account_scope": "user",
+    "interaction_kind": "human_only",
+    "authority_state": "client_local"
+  },
+  {
+    "control_id": "workstation.panel.account-session.personal-mcp-device-registration.connect-codex-locally",
+    "surface_id": "workstation.panel.account-session",
+    "account_scope": "user",
+    "interaction_kind": "human_only",
+    "authority_state": "client_local"
+  },
+  {
+    "control_id": "workstation.panel.account-session.personal-mcp-device-registration.reconnect-codex",
+    "surface_id": "workstation.panel.account-session",
+    "account_scope": "user",
+    "interaction_kind": "human_only",
+    "authority_state": "client_local"
+  },
+  {
     "control_id": "workstation.panel.agent-access.agent-account-binding-readiness.refresh-binding-status",
     "surface_id": "workstation.panel.agent-access",
     "account_scope": "user",
@@ -1897,66 +3206,150 @@ export const HELIX_PUBLIC_UI_CONTROL_CATALOG =
     "authority_state": "client_local"
   },
   {
-    "control_id": "workstation.panel.agent-access:client/src/components/agent-access/AgentAccountBindingReadiness.tsx:line:464:button:occurrence:0",
+    "control_id": "workstation.panel.agent-access.agent-account-binding-readiness.stop-waiting",
     "surface_id": "workstation.panel.agent-access",
     "account_scope": "user",
     "interaction_kind": "human_only",
     "authority_state": "client_local"
   },
   {
-    "control_id": "workstation.panel.agent-access:client/src/components/agent-access/AgentConnectionSetup.tsx:line:1222:button:occurrence:0",
+    "control_id": "workstation.panel.agent-access.agent-connection-setup.void-update-full-harness-trust-full-harness-trust-trusted-true",
     "surface_id": "workstation.panel.agent-access",
     "account_scope": "user",
     "interaction_kind": "human_only",
     "authority_state": "client_local"
   },
   {
-    "control_id": "workstation.panel.agent-access:client/src/components/agent-access/AgentConnectionSetup.tsx:line:1255:button:occurrence:0",
+    "control_id": "workstation.panel.agent-access.agent-connection-setup.void-read-full-harness-trust",
     "surface_id": "workstation.panel.agent-access",
     "account_scope": "user",
     "interaction_kind": "human_only",
     "authority_state": "client_local"
   },
   {
-    "control_id": "workstation.panel.agent-access:client/src/components/agent-access/AgentConnectionSetup.tsx:line:1268:button:occurrence:0",
+    "control_id": "workstation.panel.agent-access.agent-connection-setup.request-workstation-guidance-kind-user-attention-panel-id-trust-recovery",
     "surface_id": "workstation.panel.agent-access",
     "account_scope": "user",
     "interaction_kind": "human_only",
     "authority_state": "client_local"
   },
   {
-    "control_id": "workstation.panel.agent-access:client/src/components/agent-access/AgentConnectionSetup.tsx:line:1308:button:occurrence:0",
+    "control_id": "workstation.panel.agent-access.agent-connection-setup.void-start-harness",
     "surface_id": "workstation.panel.agent-access",
     "account_scope": "user",
     "interaction_kind": "human_only",
     "authority_state": "client_local"
   },
   {
-    "control_id": "workstation.panel.agent-access:client/src/components/agent-access/AgentConnectionSetup.tsx:line:1370:button:occurrence:0",
+    "control_id": "workstation.panel.agent-access.agent-connection-setup.const-section-document-get-element-by-id-agent-exact-task-pairing-sectio",
     "surface_id": "workstation.panel.agent-access",
     "account_scope": "user",
     "interaction_kind": "human_only",
     "authority_state": "client_local"
   },
   {
-    "control_id": "workstation.panel.agent-access:client/src/components/agent-access/AgentConnectionSetup.tsx:line:1397:button:occurrence:0",
+    "control_id": "workstation.panel.agent-access.agent-connection-setup.highlight-next-step",
     "surface_id": "workstation.panel.agent-access",
     "account_scope": "user",
     "interaction_kind": "human_only",
     "authority_state": "client_local"
   },
   {
-    "control_id": "workstation.panel.agent-access:client/src/components/agent-access/AgentConnectionSetup.tsx:line:1420:button:occurrence:0",
+    "control_id": "workstation.panel.agent-access.agent-connection-setup.agent-setup-startup-request",
     "surface_id": "workstation.panel.agent-access",
     "account_scope": "user",
     "interaction_kind": "human_only",
     "authority_state": "client_local"
   },
   {
-    "control_id": "workstation.panel.agent-access:client/src/components/agent-access/AgentConnectionSetup.tsx:line:1487:input:occurrence:0",
+    "control_id": "workstation.panel.agent-access.agent-connection-setup.agent-setup-review-connection",
+    "surface_id": "workstation.panel.agent-access",
+    "account_scope": "user",
+    "interaction_kind": "human_only",
+    "authority_state": "client_local"
+  },
+  {
+    "control_id": "workstation.panel.agent-access.agent-connection-setup.agent-setup-open-transport",
+    "surface_id": "workstation.panel.agent-access",
+    "account_scope": "user",
+    "interaction_kind": "human_only",
+    "authority_state": "client_local"
+  },
+  {
+    "control_id": "workstation.panel.agent-access.agent-connection-setup.open-account-sessions",
+    "surface_id": "workstation.panel.agent-access",
+    "account_scope": "user",
+    "interaction_kind": "human_only",
+    "authority_state": "client_local"
+  },
+  {
+    "control_id": "workstation.panel.agent-access.agent-connection-setup.void-start-harness.2",
+    "surface_id": "workstation.panel.agent-access",
+    "account_scope": "user",
+    "interaction_kind": "human_only",
+    "authority_state": "client_local"
+  },
+  {
+    "control_id": "workstation.panel.agent-access.agent-connection-setup.dispatch-type-choose-profile-profile-profile-id",
+    "surface_id": "workstation.panel.agent-access",
+    "account_scope": "user",
+    "interaction_kind": "human_only",
+    "authority_state": "client_local"
+  },
+  {
+    "control_id": "workstation.panel.agent-access.agent-connection-setup.open-account-sign-in",
+    "surface_id": "workstation.panel.agent-access",
+    "account_scope": "user",
+    "interaction_kind": "human_only",
+    "authority_state": "client_local"
+  },
+  {
+    "control_id": "workstation.panel.agent-access.agent-connection-setup.open-account-sessions.2",
+    "surface_id": "workstation.panel.agent-access",
+    "account_scope": "user",
+    "interaction_kind": "human_only",
+    "authority_state": "client_local"
+  },
+  {
+    "control_id": "workstation.panel.agent-access.agent-connection-setup.open-account-sessions.3",
+    "surface_id": "workstation.panel.agent-access",
+    "account_scope": "user",
+    "interaction_kind": "human_only",
+    "authority_state": "client_local"
+  },
+  {
+    "control_id": "workstation.panel.agent-access.agent-connection-setup.agent-mcp-url",
     "surface_id": "workstation.panel.agent-access",
     "account_scope": "user",
     "interaction_kind": "configure",
+    "authority_state": "client_local"
+  },
+  {
+    "control_id": "workstation.panel.agent-access.agent-connection-setup.review-ai-connection-settings",
+    "surface_id": "workstation.panel.agent-access",
+    "account_scope": "user",
+    "interaction_kind": "human_only",
+    "authority_state": "client_local"
+  },
+  {
+    "control_id": "workstation.panel.agent-access.agent-connection-setup.open-local-transport-setup",
+    "surface_id": "workstation.panel.agent-access",
+    "account_scope": "user",
+    "interaction_kind": "human_only",
+    "authority_state": "client_local"
+  },
+  {
+    "control_id": "workstation.panel.agent-access.agent-connection-setup.open-account-sessions.4",
+    "surface_id": "workstation.panel.agent-access",
+    "account_scope": "user",
+    "interaction_kind": "human_only",
+    "authority_state": "client_local"
+  },
+  {
+    "control_id": "workstation.panel.agent-access.agent-connection-setup.inspect-transport-again",
+    "surface_id": "workstation.panel.agent-access",
+    "account_scope": "user",
+    "interaction_kind": "human_only",
     "authority_state": "client_local"
   },
   {
@@ -1967,7 +3360,7 @@ export const HELIX_PUBLIC_UI_CONTROL_CATALOG =
     "authority_state": "client_local"
   },
   {
-    "control_id": "workstation.panel.agent-access:client/src/components/agent-access/AgentConnectionSetup.tsx:line:1633:input:occurrence:0",
+    "control_id": "workstation.panel.agent-access.agent-connection-setup.input",
     "surface_id": "workstation.panel.agent-access",
     "account_scope": "user",
     "interaction_kind": "configure",
@@ -1981,7 +3374,7 @@ export const HELIX_PUBLIC_UI_CONTROL_CATALOG =
     "authority_state": "client_local"
   },
   {
-    "control_id": "workstation.panel.agent-access:client/src/components/agent-access/AgentConnectionSetup.tsx:line:1706:button:occurrence:0",
+    "control_id": "workstation.panel.agent-access.agent-connection-setup.bind-current-helix-chat",
     "surface_id": "workstation.panel.agent-access",
     "account_scope": "user",
     "interaction_kind": "human_only",
@@ -2002,154 +3395,350 @@ export const HELIX_PUBLIC_UI_CONTROL_CATALOG =
     "authority_state": "client_local"
   },
   {
-    "control_id": "workstation.panel.agent-access:client/src/components/agent-access/AgentConnectionSetup.tsx:line:1787:button:occurrence:0",
+    "control_id": "workstation.panel.agent-access.agent-connection-setup.keep-pairing",
     "surface_id": "workstation.panel.agent-access",
     "account_scope": "user",
     "interaction_kind": "human_only",
     "authority_state": "client_local"
   },
   {
-    "control_id": "workstation.panel.agent-access:client/src/components/agent-access/AgentConnectionSetup.tsx:line:1799:button:occurrence:0",
+    "control_id": "workstation.panel.agent-access.agent-connection-setup.confirm-revoke-reasoning-binding",
     "surface_id": "workstation.panel.agent-access",
     "account_scope": "user",
     "interaction_kind": "human_only",
     "authority_state": "client_local"
   },
   {
-    "control_id": "workstation.panel.agent-access:client/src/components/agent-access/AgentConnectionSetup.tsx:line:1808:button:occurrence:0",
+    "control_id": "workstation.panel.agent-access.agent-connection-setup.restore-the-native-full-harness-transport-and-recheck-setup-does-not-ren",
     "surface_id": "workstation.panel.agent-access",
     "account_scope": "user",
     "interaction_kind": "human_only",
     "authority_state": "client_local"
   },
   {
-    "control_id": "workstation.panel.agent-access:client/src/components/agent-access/AgentConnectionSetup.tsx:line:1826:button:occurrence:0",
+    "control_id": "workstation.panel.agent-access.agent-connection-setup.back",
     "surface_id": "workstation.panel.agent-access",
     "account_scope": "user",
     "interaction_kind": "human_only",
     "authority_state": "client_local"
   },
   {
-    "control_id": "workstation.panel.agent-access:client/src/components/agent-access/AgentConnectionSetup.tsx:line:1834:button:occurrence:0",
+    "control_id": "workstation.panel.agent-access.agent-connection-setup.agent-setup-recheck",
     "surface_id": "workstation.panel.agent-access",
     "account_scope": "user",
     "interaction_kind": "human_only",
     "authority_state": "client_local"
   },
   {
-    "control_id": "workstation.panel.agent-access:client/src/components/agent-access/AgentConnectionSetup.tsx:line:1843:button:occurrence:0",
+    "control_id": "workstation.panel.agent-access.agent-connection-setup.i-added-it",
     "surface_id": "workstation.panel.agent-access",
     "account_scope": "user",
     "interaction_kind": "human_only",
     "authority_state": "client_local"
   },
   {
-    "control_id": "workstation.panel.agent-access:client/src/components/agent-access/AgentConnectionSetup.tsx:line:1854:textarea:occurrence:0",
+    "control_id": "workstation.panel.agent-access.agent-connection-setup.explain",
+    "surface_id": "workstation.panel.agent-access",
+    "account_scope": "user",
+    "interaction_kind": "human_only",
+    "authority_state": "client_local"
+  },
+  {
+    "control_id": "workstation.panel.agent-access.agent-connection-setup.copy-diagnostics",
+    "surface_id": "workstation.panel.agent-access",
+    "account_scope": "user",
+    "interaction_kind": "human_only",
+    "authority_state": "client_local"
+  },
+  {
+    "control_id": "workstation.panel.agent-access.agent-connection-setup.sanitized-onboarding-diagnostics",
     "surface_id": "workstation.panel.agent-access",
     "account_scope": "user",
     "interaction_kind": "configure",
     "authority_state": "client_local"
   },
   {
-    "control_id": "workstation.panel.agent-access:client/src/components/agent-access/AgentConnectionSetup.tsx:line:1872:button:occurrence:0",
+    "control_id": "workstation.panel.agent-access.agent-connection-setup.open-optional-device-check",
     "surface_id": "workstation.panel.agent-access",
     "account_scope": "user",
     "interaction_kind": "human_only",
     "authority_state": "client_local"
   },
   {
-    "control_id": "workstation.panel.agent-access:client/src/components/agent-access/AgentConnectionSetup.tsx:line:1882:button:occurrence:0",
+    "control_id": "workstation.panel.agent-access.agent-connection-setup.skip-device-check",
     "surface_id": "workstation.panel.agent-access",
     "account_scope": "user",
     "interaction_kind": "human_only",
     "authority_state": "client_local"
   },
   {
-    "control_id": "workstation.panel.agent-access:client/src/components/agent-access/AgentConnectionSetup.tsx:line:1899:button:occurrence:0",
+    "control_id": "workstation.panel.agent-access.agent-connection-setup.if-setup-selected-profile-disconnect-busy-readiness-refreshing-return-se",
     "surface_id": "workstation.panel.agent-access",
     "account_scope": "user",
     "interaction_kind": "human_only",
     "authority_state": "client_local"
   },
   {
-    "control_id": "workstation.panel.agent-access:client/src/components/agent-access/AgentConnectionSetup.tsx:line:1918:button:occurrence:0",
+    "control_id": "workstation.panel.agent-access.agent-connection-setup.confirm-disconnect",
     "surface_id": "workstation.panel.agent-access",
     "account_scope": "user",
     "interaction_kind": "human_only",
     "authority_state": "client_local"
   },
   {
-    "control_id": "workstation.panel.agent-access:client/src/components/agent-access/AgentConnectionSetup.tsx:line:1926:button:occurrence:0",
+    "control_id": "workstation.panel.agent-access.agent-connection-setup.cancel",
     "surface_id": "workstation.panel.agent-access",
     "account_scope": "user",
     "interaction_kind": "human_only",
     "authority_state": "client_local"
   },
   {
-    "control_id": "workstation.panel.agent-access:client/src/components/agent-access/ConnectionExpiryNotice.tsx:line:25:button:occurrence:0",
+    "control_id": "workstation.panel.agent-access.companion-resident-control.stop-now",
     "surface_id": "workstation.panel.agent-access",
     "account_scope": "user",
     "interaction_kind": "human_only",
     "authority_state": "client_local"
   },
   {
-    "control_id": "workstation.panel.agent-access:client/src/components/agent-access/DurableTaskPairing.tsx:line:350:select:occurrence:0",
+    "control_id": "workstation.panel.agent-access.companion-resident-control.prepare-companion-in-minecraft",
+    "surface_id": "workstation.panel.agent-access",
+    "account_scope": "user",
+    "interaction_kind": "human_only",
+    "authority_state": "client_local"
+  },
+  {
+    "control_id": "workstation.panel.agent-access.companion-resident-control.connect-prepared-companion",
+    "surface_id": "workstation.panel.agent-access",
+    "account_scope": "user",
+    "interaction_kind": "human_only",
+    "authority_state": "client_local"
+  },
+  {
+    "control_id": "workstation.panel.agent-access.companion-resident-control.input",
     "surface_id": "workstation.panel.agent-access",
     "account_scope": "user",
     "interaction_kind": "configure",
     "authority_state": "client_local"
   },
   {
-    "control_id": "workstation.panel.agent-access:client/src/components/agent-access/DurableTaskPairing.tsx:line:356:button:occurrence:0",
+    "control_id": "workstation.panel.agent-access.companion-resident-control.send-answer",
     "surface_id": "workstation.panel.agent-access",
     "account_scope": "user",
     "interaction_kind": "human_only",
     "authority_state": "client_local"
   },
   {
-    "control_id": "workstation.panel.agent-access:client/src/components/agent-access/DurableTaskPairing.tsx:line:366:button:occurrence:0",
+    "control_id": "workstation.panel.agent-access.companion-resident-control.resume",
     "surface_id": "workstation.panel.agent-access",
     "account_scope": "user",
     "interaction_kind": "human_only",
     "authority_state": "client_local"
   },
   {
-    "control_id": "workstation.panel.agent-access:client/src/components/agent-access/DurableTaskPairing.tsx:line:371:button:occurrence:0",
+    "control_id": "workstation.panel.agent-access.companion-resident-control.pause",
     "surface_id": "workstation.panel.agent-access",
     "account_scope": "user",
     "interaction_kind": "human_only",
     "authority_state": "client_local"
   },
   {
-    "control_id": "workstation.panel.agent-access:client/src/components/agent-access/DurableTaskPairing.tsx:line:375:select:occurrence:0",
+    "control_id": "workstation.panel.agent-access.companion-resident-control.cancel-task",
+    "surface_id": "workstation.panel.agent-access",
+    "account_scope": "user",
+    "interaction_kind": "human_only",
+    "authority_state": "client_local"
+  },
+  {
+    "control_id": "workstation.panel.agent-access.companion-resident-control.check-planned-blocks",
+    "surface_id": "workstation.panel.agent-access",
+    "account_scope": "user",
+    "interaction_kind": "human_only",
+    "authority_state": "client_local"
+  },
+  {
+    "control_id": "workstation.panel.agent-access.companion-resident-control.void-post-complete-completion-check",
+    "surface_id": "workstation.panel.agent-access",
+    "account_scope": "user",
+    "interaction_kind": "human_only",
+    "authority_state": "client_local"
+  },
+  {
+    "control_id": "workstation.panel.agent-access.companion-resident-control.check-next-area",
+    "surface_id": "workstation.panel.agent-access",
+    "account_scope": "user",
+    "interaction_kind": "human_only",
+    "authority_state": "client_local"
+  },
+  {
+    "control_id": "workstation.panel.agent-access.companion-resident-control.textarea",
     "surface_id": "workstation.panel.agent-access",
     "account_scope": "user",
     "interaction_kind": "configure",
     "authority_state": "client_local"
   },
   {
-    "control_id": "workstation.panel.agent-access:client/src/components/agent-access/DurableTaskPairing.tsx:line:380:select:occurrence:0",
+    "control_id": "workstation.panel.agent-access.companion-resident-control.select",
     "surface_id": "workstation.panel.agent-access",
     "account_scope": "user",
     "interaction_kind": "configure",
     "authority_state": "client_local"
   },
   {
-    "control_id": "workstation.panel.agent-access:client/src/components/agent-access/DurableTaskPairing.tsx:line:384:input:occurrence:0",
-    "surface_id": "workstation.panel.agent-access",
-    "account_scope": "user",
-    "interaction_kind": "configure",
-    "authority_state": "client_local"
-  },
-  {
-    "control_id": "workstation.panel.agent-access:client/src/components/agent-access/DurableTaskPairing.tsx:line:387:button:occurrence:0",
+    "control_id": "workstation.panel.agent-access.companion-resident-control.start-task",
     "surface_id": "workstation.panel.agent-access",
     "account_scope": "user",
     "interaction_kind": "human_only",
     "authority_state": "client_local"
   },
   {
-    "control_id": "workstation.panel.agent-access:client/src/components/agent-access/DurableTaskPairing.tsx:line:393:select:occurrence:0",
+    "control_id": "workstation.panel.agent-access.connection-expiry-notice.dismiss-expiry-notice",
+    "surface_id": "workstation.panel.agent-access",
+    "account_scope": "user",
+    "interaction_kind": "human_only",
+    "authority_state": "client_local"
+  },
+  {
+    "control_id": "workstation.panel.agent-access.connection-health-panel.view-connection-health",
+    "surface_id": "workstation.panel.agent-access",
+    "account_scope": "user",
+    "interaction_kind": "human_only",
+    "authority_state": "client_local"
+  },
+  {
+    "control_id": "workstation.panel.agent-access.connection-health-panel.dismiss",
+    "surface_id": "workstation.panel.agent-access",
+    "account_scope": "user",
+    "interaction_kind": "human_only",
+    "authority_state": "client_local"
+  },
+  {
+    "control_id": "workstation.panel.agent-access.connection-health-panel.select",
+    "surface_id": "workstation.panel.agent-access",
+    "account_scope": "user",
+    "interaction_kind": "configure",
+    "authority_state": "client_local"
+  },
+  {
+    "control_id": "workstation.panel.agent-access.connection-health-panel.select.2",
+    "surface_id": "workstation.panel.agent-access",
+    "account_scope": "user",
+    "interaction_kind": "configure",
+    "authority_state": "client_local"
+  },
+  {
+    "control_id": "workstation.panel.agent-access.connection-health-panel.open-recovery-control",
+    "surface_id": "workstation.panel.agent-access",
+    "account_scope": "user",
+    "interaction_kind": "human_only",
+    "authority_state": "client_local"
+  },
+  {
+    "control_id": "workstation.panel.agent-access.connection-health-panel.check-again",
+    "surface_id": "workstation.panel.agent-access",
+    "account_scope": "user",
+    "interaction_kind": "human_only",
+    "authority_state": "client_local"
+  },
+  {
+    "control_id": "workstation.panel.agent-access.connection-health-panel.toggle-notices",
+    "surface_id": "workstation.panel.agent-access",
+    "account_scope": "user",
+    "interaction_kind": "human_only",
+    "authority_state": "client_local"
+  },
+  {
+    "control_id": "workstation.panel.agent-access.durable-task-pairing.copy-reconnect-request-to-codex",
+    "surface_id": "workstation.panel.agent-access",
+    "account_scope": "user",
+    "interaction_kind": "human_only",
+    "authority_state": "client_local"
+  },
+  {
+    "control_id": "workstation.panel.agent-access.durable-task-pairing.highlight-pairing-step",
+    "surface_id": "workstation.panel.agent-access",
+    "account_scope": "user",
+    "interaction_kind": "human_only",
+    "authority_state": "client_local"
+  },
+  {
+    "control_id": "workstation.panel.agent-access.durable-task-pairing.review-a-new-invitation",
+    "surface_id": "workstation.panel.agent-access",
+    "account_scope": "user",
+    "interaction_kind": "human_only",
+    "authority_state": "client_local"
+  },
+  {
+    "control_id": "workstation.panel.agent-access.durable-task-pairing.select",
+    "surface_id": "workstation.panel.agent-access",
+    "account_scope": "user",
+    "interaction_kind": "configure",
+    "authority_state": "client_local"
+  },
+  {
+    "control_id": "workstation.panel.agent-access.durable-task-pairing.review-replacement-pairing",
+    "surface_id": "workstation.panel.agent-access",
+    "account_scope": "user",
+    "interaction_kind": "human_only",
+    "authority_state": "client_local"
+  },
+  {
+    "control_id": "workstation.panel.agent-access.durable-task-pairing.refresh-registered-tasks",
+    "surface_id": "workstation.panel.agent-access",
+    "account_scope": "user",
+    "interaction_kind": "human_only",
+    "authority_state": "client_local"
+  },
+  {
+    "control_id": "workstation.panel.agent-access.durable-task-pairing.copy-setup-request-to-codex",
+    "surface_id": "workstation.panel.agent-access",
+    "account_scope": "user",
+    "interaction_kind": "human_only",
+    "authority_state": "client_local"
+  },
+  {
+    "control_id": "workstation.panel.agent-access.durable-task-pairing.review-a-new-invitation.2",
+    "surface_id": "workstation.panel.agent-access",
+    "account_scope": "user",
+    "interaction_kind": "human_only",
+    "authority_state": "client_local"
+  },
+  {
+    "control_id": "workstation.panel.agent-access.durable-task-pairing.return-to-previous-pairing",
+    "surface_id": "workstation.panel.agent-access",
+    "account_scope": "user",
+    "interaction_kind": "human_only",
+    "authority_state": "client_local"
+  },
+  {
+    "control_id": "workstation.panel.agent-access.durable-task-pairing.select.2",
+    "surface_id": "workstation.panel.agent-access",
+    "account_scope": "user",
+    "interaction_kind": "configure",
+    "authority_state": "client_local"
+  },
+  {
+    "control_id": "workstation.panel.agent-access.durable-task-pairing.select.3",
+    "surface_id": "workstation.panel.agent-access",
+    "account_scope": "user",
+    "interaction_kind": "configure",
+    "authority_state": "client_local"
+  },
+  {
+    "control_id": "workstation.panel.agent-access.durable-task-pairing.input",
+    "surface_id": "workstation.panel.agent-access",
+    "account_scope": "user",
+    "interaction_kind": "configure",
+    "authority_state": "client_local"
+  },
+  {
+    "control_id": "workstation.panel.agent-access.durable-task-pairing.review-current-environment-run",
+    "surface_id": "workstation.panel.agent-access",
+    "account_scope": "user",
+    "interaction_kind": "human_only",
+    "authority_state": "client_local"
+  },
+  {
+    "control_id": "workstation.panel.agent-access.durable-task-pairing.select.4",
     "surface_id": "workstation.panel.agent-access",
     "account_scope": "user",
     "interaction_kind": "configure",
@@ -2170,112 +3759,126 @@ export const HELIX_PUBLIC_UI_CONTROL_CATALOG =
     "authority_state": "client_local"
   },
   {
-    "control_id": "workstation.panel.agent-access:client/src/components/agent-access/DurableTaskPairing.tsx:line:413:button:occurrence:0",
+    "control_id": "workstation.panel.agent-access.durable-task-pairing.cancel-request-and-review-again",
     "surface_id": "workstation.panel.agent-access",
     "account_scope": "user",
     "interaction_kind": "human_only",
     "authority_state": "client_local"
   },
   {
-    "control_id": "workstation.panel.agent-access:client/src/components/agent-access/DurableTaskPairing.tsx:line:421:button:occurrence:0",
+    "control_id": "workstation.panel.agent-access.durable-task-pairing.reconcile-delivery",
     "surface_id": "workstation.panel.agent-access",
     "account_scope": "user",
     "interaction_kind": "human_only",
     "authority_state": "client_local"
   },
   {
-    "control_id": "workstation.panel.agent-access:client/src/components/agent-access/DurableTaskPairing.tsx:line:429:button:occurrence:0",
+    "control_id": "workstation.panel.agent-access.durable-task-pairing.copy-continue-request-to-codex",
     "surface_id": "workstation.panel.agent-access",
     "account_scope": "user",
     "interaction_kind": "human_only",
     "authority_state": "client_local"
   },
   {
-    "control_id": "workstation.panel.agent-access:client/src/components/agent-access/DurableTaskPairing.tsx:line:430:button:occurrence:0",
+    "control_id": "workstation.panel.agent-access.durable-task-pairing.copy-request-for-older-mcp-tools",
     "surface_id": "workstation.panel.agent-access",
     "account_scope": "user",
     "interaction_kind": "human_only",
     "authority_state": "client_local"
   },
   {
-    "control_id": "workstation.panel.agent-access:client/src/components/agent-access/DurableTaskPairing.tsx:line:433:button:occurrence:0",
+    "control_id": "workstation.panel.agent-access.durable-task-pairing.check-acceptance",
     "surface_id": "workstation.panel.agent-access",
     "account_scope": "user",
     "interaction_kind": "human_only",
     "authority_state": "client_local"
   },
   {
-    "control_id": "workstation.panel.agent-access:client/src/components/agent-access/DurableTaskPairing.tsx:line:437:button:occurrence:0",
+    "control_id": "workstation.panel.agent-access.durable-pairing.review-revocation",
     "surface_id": "workstation.panel.agent-access",
     "account_scope": "user",
     "interaction_kind": "human_only",
     "authority_state": "client_local"
   },
   {
-    "control_id": "workstation.panel.agent-access:client/src/components/agent-access/EnvironmentSessionPreparationRequest.tsx:line:102:button:occurrence:0",
+    "control_id": "workstation.panel.agent-access.durable-task-pairing.keep-pairing",
     "surface_id": "workstation.panel.agent-access",
     "account_scope": "user",
     "interaction_kind": "human_only",
     "authority_state": "client_local"
   },
   {
-    "control_id": "workstation.panel.agent-access:client/src/components/agent-access/EnvironmentSessionPreparationRequest.tsx:line:106:button:occurrence:0",
+    "control_id": "workstation.panel.agent-access.durable-pairing.confirm-revocation",
     "surface_id": "workstation.panel.agent-access",
     "account_scope": "user",
     "interaction_kind": "human_only",
     "authority_state": "client_local"
   },
   {
-    "control_id": "workstation.panel.agent-access:client/src/components/agent-access/EnvironmentSessionPreparationRequest.tsx:line:90:select:occurrence:0",
+    "control_id": "workstation.panel.agent-access.environment-session-preparation-request.void-submit",
+    "surface_id": "workstation.panel.agent-access",
+    "account_scope": "user",
+    "interaction_kind": "human_only",
+    "authority_state": "client_local"
+  },
+  {
+    "control_id": "workstation.panel.agent-access.environment-session-preparation-request.request-preparation-again",
+    "surface_id": "workstation.panel.agent-access",
+    "account_scope": "user",
+    "interaction_kind": "human_only",
+    "authority_state": "client_local"
+  },
+  {
+    "control_id": "workstation.panel.agent-access.environment-session-preparation-request.preparation-room",
     "surface_id": "workstation.panel.agent-access",
     "account_scope": "user",
     "interaction_kind": "configure",
     "authority_state": "client_local"
   },
   {
-    "control_id": "workstation.panel.agent-access:client/src/components/agent-access/EnvironmentSessionPreparationRequest.tsx:line:97:select:occurrence:0",
+    "control_id": "workstation.panel.agent-access.environment-session-preparation-request.requested-session-duration",
     "surface_id": "workstation.panel.agent-access",
     "account_scope": "user",
     "interaction_kind": "configure",
     "authority_state": "client_local"
   },
   {
-    "control_id": "workstation.panel.agent-access:client/src/components/agent-access/EnvironmentSessionReadyUp.tsx:line:147:button:occurrence:0",
+    "control_id": "workstation.panel.agent-access.environment-session-ready-up.void-prepare",
     "surface_id": "workstation.panel.agent-access",
     "account_scope": "user",
     "interaction_kind": "human_only",
     "authority_state": "client_local"
   },
   {
-    "control_id": "workstation.panel.agent-access:client/src/components/agent-access/EnvironmentSessionReadyUp.tsx:line:153:button:occurrence:0",
+    "control_id": "workstation.panel.agent-access.environment-session-ready-up.review-environment-settings",
     "surface_id": "workstation.panel.agent-access",
     "account_scope": "user",
     "interaction_kind": "human_only",
     "authority_state": "client_local"
   },
   {
-    "control_id": "workstation.panel.agent-access:client/src/components/agent-access/LocalPersonalConnectionSetup.tsx:line:102:button:occurrence:0",
+    "control_id": "workstation.panel.agent-access.local-personal-connection-setup.inspect-resume-connection",
     "surface_id": "workstation.panel.agent-access",
     "account_scope": "user",
     "interaction_kind": "human_only",
     "authority_state": "client_local"
   },
   {
-    "control_id": "workstation.panel.agent-access:client/src/components/agent-access/LocalPersonalConnectionSetup.tsx:line:87:button:occurrence:0",
+    "control_id": "workstation.panel.agent-access.local-personal-connection-setup.open-protected-native-setup",
     "surface_id": "workstation.panel.agent-access",
     "account_scope": "user",
     "interaction_kind": "human_only",
     "authority_state": "client_local"
   },
   {
-    "control_id": "workstation.panel.agent-access:client/src/components/agent-access/LocalPersonalConnectionSetup.tsx:line:88:button:occurrence:0",
+    "control_id": "workstation.panel.agent-access.local-personal-connection-setup.program-permission-stop-and-history",
     "surface_id": "workstation.panel.agent-access",
     "account_scope": "user",
     "interaction_kind": "human_only",
     "authority_state": "client_local"
   },
   {
-    "control_id": "workstation.panel.agent-access:client/src/components/agent-access/LocalPersonalConnectionSetup.tsx:line:89:button:occurrence:0",
+    "control_id": "workstation.panel.agent-access.local-personal-connection-setup.open-next-control",
     "surface_id": "workstation.panel.agent-access",
     "account_scope": "user",
     "interaction_kind": "human_only",
@@ -2289,7 +3892,196 @@ export const HELIX_PUBLIC_UI_CONTROL_CATALOG =
     "authority_state": "client_local"
   },
   {
-    "control_id": "workstation.panel.agent-access:client/src/components/agent-access/ReasoningClaimHandle.tsx:line:41:button:occurrence:0",
+    "control_id": "workstation.panel.agent-access.reasoning-claim-handle.void-copy",
+    "surface_id": "workstation.panel.agent-access",
+    "account_scope": "user",
+    "interaction_kind": "human_only",
+    "authority_state": "client_local"
+  },
+  {
+    "control_id": "workstation.panel.agent-access.setup-contract-dialog.retry-owner-read",
+    "surface_id": "workstation.panel.agent-access",
+    "account_scope": "user",
+    "interaction_kind": "human_only",
+    "authority_state": "client_local"
+  },
+  {
+    "control_id": "workstation.panel.agent-access.setup-contract-dialog.select-all-available-purposes",
+    "surface_id": "workstation.panel.agent-access",
+    "account_scope": "user",
+    "interaction_kind": "human_only",
+    "authority_state": "client_local"
+  },
+  {
+    "control_id": "workstation.panel.agent-access.setup-contract-dialog.input",
+    "surface_id": "workstation.panel.agent-access",
+    "account_scope": "user",
+    "interaction_kind": "configure",
+    "authority_state": "client_local"
+  },
+  {
+    "control_id": "workstation.panel.agent-access.setup-contract-dialog.prepare-companion-actor",
+    "surface_id": "workstation.panel.agent-access",
+    "account_scope": "user",
+    "interaction_kind": "human_only",
+    "authority_state": "client_local"
+  },
+  {
+    "control_id": "workstation.panel.agent-access.setup-contract-dialog.inspect-companion-actor",
+    "surface_id": "workstation.panel.agent-access",
+    "account_scope": "user",
+    "interaction_kind": "human_only",
+    "authority_state": "client_local"
+  },
+  {
+    "control_id": "workstation.panel.agent-access.setup-contract-dialog.cancel-companion-preparation",
+    "surface_id": "workstation.panel.agent-access",
+    "account_scope": "user",
+    "interaction_kind": "human_only",
+    "authority_state": "client_local"
+  },
+  {
+    "control_id": "workstation.panel.agent-access.setup-contract-dialog.confirm-reviewed-start",
+    "surface_id": "workstation.panel.agent-access",
+    "account_scope": "user",
+    "interaction_kind": "human_only",
+    "authority_state": "client_local"
+  },
+  {
+    "control_id": "workstation.panel.agent-access.setup-contract-dialog.issue-checked-native-grant",
+    "surface_id": "workstation.panel.agent-access",
+    "account_scope": "user",
+    "interaction_kind": "human_only",
+    "authority_state": "client_local"
+  },
+  {
+    "control_id": "workstation.panel.agent-access.setup-contract-dialog.set-reviewed-world-build-lease",
+    "surface_id": "workstation.panel.agent-access",
+    "account_scope": "user",
+    "interaction_kind": "human_only",
+    "authority_state": "client_local"
+  },
+  {
+    "control_id": "workstation.panel.agent-access.setup-contract-dialog.authorize-reviewed-world-authority-connection",
+    "surface_id": "workstation.panel.agent-access",
+    "account_scope": "user",
+    "interaction_kind": "human_only",
+    "authority_state": "client_local"
+  },
+  {
+    "control_id": "workstation.panel.agent-access.setup-contract-dialog.pair-native-companion-for-kit-pickup",
+    "surface_id": "workstation.panel.agent-access",
+    "account_scope": "user",
+    "interaction_kind": "human_only",
+    "authority_state": "client_local"
+  },
+  {
+    "control_id": "workstation.panel.agent-access.setup-contract-dialog.start-mission-after-three-kit-stacks",
+    "surface_id": "workstation.panel.agent-access",
+    "account_scope": "user",
+    "interaction_kind": "human_only",
+    "authority_state": "client_local"
+  },
+  {
+    "control_id": "workstation.panel.agent-access.setup-contract-dialog.inspect-mission-progress",
+    "surface_id": "workstation.panel.agent-access",
+    "account_scope": "user",
+    "interaction_kind": "human_only",
+    "authority_state": "client_local"
+  },
+  {
+    "control_id": "workstation.panel.agent-access.setup-contract-dialog.stop-companion-now",
+    "surface_id": "workstation.panel.agent-access",
+    "account_scope": "user",
+    "interaction_kind": "human_only",
+    "authority_state": "client_local"
+  },
+  {
+    "control_id": "workstation.panel.agent-access.setup-contract-dialog.verify-finished-shelter",
+    "surface_id": "workstation.panel.agent-access",
+    "account_scope": "user",
+    "interaction_kind": "human_only",
+    "authority_state": "client_local"
+  },
+  {
+    "control_id": "workstation.panel.agent-access.setup-contract-dialog.check-hosted-source-readiness",
+    "surface_id": "workstation.panel.agent-access",
+    "account_scope": "user",
+    "interaction_kind": "human_only",
+    "authority_state": "client_local"
+  },
+  {
+    "control_id": "workstation.panel.agent-access.setup-contract-dialog.stage-selected-world-source",
+    "surface_id": "workstation.panel.agent-access",
+    "account_scope": "user",
+    "interaction_kind": "human_only",
+    "authority_state": "client_local"
+  },
+  {
+    "control_id": "workstation.panel.agent-access.setup-contract-dialog.on-open-step-next-owner-step-id",
+    "surface_id": "workstation.panel.agent-access",
+    "account_scope": "user",
+    "interaction_kind": "human_only",
+    "authority_state": "client_local"
+  },
+  {
+    "control_id": "workstation.panel.agent-access.setup-contract-dialog.on-open-step-step-id",
+    "surface_id": "workstation.panel.agent-access",
+    "account_scope": "user",
+    "interaction_kind": "human_only",
+    "authority_state": "client_local"
+  },
+  {
+    "control_id": "workstation.panel.agent-access.setup-contract-dialog.if-review-ready-on-approve-review-revision",
+    "surface_id": "workstation.panel.agent-access",
+    "account_scope": "user",
+    "interaction_kind": "human_only",
+    "authority_state": "client_local"
+  },
+  {
+    "control_id": "workstation.panel.agent-access.setup-contract-dialog.keep-this-request",
+    "surface_id": "workstation.panel.agent-access",
+    "account_scope": "user",
+    "interaction_kind": "human_only",
+    "authority_state": "client_local"
+  },
+  {
+    "control_id": "workstation.panel.agent-access.setup-contract-dialog.on-revoke",
+    "surface_id": "workstation.panel.agent-access",
+    "account_scope": "user",
+    "interaction_kind": "human_only",
+    "authority_state": "client_local"
+  },
+  {
+    "control_id": "workstation.panel.agent-access.setup-contract-dialog.set-revoke-armed-true",
+    "surface_id": "workstation.panel.agent-access",
+    "account_scope": "user",
+    "interaction_kind": "human_only",
+    "authority_state": "client_local"
+  },
+  {
+    "control_id": "workstation.panel.agent-access.setup-contract-inbox.refresh",
+    "surface_id": "workstation.panel.agent-access",
+    "account_scope": "user",
+    "interaction_kind": "human_only",
+    "authority_state": "client_local"
+  },
+  {
+    "control_id": "workstation.panel.agent-access.setup-contract-inbox.review",
+    "surface_id": "workstation.panel.agent-access",
+    "account_scope": "user",
+    "interaction_kind": "human_only",
+    "authority_state": "client_local"
+  },
+  {
+    "control_id": "workstation.panel.agent-access.setup-contract-inbox.revoke",
+    "surface_id": "workstation.panel.agent-access",
+    "account_scope": "user",
+    "interaction_kind": "human_only",
+    "authority_state": "client_local"
+  },
+  {
+    "control_id": "workstation.panel.agent-access.setup-contract-inbox.revoke-continued-approval",
     "surface_id": "workstation.panel.agent-access",
     "account_scope": "user",
     "interaction_kind": "human_only",
@@ -2506,35 +4298,35 @@ export const HELIX_PUBLIC_UI_CONTROL_CATALOG =
     "authority_state": "client_local"
   },
   {
-    "control_id": "workstation.panel.image-lens:client/src/components/workstation/RealtimeTexturePackControls.tsx:line:618:select:occurrence:0",
+    "control_id": "workstation.panel.image-lens.realtime-texture-pack-controls.realtime-texture-pack-image-provider",
     "surface_id": "workstation.panel.image-lens",
     "account_scope": "user",
     "interaction_kind": "configure",
     "authority_state": "client_local"
   },
   {
-    "control_id": "workstation.panel.image-lens:client/src/components/workstation/RealtimeTexturePackControls.tsx:line:638:input:occurrence:0",
+    "control_id": "workstation.panel.image-lens.realtime-texture-pack-controls.acknowledge-external-frame-egress",
     "surface_id": "workstation.panel.image-lens",
     "account_scope": "user",
     "interaction_kind": "configure",
     "authority_state": "client_local"
   },
   {
-    "control_id": "workstation.panel.image-lens:client/src/components/workstation/RealtimeTexturePackControls.tsx:line:648:input:occurrence:0",
+    "control_id": "workstation.panel.image-lens.realtime-texture-pack-controls.acknowledge-billable-provider-calls",
     "surface_id": "workstation.panel.image-lens",
     "account_scope": "user",
     "interaction_kind": "configure",
     "authority_state": "client_local"
   },
   {
-    "control_id": "workstation.panel.image-lens:client/src/components/workstation/RealtimeTexturePackControls.tsx:line:658:button:occurrence:0",
+    "control_id": "workstation.panel.image-lens.realtime-texture-pack-controls.void-handle-arm-fal",
     "surface_id": "workstation.panel.image-lens",
     "account_scope": "user",
     "interaction_kind": "human_only",
     "authority_state": "client_local"
   },
   {
-    "control_id": "workstation.panel.image-lens:client/src/components/workstation/RealtimeTexturePackControls.tsx:line:666:button:occurrence:0",
+    "control_id": "workstation.panel.image-lens.realtime-texture-pack-controls.stop-provider",
     "surface_id": "workstation.panel.image-lens",
     "account_scope": "user",
     "interaction_kind": "human_only",
@@ -2597,56 +4389,56 @@ export const HELIX_PUBLIC_UI_CONTROL_CATALOG =
     "authority_state": "client_local"
   },
   {
-    "control_id": "workstation.panel.image-lens:client/src/components/workstation/RealtimeTexturePackControls.tsx:line:796:input:occurrence:0",
+    "control_id": "workstation.panel.image-lens.realtime-texture-pack-controls.enable-agent-visual-direction-control",
     "surface_id": "workstation.panel.image-lens",
     "account_scope": "user",
     "interaction_kind": "configure",
     "authority_state": "client_local"
   },
   {
-    "control_id": "workstation.panel.image-lens:client/src/components/workstation/RealtimeTexturePackControls.tsx:line:812:select:occurrence:0",
+    "control_id": "workstation.panel.image-lens.realtime-texture-pack-controls.visual-direction-source",
     "surface_id": "workstation.panel.image-lens",
     "account_scope": "user",
     "interaction_kind": "configure",
     "authority_state": "client_local"
   },
   {
-    "control_id": "workstation.panel.image-lens:client/src/components/workstation/RealtimeTexturePackControls.tsx:line:818:select:occurrence:0",
+    "control_id": "workstation.panel.image-lens.realtime-texture-pack-controls.visual-direction-environment",
     "surface_id": "workstation.panel.image-lens",
     "account_scope": "user",
     "interaction_kind": "configure",
     "authority_state": "client_local"
   },
   {
-    "control_id": "workstation.panel.image-lens:client/src/components/workstation/RealtimeTexturePackControls.tsx:line:828:select:occurrence:0",
+    "control_id": "workstation.panel.image-lens.realtime-texture-pack-controls.visual-direction-mode",
     "surface_id": "workstation.panel.image-lens",
     "account_scope": "user",
     "interaction_kind": "configure",
     "authority_state": "client_local"
   },
   {
-    "control_id": "workstation.panel.image-lens:client/src/components/workstation/RealtimeTexturePackControls.tsx:line:836:input:occurrence:0",
+    "control_id": "workstation.panel.image-lens.realtime-texture-pack-controls.input.2",
     "surface_id": "workstation.panel.image-lens",
     "account_scope": "user",
     "interaction_kind": "configure",
     "authority_state": "client_local"
   },
   {
-    "control_id": "workstation.panel.image-lens:client/src/components/workstation/RealtimeTexturePackControls.tsx:line:845:input:occurrence:0",
+    "control_id": "workstation.panel.image-lens.realtime-texture-pack-controls.input.3",
     "surface_id": "workstation.panel.image-lens",
     "account_scope": "user",
     "interaction_kind": "configure",
     "authority_state": "client_local"
   },
   {
-    "control_id": "workstation.panel.image-lens:client/src/components/workstation/RealtimeTexturePackControls.tsx:line:856:button:occurrence:0",
+    "control_id": "workstation.panel.image-lens.realtime-texture-pack-controls.pin-direction",
     "surface_id": "workstation.panel.image-lens",
     "account_scope": "user",
     "interaction_kind": "human_only",
     "authority_state": "client_local"
   },
   {
-    "control_id": "workstation.panel.image-lens:client/src/components/workstation/RealtimeTexturePackControls.tsx:line:857:button:occurrence:0",
+    "control_id": "workstation.panel.image-lens.realtime-texture-pack-controls.resume-dynamic",
     "surface_id": "workstation.panel.image-lens",
     "account_scope": "user",
     "interaction_kind": "human_only",
@@ -3311,6 +5103,20 @@ export const HELIX_PUBLIC_UI_CONTROL_CATALOG =
     "authority_state": "client_local"
   },
   {
+    "control_id": "workstation.panel.theory-badge-graph.open-nhm2-solve-state",
+    "surface_id": "workstation.panel.theory-badge-graph",
+    "account_scope": "user",
+    "interaction_kind": "configure",
+    "authority_state": "client_local"
+  },
+  {
+    "control_id": "workstation.panel.theory-badge-graph.open-atomic-model",
+    "surface_id": "workstation.panel.theory-badge-graph",
+    "account_scope": "user",
+    "interaction_kind": "configure",
+    "authority_state": "client_local"
+  },
+  {
     "control_id": "workstation.panel.theory-badge-graph.theory-badge-graph-panel.playback-copy-text-json-stringify-playback-null-2",
     "surface_id": "workstation.panel.theory-badge-graph",
     "account_scope": "user",
@@ -3329,6 +5135,13 @@ export const HELIX_PUBLIC_UI_CONTROL_CATALOG =
     "surface_id": "workstation.panel.theory-badge-graph",
     "account_scope": "user",
     "interaction_kind": "act",
+    "authority_state": "client_local"
+  },
+  {
+    "control_id": "workstation.panel.theory-badge-graph.theory-badge-graph-panel.atlas-inspector-list",
+    "surface_id": "workstation.panel.theory-badge-graph",
+    "account_scope": "user",
+    "interaction_kind": "configure",
     "authority_state": "client_local"
   },
   {
@@ -3381,6 +5194,20 @@ export const HELIX_PUBLIC_UI_CONTROL_CATALOG =
     "authority_state": "client_local"
   },
   {
+    "control_id": "workstation.panel.theory-badge-graph.warp-gr-nhm2-lens.open-doc-panel-data-current-program-ref",
+    "surface_id": "workstation.panel.theory-badge-graph",
+    "account_scope": "user",
+    "interaction_kind": "human_only",
+    "authority_state": "client_local"
+  },
+  {
+    "control_id": "workstation.panel.theory-badge-graph.warp-gr-nhm2-lens.on-select-group-group",
+    "surface_id": "workstation.panel.theory-badge-graph",
+    "account_scope": "user",
+    "interaction_kind": "configure",
+    "authority_state": "client_local"
+  },
+  {
     "control_id": "workstation.panel.theory-badge-graph.warp-gr-nhm2-lens.on-clear-object-binding",
     "surface_id": "workstation.panel.theory-badge-graph",
     "account_scope": "user",
@@ -3396,13 +5223,6 @@ export const HELIX_PUBLIC_UI_CONTROL_CATALOG =
   },
   {
     "control_id": "workstation.panel.theory-badge-graph.warp-gr-nhm2-lens.on-load-payload-ref-badge-id-ref-payload-id",
-    "surface_id": "workstation.panel.theory-badge-graph",
-    "account_scope": "user",
-    "interaction_kind": "configure",
-    "authority_state": "client_local"
-  },
-  {
-    "control_id": "workstation.panel.theory-badge-graph.warp-gr-nhm2-lens.on-select-group-group",
     "surface_id": "workstation.panel.theory-badge-graph",
     "account_scope": "user",
     "interaction_kind": "configure",
@@ -3658,6 +5478,13 @@ export const HELIX_PUBLIC_UI_CONTROL_CATALOG =
     "surface_id": "workstation.shell",
     "account_scope": "user",
     "interaction_kind": "navigate",
+    "authority_state": "client_local"
+  },
+  {
+    "control_id": "workstation.shell.workstation-panel-tabs.input",
+    "surface_id": "workstation.shell",
+    "account_scope": "user",
+    "interaction_kind": "configure",
     "authority_state": "client_local"
   },
   {

@@ -162,6 +162,7 @@ export type StagePlayLiveSourceInterpreterProfileV1 = {
   status: StagePlayLiveSourceInterpreterProfileStatusV1;
 
   evidenceRefs: string[];
+  causalTrace?: LiveSourceCausalTraceV1;
   createdAt: string;
   updatedAt: string;
 

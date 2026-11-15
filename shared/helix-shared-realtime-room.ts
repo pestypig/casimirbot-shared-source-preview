@@ -17,7 +17,9 @@ export const HELIX_SHARED_REALTIME_ROOM_PUBLIC_TERMINAL_RESULT_SCHEMA =
 
 export const HELIX_SHARED_REALTIME_ROOM_MAX_PARTICIPANTS = 2 as const;
 export const HELIX_SHARED_REALTIME_ROOM_TEXT_MAX_PARTICIPANTS = 3 as const;
-export type HelixSharedRealtimeRoomCapacityProfile = "two_person_voice" | "three_human_text";
+export const HELIX_SHARED_REALTIME_ROOM_GROUP_VOICE_MAX_PARTICIPANTS = 3 as const;
+export type HelixSharedRealtimeRoomCapacityProfile =
+  "two_person_voice" | "three_person_voice" | "three_human_text";
 
 export type HelixSharedRealtimeRoomRole = "owner" | "participant";
 export type HelixSharedRealtimeRoomPresence = "present" | "away" | "left";

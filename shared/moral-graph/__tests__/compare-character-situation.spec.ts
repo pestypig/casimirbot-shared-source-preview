@@ -53,6 +53,20 @@ function compare(situationText: string) {
 }
 
 describe("character situation comparison", () => {
+  it("accepts only the supported string postures at the input boundary", () => {
+    const output = compare("A competent principled worthy enemy presents a rival.");
+    for (const predictedPosture of [
+      "diagnostic_only", "ask_for_clarification", "requires_review", "blocked", "ready_for_user_decision",
+    ]) {
+      expect(validateCharacterSituationComparisonV1({ ...output, predictedPosture })).toEqual([]);
+    }
+    for (const predictedPosture of [undefined, null, false, 0, [], {}, "", "ready", ["blocked"]]) {
+      expect(validateCharacterSituationComparisonV1({ ...output, predictedPosture })).toEqual([
+        "predictedPosture is invalid",
+      ]);
+    }
+  });
+
   it("validates the Reinhard procedural profile fixture", () => {
     expect(validateCharacterIdealProfileV1(REINHARD_VON_LOHENGRAMM_PROFILE)).toEqual([]);
     expect(REINHARD_VON_LOHENGRAMM_PROFILE.authority).toMatchObject({

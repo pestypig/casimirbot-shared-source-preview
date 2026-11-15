@@ -4,6 +4,7 @@ import {
   type HelixWorkstationAffordanceFamily,
 } from "./helix-workstation-affordance";
 import { SHARED_INTERFACE_LANGUAGE_CODES } from "./interface-language-codes";
+import { PHYSICS_GLYPH_COMMAND_JSON_SCHEMA } from "./physics-glyphs/contracts";
 
 export type WorkstationDynamicToolRisk = "low" | "medium" | "high";
 
@@ -953,6 +954,9 @@ const WORKSTATION_DYNAMIC_TOOL_ACTIONS_WITH_RETIRED: WorkstationDynamicToolActio
   },
   { panel_id: "agi-task-history", action_id: "open", required_args: [], optional_args: [] },
   { panel_id: "scientific-calculator", action_id: "open", required_args: [], optional_args: [] },
+  { panel_id: "physics-glyphs", action_id: "open", required_args: [], optional_args: [] },
+  { panel_id: "physics-glyphs", action_id: "inspect", required_args: [], optional_args: [], returns_artifact: true },
+  { panel_id: "physics-glyphs", action_id: "command", required_args: ["command"], optional_args: [], risk: "low", returns_artifact: true },
   {
     panel_id: "scientific-calculator",
     action_id: "ingest_latex",
@@ -1494,6 +1498,7 @@ export function buildWorkstationToolName(panelId: string, actionId: string): str
 }
 
 export function buildWorkstationToolInputSchema(action: WorkstationDynamicToolActionDefinition): Record<string, unknown> {
+  if (action.panel_id === "physics-glyphs" && action.action_id === "command") return PHYSICS_GLYPH_COMMAND_JSON_SCHEMA;
   const required = action.required_args ?? [];
   const optional = action.optional_args ?? [];
   const properties: Record<string, unknown> = {};

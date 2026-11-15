@@ -1,0 +1,34 @@
+{
+  "schema": "casimirbot.room_receipt_types_candidate.v1",
+  "observed_at": "2026-11-15T01:50:53.965463+00:00",
+  "canonical_base_commit": "2113d0e7547b018220da38d6adc4f36b5718fcd4",
+  "public_base_head": "91913418e1348cb47d2c2460086ebf8ec4e0dc3f",
+  "source_identity": "Exact dirty-source hashes; not a clean committed freeze.",
+  "files": [
+    {
+      "path": "shared/contracts/helix-shared-live-room-agent.v1.ts",
+      "canonical_sha256": "c8d7c67efbb545af29e0c7ca28f2986a5371e2516cd60ddaed6a1fdcaf15ae96",
+      "export_sha256": "cef22d3229ed9807af22c91bfbe612c94b73af9463731f6a03098687fec5c7d3",
+      "previous_export_sha256": "eacc862e7d2c2967e52abd5fd29ff6c221621418ff0be8193a3c80ad1cbd6f78",
+      "transformation": "CRLF to LF only",
+      "bytes": 21594
+    }
+  ],
+  "scope": "Add the two existing bounded consent-grant and floor-acquire receipt variants to the aggregate room-receipt union. No runtime JavaScript changes.",
+  "qualification": {
+    "related_tests_receipt": "room-receipts-fixed-tests.json",
+    "room_connection_and_service_diagnostics": 0,
+    "full_dependency_typecheck": "still fails",
+    "remaining_dependency_diagnostics": 68,
+    "shared_javascript_unchanged": true
+  },
+  "rights_review": "Two type-union members in existing first-party source; no new imports, third-party implementation, personal data or credentials.",
+  "dependencies": "Existing receipt types and imports; no new dependencies. Private connection implementation is omitted and its test preview requires reconciliation of older differences.",
+  "limits": [
+    "Synthetic source evidence, not installed or attended GPT Live acceptance.",
+    "No room consent, floor lease or game action is granted by this type declaration.",
+    "Source freeze, publication approval and coordinated release remain pending."
+  ],
+  "published": false,
+  "source_frozen": false
+}

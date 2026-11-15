@@ -897,10 +897,10 @@ const goalSessionCadenceIssues = (value: unknown): string[] => {
   ) {
     issues.push("cadence.kind is invalid");
   }
-  if (cadence.kind === "interval" && (!Number.isFinite(cadence.everyMs) || cadence.everyMs <= 0)) {
+  if (cadence.kind === "interval" && (typeof cadence.everyMs !== "number" || !Number.isFinite(cadence.everyMs) || cadence.everyMs <= 0)) {
     issues.push("cadence.everyMs must be a positive number");
   }
-  if (cadence.kind === "event_accumulation" && (!Number.isFinite(cadence.minUpdates) || cadence.minUpdates <= 0)) {
+  if (cadence.kind === "event_accumulation" && (typeof cadence.minUpdates !== "number" || !Number.isFinite(cadence.minUpdates) || cadence.minUpdates <= 0)) {
     issues.push("cadence.minUpdates must be a positive number");
   }
   return issues;

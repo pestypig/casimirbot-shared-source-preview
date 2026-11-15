@@ -230,6 +230,7 @@ export type HelixLiveEnvironmentToolObservation = {
   producedRefs?: string[];
   artifactRefs?: {
     processedPacketIds?: string[];
+    goalContextUpdateIds?: string[];
     decisionIds?: string[];
     voiceReceiptIds?: string[];
     wakeRequestId?: string | null;

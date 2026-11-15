@@ -1,10 +1,10 @@
 import { z } from "zod";
-import reviewedClock from "../apps/desktop/environment-packages/system-clock/reviewed-private.json";
+import reviewedClock from "../apps/desktop/environment-packages/system-clock/reviewed-private-2026-10-20.json";
 
 // Private native/server build input, not an external connector contract or a
 // renderer-supplied manifest. Changing these bytes requires a new review.
 export const PRIVATE_CLOCK_INSTALL_REVIEW = reviewedClock;
-export const PRIVATE_INSTALL_DIRECTORY_REVISION = "g16a-private-clock-2026-09-26.3";
+export const PRIVATE_INSTALL_DIRECTORY_REVISION = "g16a-private-clock-2026-10-20.1";
 export const PRIVATE_INSTALL_POLICY_PATH = "/api/agi/environment-connectors/private/install-policy";
 export const PRIVATE_ENVIRONMENT_IDENTITY_PATH = "/api/account/session/private-environment-identity";
 export const privateInstallPolicySchema = z.object({

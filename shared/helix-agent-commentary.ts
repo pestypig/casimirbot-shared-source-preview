@@ -128,9 +128,9 @@ export function clipDottieVoiceText(value: unknown, maxChars = DEFAULT_DOTTIE_MA
 
 export function hashDottieWitnessText(value: unknown): string {
   const text = asNonEmptyString(value) ?? "";
-  let hash = 0xcbf29ce484222325n;
-  const prime = 0x100000001b3n;
-  const mask = 0xffffffffffffffffn;
+  let hash = BigInt("0xcbf29ce484222325");
+  const prime = BigInt("0x100000001b3");
+  const mask = BigInt("0xffffffffffffffff");
   for (const char of text) {
     hash ^= BigInt(char.codePointAt(0) ?? 0);
     hash = (hash * prime) & mask;

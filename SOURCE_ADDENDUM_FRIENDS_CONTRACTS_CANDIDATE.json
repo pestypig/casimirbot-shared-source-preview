@@ -1,0 +1,54 @@
+{
+  "schema": "casimirbot.shared_friends_contracts_review.v1",
+  "status": "private_worktree_candidate_not_published",
+  "public_base_head": "91913418e1348cb47d2c2460086ebf8ec4e0dc3f",
+  "canonical_base_commit": "2113d0e7547b018220da38d6adc4f36b5718fcd4",
+  "canonical_frozen_source_commit": null,
+  "scope": "Friends stream context contracts and hosted-room candidate recovery options only",
+  "precedence": "Listed paths supersede prior inventories only in this proposed checkout. Unlisted paths retain their published provenance.",
+  "files": [
+    {
+      "path": "shared/helix-friend-stream.ts",
+      "canonical_sha256": "65a1d322efdbcb9c7272c90b15aea63ef563704bc601a805e19760fa39f1164d",
+      "export_sha256": "65a1d322efdbcb9c7272c90b15aea63ef563704bc601a805e19760fa39f1164d",
+      "bytes": 4101,
+      "transformation": "identity",
+      "previous_public_sha256": null
+    },
+    {
+      "path": "shared/helix-native-hosted-room-mission.ts",
+      "canonical_sha256": "fc9a098dedb5c771661996dcd988e2ccc61739659110aa29b693cfcf1fda0be0",
+      "export_sha256": "fc9a098dedb5c771661996dcd988e2ccc61739659110aa29b693cfcf1fda0be0",
+      "bytes": 3009,
+      "transformation": "identity",
+      "previous_public_sha256": "c87fa74e13918cc61b775c35e047aa53b218d8b24db8de1683d5caa6f529c0cd"
+    }
+  ],
+  "retained_dependencies": [
+    {
+      "path": "shared/helix-room-mission-owner.ts",
+      "exported": false,
+      "public_base_head": "91913418e1348cb47d2c2460086ebf8ec4e0dc3f",
+      "public_sha256": "1d86011578dd2b68a72fbef2a4dffa65d79cd148de9b8521e859bb81625e34e0",
+      "canonical_sha256": "6565bc22618de0c9723f936d6fb0142d2375a7f4d51713b0ac86f40f221019ba",
+      "same_after_line_endings": true,
+      "note": "Retained public dependency used for selected runtime schema check; other differences are outside this two-file proposal."
+    },
+    {
+      "path": "shared/contracts/helix-shared-live-room-agent.v1.ts",
+      "exported": false,
+      "public_base_head": "91913418e1348cb47d2c2460086ebf8ec4e0dc3f",
+      "public_sha256": "1e71ba21bc086cb59410bbfea20424e015e50261abe28cb7d47ce530314d0adc",
+      "canonical_sha256": "eacc862e7d2c2967e52abd5fd29ff6c221621418ff0be8193a3c80ad1cbd6f78",
+      "same_after_line_endings": false,
+      "note": "Retained public dependency used for selected runtime schema check; other differences are outside this two-file proposal."
+    }
+  ],
+  "review": "Both selected files read completely; bounded schemas, route constants and type declarations only. No account data, credentials, copied third-party source or research result claim observed.",
+  "limits": [
+    "Uncommitted source proposal; final source freeze and exact publication review remain pending",
+    "No server, desktop, website, inference, account or program authority is supplied",
+    "Zod is externally obtained, not bundled; existing notices apply",
+    "This two-file cohort does not synchronize all other changed shared source"
+  ]
+}

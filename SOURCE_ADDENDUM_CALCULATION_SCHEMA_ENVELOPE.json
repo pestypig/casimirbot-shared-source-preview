@@ -1,0 +1,72 @@
+{
+  "observed_at": "2026-11-15T06:05:07.917830+00:00",
+  "status": "reviewed unpublished non-standalone proposal",
+  "canonical_base_commit": "2113d0e7547b018220da38d6adc4f36b5718fcd4",
+  "canonical_frozen_source_commit": null,
+  "public_base_head": "91913418e1348cb47d2c2460086ebf8ec4e0dc3f",
+  "scope": "Closed calculation input-schema object envelope, retaining all original operator union branches and runtime validation; corresponding gateway regression. No computation or authorization changes.",
+  "rights_review": "Reviewed first-party code and synthetic ordinary-account gateway test data. No secrets, personal account data, third-party content or datasets added. Existing notices retained.",
+  "validation": {
+    "focused_tests_passed": 75,
+    "typecheck_dependency_files": 290,
+    "typecheck_status": "pass",
+    "live_provider_schema_acceptance": false
+  },
+  "imports": [
+    {
+      "path": "shared/atomic-response/hydrogen-gas.ts",
+      "preview": "shared-public-source-review-r378",
+      "already_selected": true
+    },
+    {
+      "path": "shared/atomic-response/calculate.ts",
+      "preview": "shared-public-source-review-r378",
+      "already_selected": true
+    },
+    {
+      "path": "shared/physics-glyphs/scenario-v2-contracts.ts",
+      "preview": "shared-public-source-review-r378",
+      "already_selected": true
+    },
+    {
+      "path": "shared/helix-account-session.ts",
+      "preview": "shared-public-source-review-r378",
+      "already_selected": true
+    },
+    {
+      "path": "server/services/helix-ask/workstation-tool-gateway/registry.ts",
+      "preview": "server-public-source-review-r382",
+      "already_selected": false
+    },
+    {
+      "path": "server/services/helix-ask/workstation-tool-gateway/account-policy.ts",
+      "preview": "server-public-source-review-r382",
+      "already_selected": false
+    },
+    {
+      "path": "server/services/helix-ask/workstation-tool-gateway/physics-glyphs.ts",
+      "preview": "server-public-source-review-r382",
+      "already_selected": false
+    }
+  ],
+  "new_omitted_dependencies": [
+    "server/services/helix-ask/workstation-tool-gateway/registry.ts",
+    "server/services/helix-ask/workstation-tool-gateway/account-policy.ts",
+    "server/services/helix-ask/workstation-tool-gateway/physics-glyphs.ts"
+  ],
+  "files": [
+    {
+      "path": "shared/atomic-response/calculate.ts",
+      "canonical_sha256": "1969cb67eec612a26dd5fd24ec6685967740a7b25412d17a63672decbbd7e778",
+      "canonical_before_sha256": "b5b3ac904731d3828fb830eaa6538f147c0d4cab6290f982b6dc5f2a38992584",
+      "previous_export_sha256": "f4b578b0b46d885d2a9469513997cce0a1902f031204300468ec9ee4d9f20d7f",
+      "export_sha256": "ea30e54ce603c5f675bc0e88dab5f81a42795fcb3d999a5e97301ceddcf8210f",
+      "transformation": "CRLF to LF only",
+      "new_selection": false
+    }
+  ],
+  "limits": [
+    "Source proposal only; existing inherited omissions remain. Three gateway imports from the added test are not selected and require separate review before any standalone claim.",
+    "Fresh build and software adapter gate are recorded separately. No physical certification or installed acceptance implied."
+  ]
+}

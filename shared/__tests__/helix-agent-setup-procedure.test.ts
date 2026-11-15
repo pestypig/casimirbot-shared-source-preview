@@ -2,7 +2,9 @@ import { describe, expect, it } from "vitest";
 import { buildHelixAgentClientReadiness } from "../helix-agent-client-readiness";
 import {
   deriveHelixAgentSetupNextAction,
+  HELIX_AGENT_LOCAL_STDIO_SETUP_STEPS,
   HELIX_AGENT_SETUP_PROCEDURE,
+  LOCAL_STDIO_MCP_STARTUP_REQUEST,
   projectHelixAgentMcpSetupProgress,
 } from "../helix-agent-setup-procedure";
 
@@ -20,6 +22,21 @@ const readiness = (overrides: Partial<Parameters<typeof buildHelixAgentClientRea
   });
 
 describe("shared Agent Access setup route", () => {
+  it("keeps local stdio device and client approvals separate from OAuth and pairing", () => {
+    expect(HELIX_AGENT_SETUP_PROCEDURE.local_stdio_steps).toBe(HELIX_AGENT_LOCAL_STDIO_SETUP_STEPS);
+    expect(HELIX_AGENT_LOCAL_STDIO_SETUP_STEPS.map(step => step.id))
+      .toEqual(["profile", "device", "client", "catalog", "first_read_only_call"]);
+    expect(HELIX_AGENT_LOCAL_STDIO_SETUP_STEPS.map(step => `${step.evidence} ${step.next}`).join(" "))
+      .toContain("separate fresh authenticator approval");
+    expect(HELIX_AGENT_LOCAL_STDIO_SETUP_STEPS.map(step => `${step.evidence} ${step.next}`).join(" "))
+      .toContain("not an OAuth Source or developer tunnel");
+    expect(LOCAL_STDIO_MCP_STARTUP_REQUEST).toContain("Stop after the read-only call");
+    expect(LOCAL_STDIO_MCP_STARTUP_REQUEST).toContain("Do not use the developer tunnel, register a pairing");
+    expect(HELIX_AGENT_SETUP_PROCEDURE.local_stdio_failure_recovery)
+      .toContain("stop on that typed state");
+    expect(HELIX_AGENT_SETUP_PROCEDURE.local_stdio_failure_recovery)
+      .toContain("do not switch to the developer tunnel");
+  });
   it("keeps account, catalog, transport, and first task call in owner-action order", () => {
     expect(deriveHelixAgentSetupNextAction({
       profileSelected: true, statusFresh: false,

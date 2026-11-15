@@ -239,6 +239,42 @@ describe("stage_play_badge_graph/v1", () => {
     });
   });
 
+  it("accepts blocked data trays without promoting graph authority", () => {
+    const graph = buildFixture({
+      badges: [{
+        ...actorBadge,
+        kind: "goal_context_update",
+        status: "blocked",
+        dataTray: {
+          title: "Blocked goal context",
+          summary: "The source requirement must be satisfied before this update is available.",
+          freshness: "blocked",
+          evidenceRefs: ["goal_context_update:blocked"],
+          blockedUntil: "Source requirement restored",
+        },
+      }],
+    });
+    expect(validateStagePlayBadgeGraphV1(graph)).toEqual([]);
+    expect(graph.badges[0].status).toBe("blocked");
+    expect(graph.badges[0].dataTray?.freshness).toBe("blocked");
+    expect(graph.authority).toMatchObject({
+      agent_executable: false, assistant_answer: false, terminal_eligible: false,
+    });
+  });
+
+  it.each(["stage_play_prediction_hypothesis", "stage_play_prediction_validation"] as const)(
+    "accepts the reducer-supported prediction source reference %s",
+    (kind) => {
+      const graph = buildFixture({
+        badges: [{ ...actorBadge, sourceRefs: [{ kind, id: `${kind}:test` }] }],
+      });
+      expect(validateStagePlayBadgeGraphV1(graph)).toEqual([]);
+      expect(graph.authority).toMatchObject({
+        agent_executable: false, assistant_answer: false, terminal_eligible: false,
+      });
+    },
+  );
+
   it("accepts source and interpreter badges as evidence-only graph handles", () => {
     const graph = buildFixture({
       sourceWindow: {

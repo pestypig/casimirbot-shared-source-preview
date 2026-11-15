@@ -1,0 +1,11 @@
+{
+  "acquiredUTCDate": "2026-11-04",
+  "id": "rohrmann-vera-rueda-2022-v2",
+  "path": "scripts/research/data/atomic_response/rohrmann_vera_rueda_2208.02111v2.pdf",
+  "sha256": "4a37daac6762a7cec473eedf039a37fe27128911598f7be4db238ead3e0a3306",
+  "sourceClass": "primary-theoretical-reference, not an acquired gas measurement",
+  "title": "Rayleigh scattering from hydrogen atoms including resonances and high photon energies",
+  "transport": "urllib HTTPS with system CA verification, HTTP 200; versioned primary PDF",
+  "url": "https://arxiv.org/pdf/2208.02111v2",
+  "version": "arXiv:2208.02111v2, 31 Aug 2022"
+}

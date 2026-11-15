@@ -5,9 +5,15 @@ import {
   type MoralReflectionMediationPacketV1,
   type MoralReflectionMediationStepV1,
 } from "../contracts/moral-reflection-mediation-packet.v1";
-import type { SharedAuthoritySocialRenewalReflectionV1 } from "../contracts/shared-authority-social-renewal.v1";
+import type {
+  SharedAuthoritySocialRenewalDomainIdV1,
+  SharedAuthoritySocialRenewalReflectionV1,
+  SharedAuthoritySocialRenewalTensionIdV1,
+} from "../contracts/shared-authority-social-renewal.v1";
 
-type StepDefinition = Omit<MoralReflectionMediationStepV1, "missingEvidence" | "priority" | "relevanceReasons"> & {
+type StepDefinition = Omit<MoralReflectionMediationStepV1, "missingEvidence" | "priority" | "relevanceReasons" | "supportingDomainIds" | "supportingTensionIds"> & {
+  supportingDomainIds: SharedAuthoritySocialRenewalDomainIdV1[];
+  supportingTensionIds: SharedAuthoritySocialRenewalTensionIdV1[];
   fallbackMissingEvidence: string[];
   scenarioCues: RegExp;
   requiresScenarioCue?: boolean;

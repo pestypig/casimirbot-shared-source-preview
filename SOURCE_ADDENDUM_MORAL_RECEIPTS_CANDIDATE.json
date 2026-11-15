@@ -1,0 +1,41 @@
+{
+  "schema": "casimirbot.moral_receipts_candidate.v1",
+  "observed_at": "2026-11-15T02:45:05.894183+00:00",
+  "canonical_base_commit": "2113d0e7547b018220da38d6adc4f36b5718fcd4",
+  "public_base_head": "91913418e1348cb47d2c2460086ebf8ec4e0dc3f",
+  "source_identity": "Reviewed dirty-source bytes; not a frozen commit.",
+  "files": [
+    {
+      "path": "shared/contracts/moral-reflection-mediation-packet.v1.ts",
+      "canonical_sha256": "624532cccda52873ba824a623a9f8eb632688bb7a844c5613abb8632a000a871",
+      "export_sha256": "624532cccda52873ba824a623a9f8eb632688bb7a844c5613abb8632a000a871",
+      "previous_export_sha256": "892edfba6b5360338c24417418e1b278730a471c19175340eaa3aa2b3d317f86",
+      "transformation": "CRLF to LF only",
+      "bytes": 5688
+    },
+    {
+      "path": "shared/moral-graph/build-moral-reflection-mediation-packet.ts",
+      "canonical_sha256": "67c3b8738a911f62a34b45426cf42d1f3d31b652ae03fbb4c4a4c84f7db8bb47",
+      "export_sha256": "67c3b8738a911f62a34b45426cf42d1f3d31b652ae03fbb4c4a4c84f7db8bb47",
+      "previous_export_sha256": "604b25beca10eaf5755b48d2a99e5280c0010855a369cf25bee9031ddb850791",
+      "transformation": "CRLF to LF only",
+      "bytes": 12156
+    }
+  ],
+  "scope": "Mediation validator/builder type alignment and a gateway regression for blocked-action reasons.",
+  "qualification": {
+    "local_tests": 26,
+    "regression_reproduced": 1,
+    "remaining_dependency_diagnostics": 22,
+    "installed": false
+  },
+  "rights_review": "Bounded first-party modifications to previously selected contracts, builder and a synthetic gateway test. No new real account IDs, credentials, private paths, third-party content or package dependencies.",
+  "dependencies": "The gateway regression imports its existing private implementation module and the existing deterministic reflection tool. It requires the canonical workspace to execute; the preview is not standalone. Shared domain/tension types already belong to the selected contract.",
+  "limits": [
+    "Reflection remains advisory, nonterminal and not executable. Blocked reason projection adds no authority.",
+    "The private gateway implementation remains held for whole-file first-publication review.",
+    "Full compilation, source freeze, installed qualification and publication remain open."
+  ],
+  "published": false,
+  "source_frozen": false
+}

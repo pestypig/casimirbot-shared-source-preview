@@ -186,6 +186,48 @@ export type TheoryContextReflectionV1 = {
   overlay: TheoryContextReflectionOverlayV1;
   resolution?: TheoryContextReflectionResolutionV1;
   scientificMethod: TheoryContextScientificMethodReflectionV1;
+  generative?: {
+    meaning: "candidate_search_metadata_not_a_derivation_or_evidence";
+    readiness: Array<{
+      badgeId: string;
+      status: "no_equations" | "context_missing" | "partial_context" | "context_recorded";
+      contextEquationIds: string[];
+      missingContextEquationIds: string[];
+    }>;
+    connectionLeads: Array<{
+      fromBadgeId: string;
+      fromEquationId: string;
+      toBadgeId: string;
+      toEquationId: string;
+      sharedCanonicalQuantityIds: string[];
+      registeredEdgeIds: string[];
+      status: "unverified_candidate_only";
+      requiredChecks: string[];
+    }>;
+  };
+  /** Opt-in research metadata; never a canonical edge or terminal answer. */
+  reductionPilot?: {
+    meaning: "conditional_reduction_metadata_not_a_physical_bridge";
+    arrowLeads: Array<{
+      arrowId: string;
+      operatorVersion: string;
+      sourceBadgeId: string;
+      downstreamContextBadgeId: string;
+      requiredBoundaryBadgeIds: string[];
+      sourceStateId: string;
+      targetStateId: string;
+      inputQuantityIds: string[];
+      outputQuantityId: string;
+      derivationExpression: string;
+      errorExpression: string;
+      frameMap: string;
+      timeMap: string;
+      parameterMatching: string;
+      errorContract: string;
+      status: "conditional_reduction_not_physical_bridge";
+      requiredChecks: string[];
+    }>;
+  };
   evidenceForAsk: {
     summary: string;
     claimBoundaries: string[];
@@ -584,6 +626,8 @@ export function buildTheoryContextReflectionV1(
       reflectionId,
       prompt: input.input.prompt,
     }),
+    ...(input.generative ? { generative: input.generative } : {}),
+    ...(input.reductionPilot ? { reductionPilot: input.reductionPilot } : {}),
     evidenceForAsk: input.evidenceForAsk,
     assistant_answer: false,
     raw_content_included: false,
@@ -646,6 +690,45 @@ export function validateTheoryContextReflectionV1(value: unknown): string[] {
     }
     if (value.scientificMethod.reflectionId !== value.reflectionId) {
       issues.push("scientificMethod.reflectionId must match reflectionId");
+    }
+  }
+  if (value.generative !== undefined) {
+    if (!isRecord(value.generative) ||
+      value.generative.meaning !== "candidate_search_metadata_not_a_derivation_or_evidence" ||
+      !Array.isArray(value.generative.readiness) || !Array.isArray(value.generative.connectionLeads)) {
+      issues.push("generative must be a non-terminal candidate-search record");
+    } else {
+      for (const [index, readiness] of value.generative.readiness.entries()) {
+        if (!isRecord(readiness) || !isNonEmptyString(readiness.badgeId) ||
+          !includes(["no_equations", "context_missing", "partial_context", "context_recorded"] as const, readiness.status) ||
+          !isStringArray(readiness.contextEquationIds) || !isStringArray(readiness.missingContextEquationIds)) {
+          issues.push(`generative.readiness[${index}] is invalid`);
+        }
+      }
+      for (const [index, lead] of value.generative.connectionLeads.entries()) {
+        if (!isRecord(lead) || !isNonEmptyString(lead.fromBadgeId) || !isNonEmptyString(lead.fromEquationId) ||
+          !isNonEmptyString(lead.toBadgeId) || !isNonEmptyString(lead.toEquationId) ||
+          !isStringArray(lead.sharedCanonicalQuantityIds) || !isStringArray(lead.registeredEdgeIds) ||
+          lead.status !== "unverified_candidate_only" || !isStringArray(lead.requiredChecks)) {
+          issues.push(`generative.connectionLeads[${index}] is invalid`);
+        }
+      }
+    }
+  }
+  if (value.reductionPilot !== undefined) {
+    if (!isRecord(value.reductionPilot) ||
+      value.reductionPilot.meaning !== "conditional_reduction_metadata_not_a_physical_bridge" ||
+      !Array.isArray(value.reductionPilot.arrowLeads)) {
+      issues.push("reductionPilot must be non-terminal conditional metadata");
+    } else for (const [index, lead] of value.reductionPilot.arrowLeads.entries()) {
+      if (!isRecord(lead) ||
+        !["arrowId", "operatorVersion", "sourceBadgeId", "downstreamContextBadgeId", "sourceStateId",
+          "targetStateId", "outputQuantityId", "derivationExpression", "errorExpression", "frameMap", "timeMap", "parameterMatching", "errorContract"]
+          .every((key) => isNonEmptyString(lead[key])) ||
+        !isStringArray(lead.requiredBoundaryBadgeIds) || !isStringArray(lead.inputQuantityIds) ||
+        !isStringArray(lead.requiredChecks) || lead.status !== "conditional_reduction_not_physical_bridge") {
+        issues.push(`reductionPilot.arrowLeads[${index}] is invalid`);
+      }
     }
   }
   validateEvidenceForAsk(value.evidenceForAsk, issues);

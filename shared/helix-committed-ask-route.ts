@@ -42,6 +42,7 @@ export type HelixCommittedAskRoute = {
     suppressed_tool_families: string[];
     required_capability_families: string[];
     mutating_families_allowed: boolean;
+    optional_presentation_capabilities?: string[];
   };
 
   suppression: {

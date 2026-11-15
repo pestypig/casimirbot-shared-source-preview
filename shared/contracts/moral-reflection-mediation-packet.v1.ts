@@ -87,8 +87,9 @@ export function validateMoralReflectionMediationPacketV1(value: unknown): string
       issues.push(`steps[${index}].relevanceReasons must be strings`);
     }
   });
-  if (!Array.isArray(value.objectiveSourceOptions) ||
-      MORAL_REFLECTION_OBJECTIVE_SOURCE_OPTIONS.some((option) => !value.objectiveSourceOptions?.includes(option))) {
+  const objectiveSourceOptions = value.objectiveSourceOptions;
+  if (!Array.isArray(objectiveSourceOptions) ||
+      MORAL_REFLECTION_OBJECTIVE_SOURCE_OPTIONS.some((option) => !objectiveSourceOptions.includes(option))) {
     issues.push("objectiveSourceOptions must contain all supported attribution states");
   }
   if (value.objectiveSourceStatus !== "unresolved") issues.push("objectiveSourceStatus must remain unresolved");

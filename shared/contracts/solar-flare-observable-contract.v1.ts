@@ -117,7 +117,7 @@ export interface OriginHypothesis {
 }
 
 export interface SolarFlareSpectralObservableContractV1
-  extends ObservableContractV1 {
+  extends Omit<ObservableContractV1, "schema_version"> {
   schema_version: typeof SOLAR_FLARE_SPECTRAL_OBSERVABLE_SCHEMA_VERSION;
   lane_id: "stellar_radiation";
   modality: "spectrum" | "spectrogram";

@@ -1,4 +1,7 @@
 import type { HelixToolRuntimeShape } from "./helix-tool-surface";
+import type { HelixEnvironmentCapabilityDescriptor } from "./helix-environment-connector";
+import type { EnvironmentConnectorSchemaIssue } from "./helix-environment-connector-conformance";
+import type { HelixScholarlyRecoveryAffordance } from "./helix-scholarly-research-observation";
 import type {
   HelixCapabilityLaneBackendAvailabilityStatus,
   HelixCapabilityLaneBackendPermissionStatus,
@@ -178,6 +181,67 @@ export type HelixAgentStepObservationPacket = {
     attached_sources?: string[];
     created_constructs?: string[];
     updated_notes?: string[];
+    // Producer-specific observations are evidence, not execution or answer grants.
+    workspace_os_status?: Record<string, unknown>;
+    capability_catalog_observation?: Record<string, unknown>;
+    text_to_speech_client_playback_handoff?: Record<string, unknown>;
+    schema_repair?: {
+      schema: "helix.environment_probe_schema_repair.v1";
+      capability_id: string;
+      failure_class: "invalid_args";
+      retryability: "retryable";
+      issues: EnvironmentConnectorSchemaIssue[];
+      rejected_fields: string[];
+      allowed_fields: string[];
+      required_fields: string[];
+      trusted_input_schema: HelixEnvironmentCapabilityDescriptor["input_schema"];
+      proposed_arguments: Record<string, unknown> | null;
+      next_affordances: Array<{
+        affordance_id: string;
+        capability_id: string;
+        args: Record<string, unknown>;
+        lane_request: Record<string, unknown>;
+        admissible: true;
+        reason: string;
+      }>;
+    };
+    environment_reasoning_role_execution_link?:
+      | {
+          goal_id: string;
+          ledger_revision: number;
+          latest_event_hash: string;
+          execution_linked: true;
+          measured_result_reentry_linked: true;
+          terminal_eligible: false;
+        }
+      | {
+          execution_linked: false;
+          measured_result_reentry_linked: false;
+          error: string;
+          terminal_eligible: false;
+        };
+    evidence_state?: string;
+    selected_for_answer?: boolean;
+    support_refs?: string[];
+    repair_attempts?: Array<{
+      status: string;
+      reason: string;
+      repair_queries: string[];
+    }>;
+    query_derivation?: Record<string, unknown>;
+    query_quality?: Record<string, unknown> | null;
+    repo_relevance_gate?: Record<string, unknown>;
+    // These request records are carried through readRecord, not schema-validated.
+    scholarly_intent?: Record<string, unknown>;
+    planned_scholarly_capability_chain?: Record<string, unknown>;
+    recovery_query_basis?: Record<string, unknown>;
+    scholarly_lookup_recovery_affordance?: HelixScholarlyRecoveryAffordance;
+    scholarly_full_text_recovery_affordance?: Record<string, unknown>;
+    scholarly_numeric_recovery_affordance?: Record<string, unknown>;
+    // Different producers supply different suggestion shapes; consumers validate
+    // the selected capability's arguments before any operation can be admitted.
+    next_affordances?: unknown[];
+    recovery_affordances?: unknown[];
     live_translation_chunk?: {
       lane_session_id: string | null;
       session_control_key?: string | null;

@@ -5,6 +5,7 @@ import {
 } from "../helix-installed-account-services";
 import {
   HELIX_DEVELOPER_ACCOUNT_POLICY,
+  HELIX_SIGNED_OUT_ACCOUNT_POLICY,
   HELIX_USER_ACCOUNT_POLICY,
   resolveHelixAccountPanelAccess,
 } from "../helix-account-session";
@@ -13,6 +14,7 @@ describe("installed account services projection", () => {
   it("keeps connection, entitlement, device, and agent authority separate", () => {
     const projection = buildHelixInstalledAccountServices({
       profileRef: "profile:developer",
+      accountType: "developer",
       providerCredentialBrokerReady: true,
       now: new Date("2026-08-27T12:00:00.000Z"),
     });
@@ -33,6 +35,7 @@ describe("installed account services projection", () => {
   it("rejects widened or secret-bearing projections", () => {
     const projection = buildHelixInstalledAccountServices({
       profileRef: "profile:developer",
+      accountType: "developer",
       providerCredentialBrokerReady: false,
     });
     expect(() => helixInstalledAccountServicesSchema.parse({
@@ -48,23 +51,25 @@ describe("installed account services projection", () => {
     })).toThrow();
   });
 
-  it("keeps unfinished installed service management developer-only", () => {
+  it("inherits installed service access for signed-in users while keeping anonymous access locked", () => {
     expect(HELIX_DEVELOPER_ACCOUNT_POLICY.feature_flags).toContain(
       "installed_service_management",
     );
     expect(HELIX_DEVELOPER_ACCOUNT_POLICY.locked_features).not.toContain(
       "installed_service_management",
     );
-    expect(HELIX_USER_ACCOUNT_POLICY.feature_flags).not.toContain(
+    expect(HELIX_USER_ACCOUNT_POLICY.feature_flags).toContain(
       "installed_service_management",
     );
-    expect(HELIX_USER_ACCOUNT_POLICY.locked_features).toContain(
+    expect(HELIX_USER_ACCOUNT_POLICY.locked_features).not.toContain(
       "installed_service_management",
     );
+    expect(HELIX_SIGNED_OUT_ACCOUNT_POLICY.feature_flags).not.toContain("installed_service_management");
+    expect(HELIX_SIGNED_OUT_ACCOUNT_POLICY.locked_features).toContain("installed_service_management");
     expect(resolveHelixAccountPanelAccess(
       HELIX_USER_ACCOUNT_POLICY,
       "connections-billing-security",
-    ).state).toBe("locked");
+    ).state).toBe("available");
   });
 
   it("lets ordinary accounts inspect desktop update status", () => {

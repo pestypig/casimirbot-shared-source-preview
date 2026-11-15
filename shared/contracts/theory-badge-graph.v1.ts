@@ -144,6 +144,21 @@ export type TheoryBadgeEquationV1 = {
     | "noncomputable_reference";
   inputSymbols: string[];
   outputSymbols: string[];
+  /** Optional authoring metadata for conditional cross-equation proposals. */
+  generativeContext?: {
+    parentModelId: string;
+    stateId: string;
+    validityDomainId: string;
+    canonicalBindings: Array<{
+      symbol: string;
+      canonicalQuantityId: string;
+      dimensionSignature: string;
+      unit: string | null;
+      coordinateFrame: string | null;
+    }>;
+    approximationErrorExpression: string | null;
+    operatorRef: string | null;
+  } | null;
 };
 
 export type TheoryBadgeUnitV1 = {
@@ -433,6 +448,70 @@ export function validateTheoryBadgeGraphV1(value: unknown): string[] {
       }
       if (!isStringArray(rawEquation.inputSymbols)) issues.push(`${equationPrefix}.inputSymbols must be strings`);
       if (!isStringArray(rawEquation.outputSymbols)) issues.push(`${equationPrefix}.outputSymbols must be strings`);
+      if (rawEquation.generativeContext != null) {
+        const contextPrefix = `${equationPrefix}.generativeContext`;
+        const context = rawEquation.generativeContext;
+        if (!isRecord(context)) {
+          issues.push(`${contextPrefix} must be an object or null`);
+        } else {
+          for (const field of ["parentModelId", "stateId", "validityDomainId"] as const) {
+            if (!isNonEmptyString(context[field])) issues.push(`${contextPrefix}.${field} must be a non-empty string`);
+          }
+          if (context.approximationErrorExpression !== null && !isNonEmptyString(context.approximationErrorExpression)) {
+            issues.push(`${contextPrefix}.approximationErrorExpression must be a non-empty string or null`);
+          }
+          if (context.operatorRef !== null && !isNonEmptyString(context.operatorRef)) {
+            issues.push(`${contextPrefix}.operatorRef must be a non-empty string or null`);
+          }
+          if (!Array.isArray(context.canonicalBindings)) {
+            issues.push(`${contextPrefix}.canonicalBindings must be an array`);
+          } else {
+            const boundSymbols = new Set<string>();
+            const canonicalQuantities = new Map<string, { dimensionSignature: string; unit: string | null; coordinateFrame: string | null }>();
+            for (const [bindingIndex, rawBinding] of context.canonicalBindings.entries()) {
+              const bindingPrefix = `${contextPrefix}.canonicalBindings[${bindingIndex}]`;
+              if (!isRecord(rawBinding)) {
+                issues.push(`${bindingPrefix} must be an object`);
+                continue;
+              }
+              for (const field of ["symbol", "canonicalQuantityId", "dimensionSignature"] as const) {
+                if (!isNonEmptyString(rawBinding[field])) issues.push(`${bindingPrefix}.${field} must be a non-empty string`);
+              }
+              if (rawBinding.unit !== null && !isNonEmptyString(rawBinding.unit)) {
+                issues.push(`${bindingPrefix}.unit must be a non-empty string or null`);
+              }
+              if (rawBinding.coordinateFrame !== null && !isNonEmptyString(rawBinding.coordinateFrame)) {
+                issues.push(`${bindingPrefix}.coordinateFrame must be a non-empty string or null`);
+              }
+              if (isNonEmptyString(rawBinding.symbol)) {
+                if (boundSymbols.has(rawBinding.symbol)) issues.push(`${bindingPrefix}.symbol must be unique`);
+                boundSymbols.add(rawBinding.symbol);
+              }
+              const bindingUnit = rawBinding.unit;
+              const bindingFrame = rawBinding.coordinateFrame;
+              if (isNonEmptyString(rawBinding.canonicalQuantityId) && isNonEmptyString(rawBinding.dimensionSignature) &&
+                (bindingUnit === null || isNonEmptyString(bindingUnit)) &&
+                (bindingFrame === null || isNonEmptyString(bindingFrame))) {
+                const prior = canonicalQuantities.get(rawBinding.canonicalQuantityId);
+                if (prior && (prior.dimensionSignature !== rawBinding.dimensionSignature ||
+                  prior.unit !== bindingUnit || prior.coordinateFrame !== bindingFrame)) {
+                  issues.push(`${bindingPrefix}.canonicalQuantityId has inconsistent dimension, unit, or frame`);
+                }
+                canonicalQuantities.set(rawBinding.canonicalQuantityId, {
+                  dimensionSignature: rawBinding.dimensionSignature,
+                  unit: bindingUnit as string | null,
+                  coordinateFrame: bindingFrame as string | null,
+                });
+              }
+            }
+            if (isStringArray(rawEquation.inputSymbols) && isStringArray(rawEquation.outputSymbols)) {
+              for (const symbol of new Set([...rawEquation.inputSymbols, ...rawEquation.outputSymbols])) {
+                if (!boundSymbols.has(symbol)) issues.push(`${contextPrefix}.canonicalBindings missing ${symbol}`);
+              }
+            }
+          }
+        }
+      }
     }
 
     if (!Array.isArray(rawBadge.units)) issues.push(`${prefix}.units must be an array`);

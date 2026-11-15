@@ -15,6 +15,7 @@ export const HELIX_OPERATOR_ACTIVITY_SOURCE_KINDS = [
   "environment_event",
   "checkpoint_decision",
   "responses_action",
+  "responses_monitor",
   "adapter_action_result",
 ] as const;
 
@@ -47,6 +48,7 @@ export const HELIX_OPERATOR_ACTIVITY_LIFECYCLE_STAGES = [
   "environment_observed",
   "checkpoint_published",
   "baseline_choice_published",
+  "monitor_observation_published",
 ] as const;
 
 export const HELIX_OPERATOR_ACTIVITY_OUTCOMES = [
@@ -137,6 +139,7 @@ export const helixOperatorActivityEventSchema = z
       });
     }
     if ((event.source_kind === "responses_action" ||
+        event.source_kind === "responses_monitor" ||
         event.source_kind === "adapter_action_result") &&
         (!event.helix_conversation_ref || !event.reasoning_binding_ref ||
           !event.reasoning_binding_epoch)) {

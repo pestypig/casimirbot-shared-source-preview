@@ -8,6 +8,17 @@ import { buildHelixTheoryBadgeGraphV1 } from "../helix-theory-badge-graph";
 import { buildNhm2TheoryBadgeGraphV1 } from "../nhm2-theory-badges";
 
 describe("helix theory badge graph composer", () => {
+  it("preserves mixed LaTeX commands in the reactor energy-map display", () => {
+    const equation = buildHelixTheoryBadgeGraphV1().badges
+      .find(badge => badge.id === "solar.weak.reactor_av18_bt_s0_impulse_admission")!
+      .equations.find(item => item.id === "reactor_av18_bt_s0_on_shell_energy_map")!;
+    expect(equation.displayLatex).toContain(String.raw`k_{\mathrm{BT}}`);
+    expect(equation.displayLatex).toContain(String.raw`m_{n,\mathrm{AV18}}`);
+    expect(equation.displayLatex).toContain(String.raw`\tfrac14`);
+    expect(equation.displayLatex).toContain(String.raw`E_\nu`);
+    expect(equation.displayLatex).not.toMatch(/[\u0000-\u001f]/);
+  });
+
   it("exposes the global composer while preserving the NHM2 compatibility alias", () => {
     const helixGraph = buildHelixTheoryBadgeGraphV1();
     const legacyGraph = buildNhm2TheoryBadgeGraphV1();

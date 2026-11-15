@@ -1,0 +1,59 @@
+{
+  "status": "unpublished consolidated candidate disclosure",
+  "scope": "Omitted direct dependencies; selected source only, not a standalone application or test suite.",
+  "files": [
+    {
+      "path": "apps/desktop/environment-packages/system-clock/reviewed-private-2026-10-20.json",
+      "category": "private_native_receipts",
+      "reason": "Private reviewed-package evidence; the source preview supplies packaging code, not a native executable or a current approval receipt.",
+      "referenced_by": [
+        "shared/environment-private-install.ts"
+      ]
+    },
+    {
+      "path": "configs/research/casimir-formal-generation-lineage-audits/lanyon-gr-maxwell-b13da44.v1.json",
+      "category": "research_evidence",
+      "reason": "Research audit or captured replay evidence is outside selected source. Its omission prevents reproducing the corresponding evidence-dependent cases from this preview alone; source publication is not a proof or observed-world claim.",
+      "referenced_by": [
+        "shared/contracts/__tests__/casimir-formal-artifact-generation-lineage-audit.v1.spec.ts"
+      ]
+    },
+    {
+      "path": "configs/research/casimir-formal-theorem-audits/lanyon-gr-maxwell-b13da44.v1.json",
+      "category": "research_evidence",
+      "reason": "Research audit or captured replay evidence is outside selected source. Its omission prevents reproducing the corresponding evidence-dependent cases from this preview alone; source publication is not a proof or observed-world claim.",
+      "referenced_by": [
+        "shared/contracts/__tests__/casimir-formal-artifact-family-audit.v1.spec.ts"
+      ]
+    },
+    {
+      "path": "shared/discord-account-identity.ts",
+      "category": "shared_contracts_and_helpers",
+      "reason": "These newly referenced contracts/helpers are not in the existing selected source inventories. Their exact dependency is disclosed; the selected previews remain non-standalone. No source rights or physics/runtime acceptance is claimed for the omitted bytes.",
+      "referenced_by": [
+        "shared/helix-discord-session.ts"
+      ]
+    },
+    {
+      "path": "shared/theory/theory-generative-connection-leads.ts",
+      "category": "shared_contracts_and_helpers",
+      "reason": "These newly referenced contracts/helpers are not in the existing selected source inventories. Their exact dependency is disclosed; the selected previews remain non-standalone. No source rights or physics/runtime acceptance is claimed for the omitted bytes.",
+      "referenced_by": [
+        "shared/theory/theory-context-reflector.ts"
+      ]
+    },
+    {
+      "path": "shared/theory/theory-reduction-arrow-pilot.ts",
+      "category": "shared_contracts_and_helpers",
+      "reason": "These newly referenced contracts/helpers are not in the existing selected source inventories. Their exact dependency is disclosed; the selected previews remain non-standalone. No source rights or physics/runtime acceptance is claimed for the omitted bytes.",
+      "referenced_by": [
+        "shared/theory/theory-context-reflector.ts"
+      ]
+    }
+  ],
+  "limits": [
+    "No transitive dependency completeness or standalone-build claim.",
+    "Source publication, final source freeze, installed acceptance and existing native/research evidence holds remain open.",
+    "No additional omitted code has been silently copied into a public source proposal."
+  ]
+}

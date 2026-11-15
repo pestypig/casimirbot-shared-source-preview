@@ -1,0 +1,375 @@
+{
+  "schema": "casimirbot.current_shared_source_reconciliation.v1",
+  "observed_at": "2026-11-15T05:15:32.208868+00:00",
+  "canonical_base_commit": "2113d0e7547b018220da38d6adc4f36b5718fcd4",
+  "public_base_head": "91913418e1348cb47d2c2460086ebf8ec4e0dc3f",
+  "source_identity": "Exact reviewed dirty source in the consolidated current-update candidate; source freeze pending.",
+  "files": [
+    {
+      "path": "shared/__tests__/discord-voice-bridge.test.ts",
+      "canonical_sha256": "ff6e3ff50c1bbaceda218ffc55a2acb54d3a24a003d0f313712fb3bfd6676f5e",
+      "export_sha256": "ff6e3ff50c1bbaceda218ffc55a2acb54d3a24a003d0f313712fb3bfd6676f5e",
+      "previous_export_sha256": "28c22026b89962e1053c4a4f5980c25daaf4c25201191f4bdebc905272b88f05",
+      "bytes": 2395,
+      "transformation": "CRLF to LF only"
+    },
+    {
+      "path": "shared/__tests__/helix-agent-setup-procedure.test.ts",
+      "canonical_sha256": "0b209065942d1b8bf3c1145680f8950cf8647fea0ec359908676cec74bbf5c70",
+      "export_sha256": "0b209065942d1b8bf3c1145680f8950cf8647fea0ec359908676cec74bbf5c70",
+      "previous_export_sha256": "7dcda30a3c1a51cfaa91d09132cdad117a4cd4b2a225b97fa0ca2cd26c598017",
+      "bytes": 5502,
+      "transformation": "CRLF to LF only"
+    },
+    {
+      "path": "shared/__tests__/helix-installed-account-services.spec.ts",
+      "canonical_sha256": "606be7761c4c89d552a5626b40e9c67c06c6e0ebb2ae787ffa16a4cef3e0e839",
+      "export_sha256": "8c48add63623b01ddac1defecd71bca4c498e6d940e0ba476a7f272ddf029a4f",
+      "previous_export_sha256": "dc0946a307741f7a31b7dd4ec7919a4e2f157b9325041dafadf146b844113550",
+      "bytes": 3095,
+      "transformation": "CRLF to LF only"
+    },
+    {
+      "path": "shared/__tests__/helix-public-ui-control-inventory.test.ts",
+      "canonical_sha256": "684168e59dd486f8ecce31abc0ce641200c992519a27cb7eaacbdf33e47a73b4",
+      "export_sha256": "684168e59dd486f8ecce31abc0ce641200c992519a27cb7eaacbdf33e47a73b4",
+      "previous_export_sha256": "bb9b8e35ef3e8630f0ca12c4b39f98bfc432e134ba8064464a15680766151123",
+      "bytes": 10819,
+      "transformation": "CRLF to LF only"
+    },
+    {
+      "path": "shared/contracts/casimir-material-receipt.v1.ts",
+      "canonical_sha256": "c00154a834c97946306cb95298cb38918ebd65f283c6b39f8150a0b23d11b279",
+      "export_sha256": "c00154a834c97946306cb95298cb38918ebd65f283c6b39f8150a0b23d11b279",
+      "previous_export_sha256": "02d41b1b424de2411d7bd81c59382c6191f5080a607df5dff04d95d82940e712",
+      "bytes": 13648,
+      "transformation": "CRLF to LF only"
+    },
+    {
+      "path": "shared/contracts/helix-agent-api.v1.ts",
+      "canonical_sha256": "eeced6cd0f33d5b6fdfcc6bb8fd31ce563f98cf8f027b86d4fe3401ad0987ee5",
+      "export_sha256": "eeced6cd0f33d5b6fdfcc6bb8fd31ce563f98cf8f027b86d4fe3401ad0987ee5",
+      "previous_export_sha256": "f2166f47a02fb7e40fa6da7580e3f1eaf659e175678dc6063bf4e9b211092aac",
+      "bytes": 10879,
+      "transformation": "CRLF to LF only"
+    },
+    {
+      "path": "shared/contracts/theory-context-reflection.v1.ts",
+      "canonical_sha256": "902f72310c304807ec6ea548eb097f08eb1f10ed442b7e76e9c4841dc05968a3",
+      "export_sha256": "902f72310c304807ec6ea548eb097f08eb1f10ed442b7e76e9c4841dc05968a3",
+      "previous_export_sha256": "17cdbc7274f13594361bae421980ce5b9f691b5adc3fd7f1a81f52f5fe96e16c",
+      "bytes": 28485,
+      "transformation": "CRLF to LF only"
+    },
+    {
+      "path": "shared/environment-private-install.ts",
+      "canonical_sha256": "9a9eacd06cd78aea06aa3949d879ef86cdacb40aa23b717e5a042beefacfc552",
+      "export_sha256": "9a9eacd06cd78aea06aa3949d879ef86cdacb40aa23b717e5a042beefacfc552",
+      "previous_export_sha256": "9a7b685f0585b9731357aa98320f7a5c96bc5fa4248521b4054c15f59dfee2a4",
+      "bytes": 1367,
+      "transformation": "CRLF to LF only"
+    },
+    {
+      "path": "shared/ferrofluid-lab-handoff.ts",
+      "canonical_sha256": "48d19f0171b85aa02f969b3b047a719ea97933a43f53e9d18cc5e13035e9c533",
+      "export_sha256": "48d19f0171b85aa02f969b3b047a719ea97933a43f53e9d18cc5e13035e9c533",
+      "previous_export_sha256": "01a6894a2c29f5f72f838bdeed99337c94f575a51c40a77f718fd3aa696a830a",
+      "bytes": 5071,
+      "transformation": "CRLF to LF only"
+    },
+    {
+      "path": "shared/helix-commander-profile-link.ts",
+      "canonical_sha256": "e95f60f83e616418d9773c765994b05055a016579adc33257f94d9fa1c14db13",
+      "export_sha256": "e95f60f83e616418d9773c765994b05055a016579adc33257f94d9fa1c14db13",
+      "previous_export_sha256": "28a5f577f61d92c584b43d503da162c616566667ef19494965c5134e8ed8ff78",
+      "bytes": 1122,
+      "transformation": "CRLF to LF only"
+    },
+    {
+      "path": "shared/helix-discord-session.ts",
+      "canonical_sha256": "80c90736cb880e039c46aa2b85cd54ba234eb15cf91c6f8833f34ece7e29cebc",
+      "export_sha256": "80c90736cb880e039c46aa2b85cd54ba234eb15cf91c6f8833f34ece7e29cebc",
+      "previous_export_sha256": "e90c350861724818bf3ade078fac78d3bf52f968b48843a6710757ee8478e8e7",
+      "bytes": 3197,
+      "transformation": "CRLF to LF only"
+    },
+    {
+      "path": "shared/helix-discord-voice-source.ts",
+      "canonical_sha256": "8f649b119158b1b959aedabcc8d8f2b1a1230978c03e85936bbd0652a65d65b6",
+      "export_sha256": "8f649b119158b1b959aedabcc8d8f2b1a1230978c03e85936bbd0652a65d65b6",
+      "previous_export_sha256": "abf6fa4002105f6a19ca1f04234b29459a4c7435b924f8ebbaf5c4c8896185f8",
+      "bytes": 1830,
+      "transformation": "CRLF to LF only"
+    },
+    {
+      "path": "shared/helix-environment-action-activity.ts",
+      "canonical_sha256": "fe693f333c51fdc867dcd29149f0e4f3537c60cb3eab542d6eb4debd52a6e44b",
+      "export_sha256": "fe693f333c51fdc867dcd29149f0e4f3537c60cb3eab542d6eb4debd52a6e44b",
+      "previous_export_sha256": "76f59d3381221403adf50e183227cc8daa05de58f44fc820566344eaa0f5ed11",
+      "bytes": 3293,
+      "transformation": "CRLF to LF only"
+    },
+    {
+      "path": "shared/helix-installed-account-services.ts",
+      "canonical_sha256": "bcc3e25ff5798c9f6babd9404662eb8cbeae10cd12ee4c39e9bb34f6c59b7205",
+      "export_sha256": "bcc3e25ff5798c9f6babd9404662eb8cbeae10cd12ee4c39e9bb34f6c59b7205",
+      "previous_export_sha256": "7c07a638885654793df0e12b6bcde4fd09d536d5e2bbfbcb1a15bd7e29c7087c",
+      "bytes": 6375,
+      "transformation": "CRLF to LF only"
+    },
+    {
+      "path": "shared/helix-mcp-evidence-capability-registry.ts",
+      "canonical_sha256": "63f791615875674651ad94e091eb4f61b41bb173647912d93a9aeedff48bd00a",
+      "export_sha256": "1ed06d119ef57f38fc8a519e6db0daf1005f4e55ee73bdf728e07878f39d3ec8",
+      "previous_export_sha256": "89c749d0eede25678f648ef09f1bf5aceb730e896da8baab52866b20167af7fa",
+      "bytes": 20327,
+      "transformation": "CRLF to LF only"
+    },
+    {
+      "path": "shared/helix-operator-activity.ts",
+      "canonical_sha256": "fb1abd112ce24728c962412ff3a7327af708a9c361befe62e4fa650a7fb0db5d",
+      "export_sha256": "f2305c3cd0254cb67517c5740a31f72440fb4095f9dbf52c2da2ec92756b3a9f",
+      "previous_export_sha256": "615f84efd49d5fb794e4fbe9b65c4c0375c5b13426b5b4227610d3277f914337",
+      "bytes": 11367,
+      "transformation": "CRLF to LF only"
+    },
+    {
+      "path": "shared/helix-public-ui-affordance.ts",
+      "canonical_sha256": "f13dfd86b52970e6ae57250aa4f3db9e01042998eeb8957745a007a7c1f6b6b8",
+      "export_sha256": "f13dfd86b52970e6ae57250aa4f3db9e01042998eeb8957745a007a7c1f6b6b8",
+      "previous_export_sha256": "3b5da3b3d39c4630ad48d63b06136f81c13e379a92c048dd18c08e05a8bde60a",
+      "bytes": 14839,
+      "transformation": "CRLF to LF only"
+    },
+    {
+      "path": "shared/helix-responses-action-provider-request.ts",
+      "canonical_sha256": "6daf2f5a37d9c5eabc47ffc2e9244ad71445a82dc264b04a92d6d5e0d5b91b2a",
+      "export_sha256": "6daf2f5a37d9c5eabc47ffc2e9244ad71445a82dc264b04a92d6d5e0d5b91b2a",
+      "previous_export_sha256": "2d0cb0b2fac5e2c70fcb1c47d88182ea9abe264ee1f0ac8acefc57834161768c",
+      "bytes": 3235,
+      "transformation": "CRLF to LF only"
+    },
+    {
+      "path": "shared/helix-workspace-storage-status.ts",
+      "canonical_sha256": "087caa44f48ef51ecea3d59dd7ed40143f2ee335a172a6338a33f8357670d413",
+      "export_sha256": "087caa44f48ef51ecea3d59dd7ed40143f2ee335a172a6338a33f8357670d413",
+      "previous_export_sha256": "5f62b03c627ebed118c9660a15dbfb0995fe3afaf06f649758b22d31dd2dab6c",
+      "bytes": 6495,
+      "transformation": "CRLF to LF only"
+    },
+    {
+      "path": "shared/proposals.ts",
+      "canonical_sha256": "2a197a8df11ffdbb9c917a8e392ff4e9a72228940365498b46fbd1a60a5dab01",
+      "export_sha256": "efb63077c7b0583acd92093e9f4b2b5f0cc49736a170ab19ee8f5d4ed4b02bff",
+      "previous_export_sha256": "de93648c7d35a4d486df9c28208e3efcb4f0443bef0257bb08f3a5eee7e8165b",
+      "bytes": 5021,
+      "transformation": "CRLF to LF only"
+    },
+    {
+      "path": "shared/research-mcp.ts",
+      "canonical_sha256": "808d69b4b01603948cf2e99720350263f091b99cd876d064bbec215940b5ae43",
+      "export_sha256": "808d69b4b01603948cf2e99720350263f091b99cd876d064bbec215940b5ae43",
+      "previous_export_sha256": "1544589e034699e39b729c7a01fc691334cdc916c3875f0295e27f75f50ee764",
+      "bytes": 6047,
+      "transformation": "CRLF to LF only"
+    },
+    {
+      "path": "shared/solar-hek-reference-links.ts",
+      "canonical_sha256": "0a99998cd54fd94c8dca6e6a329350d9f200166326ec427e6ea42df4181d8cba",
+      "export_sha256": "0a99998cd54fd94c8dca6e6a329350d9f200166326ec427e6ea42df4181d8cba",
+      "previous_export_sha256": "7c383d97dea99415690b0946b48cc2bc6e623998a059155fcba6d49a72d143c3",
+      "bytes": 2013,
+      "transformation": "CRLF to LF only"
+    },
+    {
+      "path": "shared/solar-magnetic-bundle-evidence-view.ts",
+      "canonical_sha256": "08a0a060304d41486e3f47cc198f6cb5adf51b5b29d0734f168de14489f63e6d",
+      "export_sha256": "6e7636ed097f9bc4d081578b215cecbe393c6784fc1ad058f8071bbf6d08c6f2",
+      "previous_export_sha256": "9251fe632dc8835989d0958883c9675caf43fbc67fae7c8f7e16bcf1ae19e1ca",
+      "bytes": 8771,
+      "transformation": "CRLF to LF only"
+    },
+    {
+      "path": "shared/solar-magnetic-view-recipe.ts",
+      "canonical_sha256": "4f4944fdede3cfbafdb3977cc4f6e96a3edc201c084251141cb5bc1be166416e",
+      "export_sha256": "4f4944fdede3cfbafdb3977cc4f6e96a3edc201c084251141cb5bc1be166416e",
+      "previous_export_sha256": "7ef06336c23f07cc509544cb66dc30fcd37786d2657cd590f3556f710ddfbcd8",
+      "bytes": 3894,
+      "transformation": "CRLF to LF only"
+    },
+    {
+      "path": "shared/solar-research-mcp.ts",
+      "canonical_sha256": "973726bb583516aee3503f573246bd4f1bf69e38bcd9abaf1061ec243cc21504",
+      "export_sha256": "b5a792a1ad637502547c905ee94517583902d28edd042de59c6d915c8bcf1905",
+      "previous_export_sha256": "d706cb3a7d96c75d6490c4b2257b83853452c3a8f1f685420ca32167e1571591",
+      "bytes": 42249,
+      "transformation": "CRLF to LF only"
+    },
+    {
+      "path": "shared/solar-surface-registration.ts",
+      "canonical_sha256": "e50c6aa705ad5398a2dbf3970561b715f67a4dff40e752c8753ff8abaf3755d7",
+      "export_sha256": "e50c6aa705ad5398a2dbf3970561b715f67a4dff40e752c8753ff8abaf3755d7",
+      "previous_export_sha256": "6f749a1e4027e46c5da04d5040ba204c69d8f87c8d1a6b2f3a599422534135e2",
+      "bytes": 5738,
+      "transformation": "CRLF to LF only"
+    },
+    {
+      "path": "shared/theory/__tests__/helix-theory-badge-graph.spec.ts",
+      "canonical_sha256": "96b49ccfab58a2eb39f5c6ba5ab3c539f45d3a66998a3ca6a40a3d13a00e1f99",
+      "export_sha256": "96b49ccfab58a2eb39f5c6ba5ab3c539f45d3a66998a3ca6a40a3d13a00e1f99",
+      "previous_export_sha256": "cbd1d1ccd84b8fe38d2430ed0edd38e8190b1ca027aa50934a278eaefece402e",
+      "bytes": 3507,
+      "transformation": "CRLF to LF only"
+    },
+    {
+      "path": "shared/theory/__tests__/nhm2-diagnostic-object-bindings.spec.ts",
+      "canonical_sha256": "01079ead8db1f1c6af4cc8a4253ae9c3316f01371c3af24510eb0a2b280a9d33",
+      "export_sha256": "01079ead8db1f1c6af4cc8a4253ae9c3316f01371c3af24510eb0a2b280a9d33",
+      "previous_export_sha256": "646da675c2726c1053a748249beedf9ac9703be6af4fcb84e1e2a10c05a5ba1a",
+      "bytes": 1986,
+      "transformation": "CRLF to LF only"
+    },
+    {
+      "path": "shared/theory/__tests__/qei-stress-energy-loadout.spec.ts",
+      "canonical_sha256": "06f6c612646f33fb8fa848584737016470abfd9ff1b6827c7a3af1f9718dda73",
+      "export_sha256": "06f6c612646f33fb8fa848584737016470abfd9ff1b6827c7a3af1f9718dda73",
+      "previous_export_sha256": "bff0d10ea493dc8751d7cb01aa8561bdd3929749a9cc3ddd7f7a9aadb2c8e29f",
+      "bytes": 2857,
+      "transformation": "CRLF to LF only"
+    },
+    {
+      "path": "shared/theory/__tests__/theory-context-reflector.spec.ts",
+      "canonical_sha256": "064f9c7fb51770dd0ec4513b100936aab12e6160f52344ca6a5d28c133a8333a",
+      "export_sha256": "064f9c7fb51770dd0ec4513b100936aab12e6160f52344ca6a5d28c133a8333a",
+      "previous_export_sha256": "4cea71c01e3b82e1e5e47c6936595d141a8128703f4da15a02d1f815d01aa10f",
+      "bytes": 39953,
+      "transformation": "CRLF to LF only"
+    },
+    {
+      "path": "shared/theory/__tests__/tokamak-plasma-loadout.spec.ts",
+      "canonical_sha256": "74078d2162583b77dfca8f623af699006a747b22eeb9fd13598b0af3bbce797c",
+      "export_sha256": "74078d2162583b77dfca8f623af699006a747b22eeb9fd13598b0af3bbce797c",
+      "previous_export_sha256": "feacbdcd284679a9a9faf6c043ed66820a338f6c567839eb90f1cf28e26d14c6",
+      "bytes": 1823,
+      "transformation": "CRLF to LF only"
+    },
+    {
+      "path": "shared/theory/nhm2-diagnostic-object-bindings.ts",
+      "canonical_sha256": "693cb554e71784792c7fd01def963b530c1515487bfecdabbe2efcc745288e2b",
+      "export_sha256": "693cb554e71784792c7fd01def963b530c1515487bfecdabbe2efcc745288e2b",
+      "previous_export_sha256": "9f3ca359bb7769a82e97662d6c938e47d134d4cb70f389a8d2d5239558f28547",
+      "bytes": 3386,
+      "transformation": "CRLF to LF only"
+    },
+    {
+      "path": "shared/theory/theory-context-reflector.ts",
+      "canonical_sha256": "e581a5ae45641c92e213e7fb01b17e039f006a4988d77e85977af98db84538ad",
+      "export_sha256": "e581a5ae45641c92e213e7fb01b17e039f006a4988d77e85977af98db84538ad",
+      "previous_export_sha256": "966233ceaaa7c4ec34b7860a40c00160587fc3700c90d1fe1c9c66be968dd882",
+      "bytes": 60001,
+      "transformation": "CRLF to LF only"
+    }
+  ],
+  "scope": "Previously selected shared contracts, descriptor metadata, diagnostic binding/reflector helpers and tests; no new source path added.",
+  "rights_review": "All 33 diffs reviewed. Changes contain first-party TypeScript, synthetic fixtures, typed descriptor text and authored diagnostic metadata. No external data, copied dependency implementation, credentials, real account identities or machine paths introduced in these deltas. Names of services and first-party documentation references do not include their datasets or documents. Existing MIT and dependency notices remain applicable.",
+  "dependency_review": {
+    "new_imports": [
+      {
+        "path": "shared/environment-private-install.ts",
+        "import": "../apps/desktop/environment-packages/system-clock/reviewed-private-2026-10-20.json",
+        "dependency": "apps/desktop/environment-packages/system-clock/reviewed-private-2026-10-20.json",
+        "selected_in": [],
+        "sha256": "33e78160951cd1f78129e6df65f6453e47554175c7a3be216203f863804eb981"
+      },
+      {
+        "path": "shared/helix-discord-session.ts",
+        "import": "./discord-account-identity",
+        "dependency": "shared/discord-account-identity.ts",
+        "selected_in": [],
+        "sha256": "d214b7aec9efd61d88368812706f83a7a7ba4e536a0714365e9733feb37f2b5e"
+      },
+      {
+        "path": "shared/helix-installed-account-services.ts",
+        "import": "./helix-account-session",
+        "dependency": "shared/helix-account-session.ts",
+        "selected_in": [
+          "shared-public-source-review-r378"
+        ],
+        "sha256": "95bac3e720b835a0e8433194462cc5fa8ad0a6bb7ca9d2b2ccc6c54acded0521"
+      },
+      {
+        "path": "shared/theory/__tests__/qei-stress-energy-loadout.spec.ts",
+        "import": "../qei-stress-energy-map",
+        "dependency": "shared/theory/qei-stress-energy-map.ts",
+        "selected_in": [
+          "shared-public-source-review-r378"
+        ],
+        "sha256": "ec81491d7d70355e52fbfe8b0f35903f8858db30daa0f37b4eb5efded5ab9653"
+      },
+      {
+        "path": "shared/theory/theory-context-reflector.ts",
+        "import": "./theory-generative-connection-leads",
+        "dependency": "shared/theory/theory-generative-connection-leads.ts",
+        "selected_in": [],
+        "sha256": "78153264d5b2e28328df20de70274ec49d3293f292384cf0c5dfa1e9467b3d53"
+      },
+      {
+        "path": "shared/theory/theory-context-reflector.ts",
+        "import": "./theory-reduction-arrow-pilot",
+        "dependency": "shared/theory/theory-reduction-arrow-pilot.ts",
+        "selected_in": [],
+        "sha256": "72c8db5dfa42775a08a6348beac7bf794831151e0bf828382fbe66d232fa5ec1"
+      }
+    ],
+    "omitted_first_party_dependencies": [
+      {
+        "path": "shared/environment-private-install.ts",
+        "import": "../apps/desktop/environment-packages/system-clock/reviewed-private-2026-10-20.json",
+        "dependency": "apps/desktop/environment-packages/system-clock/reviewed-private-2026-10-20.json",
+        "selected_in": [],
+        "sha256": "33e78160951cd1f78129e6df65f6453e47554175c7a3be216203f863804eb981"
+      },
+      {
+        "path": "shared/helix-discord-session.ts",
+        "import": "./discord-account-identity",
+        "dependency": "shared/discord-account-identity.ts",
+        "selected_in": [],
+        "sha256": "d214b7aec9efd61d88368812706f83a7a7ba4e536a0714365e9733feb37f2b5e"
+      },
+      {
+        "path": "shared/theory/theory-context-reflector.ts",
+        "import": "./theory-generative-connection-leads",
+        "dependency": "shared/theory/theory-generative-connection-leads.ts",
+        "selected_in": [],
+        "sha256": "78153264d5b2e28328df20de70274ec49d3293f292384cf0c5dfa1e9467b3d53"
+      },
+      {
+        "path": "shared/theory/theory-context-reflector.ts",
+        "import": "./theory-reduction-arrow-pilot",
+        "dependency": "shared/theory/theory-reduction-arrow-pilot.ts",
+        "selected_in": [],
+        "sha256": "72c8db5dfa42775a08a6348beac7bf794831151e0bf828382fbe66d232fa5ec1"
+      }
+    ],
+    "new_external_packages": [],
+    "standalone_build": false
+  },
+  "qualification": {
+    "canonical_test_files": 11,
+    "canonical_tests_passed": 76,
+    "canonical_tests_failed": 5,
+    "failure": "UI control inventory rejects the Rooms toggle server_account label; current catalog reconciliation remains open.",
+    "syntax": "pending export syntax check",
+    "scientific_validation": false,
+    "installed": false
+  },
+  "limits": [
+    "Solar model, reflection and reduction metadata preserve their unverified/diagnostic claim ceilings; source review and passing tests do not validate physical models.",
+    "The new private-clock reviewed JSON, Discord account identity helper and two theory helper modules remain omitted pending their own publication review.",
+    "Dependencies on other segmented or omitted first-party source remain; this preview is not a standalone application or runnable suite.",
+    "Local tests do not prove live account, room, model funding, consent, deployed endpoint, signed installer or Minecraft handoff acceptance.",
+    "These exports do not change canonical product source or the staged R383 bytes."
+  ],
+  "published": false,
+  "source_frozen": false
+}

@@ -1,0 +1,51 @@
+{
+  "observed_at": "2026-11-14T05:39:37.826755+00:00",
+  "public_base_head": "91913418e1348cb47d2c2460086ebf8ec4e0dc3f",
+  "files": [
+    {
+      "path": "shared/helix-agent-commentary.ts",
+      "canonical_sha256": "f099b45e6dbe5fa5ff85473c8749247d9653ed5b393f89d4c8d272148f402b0e",
+      "export_sha256": "f099b45e6dbe5fa5ff85473c8749247d9653ed5b393f89d4c8d272148f402b0e",
+      "previous_public_sha256": "5bbb35945a9847b4c26e93295a398e23466b7f603058c632e4d0c238977cab69",
+      "bytes": 6430,
+      "transformation": "identity"
+    },
+    {
+      "path": "shared/contracts/character-situation-comparison.v1.ts",
+      "canonical_sha256": "86c98cf9dd9c53e3515a07a72f65e5fe545cf99746c376972ec3e2d11dff20bd",
+      "export_sha256": "3f6f21b919bf0cad692e5e5603aa38f9919157c410fcc1d55861813f59e2be3c",
+      "previous_public_sha256": "fc48c77dfaa0362997198162df27b38c6bd0dd32f64fa3decd76829ccce4512f",
+      "bytes": 10572,
+      "transformation": "CRLF to LF"
+    },
+    {
+      "path": "shared/__tests__/helix-agent-commentary.spec.ts",
+      "canonical_sha256": "ccd18174b6aa3cfbb967a84e456b99dcff4760a9494a427e342212b111e93a75",
+      "export_sha256": "ccd18174b6aa3cfbb967a84e456b99dcff4760a9494a427e342212b111e93a75",
+      "previous_public_sha256": null,
+      "bytes": 1903,
+      "transformation": "identity"
+    },
+    {
+      "path": "shared/moral-graph/__tests__/compare-character-situation.spec.ts",
+      "canonical_sha256": "768bbee548d9a8dca7edd74e90e4648b0f4e5740f80ee48d731cd43933d95785",
+      "export_sha256": "97fdd1f6e2932b264a8790e5fa8fb436d172525efe2c4bbd6a0d32ae009a4f42",
+      "previous_public_sha256": "6dc975c40f3dadc11e033c7c1f2ca93366857077da99f05ccaf7113499970c23",
+      "bytes": 6514,
+      "transformation": "CRLF to LF"
+    }
+  ],
+  "source_frozen": false,
+  "published": false,
+  "classification": "evidence normalization",
+  "review": [
+    "Use exact hexadecimal string BigInt constructors so configured ES2017 compilation accepts the syntax without rounding 64-bit constants; code-point hashing, normalization, mask and receipt identity remain unchanged.",
+    "Guard unknown posture input as a string before Set membership without widening accepted values or changing validation messages.",
+    "Fixed hash vectors, normalization and clipped receipt identities plus valid/invalid posture tests preserve witness-only and no-execution authority."
+  ],
+  "limits": [
+    "BigInt runtime support is still required; this is no older-browser polyfill.",
+    "These files belong to the separate shared-source preview.",
+    "Source validation is not installed, live voice, friend delivery or game acceptance."
+  ]
+}

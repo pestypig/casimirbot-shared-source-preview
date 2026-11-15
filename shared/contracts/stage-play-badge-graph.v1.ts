@@ -116,6 +116,8 @@ export const STAGE_PLAY_SOURCE_REF_KINDS = [
   "stage_play_compact_observation",
   "stage_play_perturbation_event",
   "stage_play_checkpoint_request",
+  "stage_play_prediction_hypothesis",
+  "stage_play_prediction_validation",
   "workstation_goal_context_update",
   "agent_goal_session",
   "synthetic_evidence",
@@ -249,7 +251,7 @@ export type StagePlayBadgeDataTrayV1 = {
   title: string;
   summary: string;
   updatedAt?: string | null;
-  freshness?: "fresh" | "stale" | "missing" | "unknown";
+  freshness?: "fresh" | "stale" | "missing" | "unknown" | "blocked";
   confidence?: number | null;
   evidenceRefs: string[];
   inputRefs?: string[];
@@ -608,7 +610,7 @@ function validateDataTray(prefix: string, value: unknown, issues: string[]): voi
   if (value.updatedAt != null && typeof value.updatedAt !== "string") {
     issues.push(`${prefix}.updatedAt must be a string or null`);
   }
-  if (value.freshness != null && !["fresh", "stale", "missing", "unknown"].includes(String(value.freshness))) {
+  if (value.freshness != null && !["fresh", "stale", "missing", "unknown", "blocked"].includes(String(value.freshness))) {
     issues.push(`${prefix}.freshness is invalid`);
   }
   if (value.confidence != null && !isConfidence(value.confidence)) {

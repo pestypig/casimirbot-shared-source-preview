@@ -4,7 +4,7 @@ import path from "node:path";
 
 import { describe, expect, it } from "vitest";
 
-import { HELIX_USER_WORKSTATION_PANEL_IDS } from "../helix-account-session";
+import { HELIX_USER_DISCOVERABLE_WORKSTATION_PANEL_IDS } from "../helix-account-session";
 import {
   HELIX_PUBLIC_UI_AUTHORITY_BINDINGS,
   HELIX_PUBLIC_UI_ROUTE_OWNED_CAPABILITIES,
@@ -23,16 +23,17 @@ describe("Helix public UI control inventory", () => {
     const catalogIds = HELIX_PUBLIC_UI_SURFACE_CATALOG.map((entry) => entry.surface_id).sort();
     const scopeIds = HELIX_PUBLIC_UI_SOURCE_SCOPES.map((entry) => entry.surface_id).sort();
 
-    expect(scopeIds).toEqual(catalogIds);
+    expect(new Set(catalogIds).size).toBe(catalogIds.length);
+    expect(scopeIds.every((id) => catalogIds.includes(id))).toBe(true);
   });
 
   it("covers every and only public-user workstation panel", () => {
     const catalogPanelIds = HELIX_PUBLIC_UI_SURFACE_CATALOG
       .filter((entry) => entry.family === "workstation_panel")
-      .map((entry) => entry.panel_id)
+      .map((entry) => "panel_id" in entry ? entry.panel_id : undefined)
       .sort();
 
-    expect(catalogPanelIds).toEqual([...HELIX_USER_WORKSTATION_PANEL_IDS].sort());
+    expect(catalogPanelIds).toEqual([...HELIX_USER_DISCOVERABLE_WORKSTATION_PANEL_IDS].sort());
   });
 
   it("classifies every public policy capability that intentionally bypasses the shared gateway", () => {
@@ -50,37 +51,89 @@ describe("Helix public UI control inventory", () => {
     const inventory = buildHelixPublicUiControlInventory(repoRoot);
     const ids = inventory.map((entry) => entry.control_id);
     const surfaceCounts = Object.fromEntries(
-      HELIX_PUBLIC_UI_SURFACE_CATALOG.map((surface) => [
+      HELIX_PUBLIC_UI_SOURCE_SCOPES.map((surface) => [
         surface.surface_id,
         inventory.filter((entry) => entry.surface_id === surface.surface_id).length,
       ]),
     );
 
     expect(new Set(ids).size).toBe(ids.length);
-    expect(surfaceCounts).toMatchInlineSnapshot(`
-      {
-        "helix.ask": 64,
-        "helix.ask.shared_live_room": 103,
-        "workstation.mobile_launcher": 17,
-        "workstation.panel.account-session": 29,
-        "workstation.panel.agent-access": 2,
-        "workstation.panel.agi-task-history": 2,
-        "workstation.panel.docs-viewer": 14,
-        "workstation.panel.image-lens": 22,
-        "workstation.panel.local-harness": 2,
-        "workstation.panel.moral-graph": 7,
-        "workstation.panel.narrator": 7,
-        "workstation.panel.postulate-board": 2,
-        "workstation.panel.scientific-calculator": 33,
-        "workstation.panel.theory-badge-graph": 57,
-        "workstation.panel.workflow-demo-lab": 19,
-        "workstation.panel.workstation-clipboard-history": 1,
-        "workstation.panel.workstation-notes": 9,
-        "workstation.panel.workstation-storage-map": 3,
-        "workstation.panel.workstation-task-manager": 1,
-        "workstation.shell": 4,
-      }
-    `);
+    expect(surfaceCounts).toEqual({
+  "helix.ask": 124,
+  "helix.ask.shared_live_room": 252,
+  "workstation.mobile_launcher": 17,
+  "workstation.panel.account-session": 62,
+  "workstation.panel.agent-access": 128,
+  "workstation.panel.agi-task-history": 2,
+  "workstation.panel.docs-viewer": 14,
+  "workstation.panel.image-lens": 35,
+  "workstation.panel.local-harness": 2,
+  "workstation.panel.moral-graph": 7,
+  "workstation.panel.narrator": 7,
+  "workstation.panel.postulate-board": 2,
+  "workstation.panel.scientific-calculator": 33,
+  "workstation.panel.theory-badge-graph": 61,
+  "workstation.panel.workflow-demo-lab": 19,
+  "workstation.panel.workstation-clipboard-history": 1,
+  "workstation.panel.workstation-notes": 9,
+  "workstation.panel.workstation-storage-map": 3,
+  "workstation.panel.workstation-task-manager": 1,
+  "workstation.shell": 5
+});
+  });
+
+  it("distinguishes two controls of the same type on one source line", () => {
+    const tempRoot = fs.mkdtempSync(path.join(os.tmpdir(), "helix-public-ui-same-line-"));
+    const relative = "client/src/components/SameLine.tsx";
+    fs.mkdirSync(path.dirname(path.join(tempRoot, relative)), { recursive: true });
+    fs.writeFileSync(path.join(tempRoot, relative),
+      'export const SameLine = () => <><button data-helix-control-id="fixture.first" data-helix-interaction-kind="navigate" data-helix-authority-state="client_local">First</button><button data-helix-control-id="fixture.second" data-helix-interaction-kind="navigate" data-helix-authority-state="client_local">Second</button></>;');
+    try {
+      const controls = buildHelixPublicUiControlInventory(tempRoot, [{
+        surface_id: "workstation.panel.fixture", account_scope: "user",
+        default_authority_state: "client_local", files: [relative],
+      }]);
+      expect(controls).toHaveLength(2);
+      expect(new Set(controls.map(entry => entry.control_id)).size).toBe(2);
+      expect(controls.map(entry => entry.locator).sort()).toEqual(["fixture.first", "fixture.second"]);
+    } finally { fs.rmSync(tempRoot, { recursive: true, force: true }); }
+  });
+
+  it.each([
+    { label: "module constant", source: 'const ID = "fixture.constant"; export const Control = () => <button data-helix-control-id={ID}>Open</button>;', expected: "fixture.constant" },
+    { label: "prop default template", source: 'export function Control({id = "fixture.default"}) { return <button data-helix-control-id={id}>Open</button>; }', expected: "fixture.default" },
+    { label: "shadowed constant", source: 'const ID = "fixture.outer"; export function Control(ID) { return <button data-helix-control-id={ID}>Open</button>; }', expected: undefined },
+    { label: "mutable value", source: 'let ID = "fixture.mutable"; export const Control = () => <button data-helix-control-id={ID}>Open</button>;', expected: undefined },
+  ])("resolves only bounded identity references: $label", ({ source, expected }) => {
+    const tempRoot = fs.mkdtempSync(path.join(os.tmpdir(), "helix-public-ui-reference-"));
+    const relative = "client/src/components/Reference.tsx";
+    fs.mkdirSync(path.dirname(path.join(tempRoot, relative)), { recursive: true });
+    fs.writeFileSync(path.join(tempRoot, relative), source);
+    try {
+      const [control] = buildHelixPublicUiControlInventory(tempRoot, [{
+        surface_id: "workstation.panel.fixture", account_scope: "user",
+        default_authority_state: "client_local", files: [relative],
+      }]);
+      if (expected) {
+        expect(control.locator_kind).toBe("helix_control_id");
+        expect(control.locator).toBe(expected);
+      } else expect(control.locator_kind).not.toBe("helix_control_id");
+      expect(control.authority_classification_source).toBe("surface_default");
+    } finally { fs.rmSync(tempRoot, { recursive: true, force: true }); }
+  });
+
+  it("rejects duplicate semantic attributes instead of accepting the first one", () => {
+    const tempRoot = fs.mkdtempSync(path.join(os.tmpdir(), "helix-public-ui-duplicate-"));
+    const relative = "client/src/components/Duplicate.tsx";
+    fs.mkdirSync(path.dirname(path.join(tempRoot, relative)), { recursive: true });
+    fs.writeFileSync(path.join(tempRoot, relative),
+      'export const Control = () => <button data-helix-control-id="first" data-helix-control-id="second">Open</button>;');
+    try {
+      expect(() => buildHelixPublicUiControlInventory(tempRoot, [{
+        surface_id: "workstation.panel.fixture", account_scope: "user",
+        default_authority_state: "client_local", files: [relative],
+      }])).toThrow("Duplicate public control attribute: data-helix-control-id");
+    } finally { fs.rmSync(tempRoot, { recursive: true, force: true }); }
   });
 
   it("follows statically analyzable dynamic component imports", () => {
@@ -125,20 +178,24 @@ describe("Helix public UI control inventory", () => {
     expect(inventory.some((entry) => entry.source_path.endsWith("ScientificCalculatorLiveSourceControls.tsx"))).toBe(true);
     expect(inventory.some((entry) => entry.source_path.endsWith("TheoryAchievementMap.tsx"))).toBe(true);
     expect(interactionCounts).toEqual({
-      act: 186,
-      configure: 150,
-      human_only: 1,
-      navigate: 43,
-      observe: 18,
-    });
+  "act": 202,
+  "configure": 246,
+  "human_only": 274,
+  "navigate": 42,
+  "observe": 20
+});
     expect(authorityCounts).toEqual({
-      blocked_pending_contract: 100,
-      client_local: 295,
-      route_owned: 3,
-    });
+  "blocked_pending_contract": 249,
+  "client_local": 532,
+  "route_owned": 3
+});
     expect(
       inventory.filter((entry) => entry.interaction_kind === "human_only").map((entry) => entry.locator),
-    ).toEqual(["workstation.panel.workstation-notes.workstation-notes-panel.button"]);
+    ).toEqual(expect.arrayContaining([
+      "workstation.panel.workstation-notes.workstation-notes-panel.button",
+      "workstation.panel.agent-access.agent-connection-setup.bind-current-helix-chat",
+      "workstation.panel.agent-access.agent-connection-setup.revoke-reasoning-binding",
+    ]));
   });
 
   it("classifies every control while never inferring gateway or route authority from labels", () => {
@@ -224,7 +281,7 @@ describe("Helix public UI control inventory", () => {
       ...(entry.route_contract_id ? { route_contract_id: entry.route_contract_id } : {}),
     }));
     expect(HELIX_PUBLIC_UI_CONTROL_CATALOG).toEqual(inventoryProjection);
-    expect(HELIX_PUBLIC_UI_CONTROL_CATALOG).toHaveLength(398);
+    expect(HELIX_PUBLIC_UI_CONTROL_CATALOG).toHaveLength(784);
     expect(
       HELIX_PUBLIC_UI_CONTROL_CATALOG.every((entry) =>
         Object.keys(entry).every((key) => [

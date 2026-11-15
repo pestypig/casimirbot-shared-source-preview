@@ -128,6 +128,7 @@ export const helixConnectorPairingRedeemRequestSchema = z
     domain_adapter: identifierSchema,
     connector_kind: identifierSchema,
     connector_version: z.string().trim().min(1).max(80),
+    observed_world_folder: z.string().min(1).max(255).optional(),
   })
   .strict();
 

@@ -21,6 +21,9 @@ export type HelixDiscordSourceEvent = {
   voice_channel_id: string;
   thread_id?: string | null;
   event_type: HelixDiscordSourceEventType;
+  /** Set by the server ingress, never copied from an HTTP request. A declared
+   * transcript is not proof that Discord captured this speaker's audio. */
+  capture_provenance: "client_declared" | "discord_receiver_per_speaker";
   participant?: HelixDiscordParticipant | null;
   text?: string | null;
   diarization_speaker_id?: string | null;

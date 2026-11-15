@@ -1,0 +1,51 @@
+{
+  "observed_at": "2026-11-14T06:10:33.620298+00:00",
+  "public_base_head": "91913418e1348cb47d2c2460086ebf8ec4e0dc3f",
+  "files": [
+    {
+      "path": "shared/contracts/theory-frontier-exact-contract-verification.v1.ts",
+      "canonical_sha256": "e1c2b8809e226e5cf0a234ab4eab152c14824b72dac88dcb4df6fbe9ac1b2a03",
+      "export_sha256": "e1c2b8809e226e5cf0a234ab4eab152c14824b72dac88dcb4df6fbe9ac1b2a03",
+      "previous_public_sha256": "c5c64118592244cb9654d90038879cd4ff5ec47fdd94e10c327ea5852cdea77c",
+      "bytes": 8737,
+      "transformation": "identity"
+    },
+    {
+      "path": "shared/contracts/theory-frontier-search.v1.ts",
+      "canonical_sha256": "99cd1107f79cdaf2e0049bf932244ce8bea365670318eb41b48cb51d1e4cff5b",
+      "export_sha256": "99cd1107f79cdaf2e0049bf932244ce8bea365670318eb41b48cb51d1e4cff5b",
+      "previous_public_sha256": "d40f60f6746217dda819d3605b1972f285f05749005036b96da83724054048bd",
+      "bytes": 31721,
+      "transformation": "identity"
+    }
+  ],
+  "validation_tests": [
+    {
+      "path": "shared/contracts/__tests__/theory-frontier-exact-contract-verification.v1.spec.ts",
+      "canonical_sha256": "c186ab8769da8ed422c318bd9ccd2acf76d9d673846cb13425eddd3e63359928",
+      "export_sha256": "3789c6b769aeb8d98ac662bf9ace3f772a4ff7bca7fae3881e38732925aac606"
+    },
+    {
+      "path": "shared/contracts/__tests__/theory-frontier-search.v1.spec.ts",
+      "canonical_sha256": "316db1876cc9fea9778156688e110a1d12e3506acb16a8a23b35a48d87b94c6b",
+      "export_sha256": "316db1876cc9fea9778156688e110a1d12e3506acb16a8a23b35a48d87b94c6b"
+    },
+    {
+      "path": "shared/theory/__tests__/theory-frontier-search.spec.ts",
+      "canonical_sha256": "a642c276925dbd9e1ccae1c575ff8d7590c67b2c3fc62fdea6331902d99bf200",
+      "export_sha256": "a642c276925dbd9e1ccae1c575ff8d7590c67b2c3fc62fdea6331902d99bf200"
+    }
+  ],
+  "classification": "evidence normalization",
+  "source_frozen": false,
+  "published": false,
+  "review": [
+    "Capture validated requirement records and stage-field arrays once so callback type narrowing is preserved. Plain transported values retain the same rejection messages and acceptance decisions.",
+    "Omit candidateBudget from the outer partial type before supplying its nested partial input type. Existing cost defaults and calculations remain untouched.",
+    "No physical relation, scoring formula, certificate semantics, maturity, promotion, tool, terminal or execution authority changes."
+  ],
+  "limits": [
+    "Contract validation and deterministic tests do not prove scientific mechanisms or installed/runtime acceptance.",
+    "These are non-physics application typing changes under AGENTS.md local-check scope."
+  ]
+}

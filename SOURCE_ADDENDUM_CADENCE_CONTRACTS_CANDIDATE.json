@@ -1,0 +1,46 @@
+{
+  "observed_at": "2026-11-14T05:30:49.159975+00:00",
+  "public_base_head": "91913418e1348cb47d2c2460086ebf8ec4e0dc3f",
+  "files": [
+    {
+      "path": "shared/contracts/stage-play-builder.v1.ts",
+      "canonical_sha256": "5615e36540759fc58a3e6c3350d7a33c546bd5852691c9292244ea18cac9abee",
+      "export_sha256": "5615e36540759fc58a3e6c3350d7a33c546bd5852691c9292244ea18cac9abee",
+      "previous_public_sha256": "c8d81b159006d671dd4eb9fc585ffe72682629beebdc0aa9f2173b8a9242c07d",
+      "bytes": 14783,
+      "transformation": "identity"
+    },
+    {
+      "path": "shared/contracts/workstation-goal-context.v1.ts",
+      "canonical_sha256": "ec60c469778fc260578449bd55dbd49da49189f56d506fd426050156cc70f5ce",
+      "export_sha256": "ec60c469778fc260578449bd55dbd49da49189f56d506fd426050156cc70f5ce",
+      "previous_public_sha256": "e55a873a0c7474b8a7c5d090f76dc5cc438bb8ed259ce30afac01817fe310232",
+      "bytes": 52296,
+      "transformation": "identity"
+    }
+  ],
+  "validation_tests": [
+    {
+      "path": "shared/contracts/__tests__/stage-play-builder.v1.spec.ts",
+      "canonical_sha256": "0d9b7970f0e81ec8f88fb45e89756710d3d88ad6a862b621fb0fdeacb069679c",
+      "export_sha256": "c5508a9bdadf6937ff48ca4841cea43c7ea4200106200d9bb18e4d120f6d1bd4"
+    },
+    {
+      "path": "shared/contracts/__tests__/workstation-goal-context.v1.spec.ts",
+      "canonical_sha256": "7fc626bc8d80e0ec7786fcb271c8c41d2173f67718c6b20075bda5f9b03d4d7b",
+      "export_sha256": "b09d195abae46a0b500124aea7b92475af5495ed6fc79f54c7da427f1ff7af23"
+    }
+  ],
+  "source_frozen": false,
+  "published": false,
+  "classification": "evidence normalization",
+  "review": [
+    "The graph draft checkpoint candidate is captured once before its existing record guard, preserving camel/snake alias priority and default behavior while retaining the narrowed type.",
+    "Goal-session interval and accumulation cadence values explicitly require number before finite/positive comparisons; missing, nonnumeric and nonpositive values retain the same rejection messages.",
+    "No cadence values, schedule, wake, source attachment, consent or execution authority are added or widened."
+  ],
+  "limits": [
+    "These selected shared contracts belong to the separate shared-source preview, not the web-client preview.",
+    "Source checks do not establish installed goal loops, live media, room delivery or game acceptance."
+  ]
+}

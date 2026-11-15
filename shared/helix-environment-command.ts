@@ -460,6 +460,7 @@ export const helixEnvironmentCommandObservationSchema = z
   .object({
     schema: z.literal(HELIX_ENVIRONMENT_COMMAND_OBSERVATION_SCHEMA),
     command_request_ref: identifierSchema,
+    environment_binding_ref: identifierSchema.optional(),
     command_execution_ref: identifierSchema.nullable(),
     command_hash: sha256Schema,
     command_root: z.string().trim().min(1).max(160),

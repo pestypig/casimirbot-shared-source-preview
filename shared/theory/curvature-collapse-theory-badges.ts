@@ -3,6 +3,9 @@ import {
   type TheoryBadgeEdgeV1,
   type TheoryBadgeV1,
 } from "../contracts/theory-badge-graph.v1";
+import { THEORY_MONOMIAL_PROPOSER_VERSION, THEORY_EXPONENTIAL_HAZARD_VERSION } from "./theory-monomial-proposer";
+
+const DP_HAZARD_PILOT = "docs/research/dp-exponential-hazard-composition-pilot-20261019.md";
 
 const CURVATURE_BOUNDARY: TheoryBadgeClaimBoundaryV1 = {
   diagnosticOnly: true,
@@ -605,6 +608,20 @@ export const CURVATURE_COLLAPSE_THEORY_BADGES: TheoryBadgeV1[] = [
         operatorKind: "scalar_expression",
         inputSymbols: ["hbar", "deltaE_G_J"],
         outputSymbols: ["tau_DP_s"],
+        generativeContext: {
+          parentModelId: "exploratory_dp_constant_hazard_benchmark",
+          stateId: "same_mass_distribution_pair_and_timestep",
+          validityDomainId: "positive_self_energy_nonnegative_duration_constant_hazard",
+          canonicalBindings: [
+            { symbol: "hbar", canonicalQuantityId: "physics.reduced_planck_constant",
+              dimensionSignature: "M L^2 T^-1", unit: "J s", coordinateFrame: null },
+            { symbol: "deltaE_G_J", canonicalQuantityId: "collapse.dp_self_energy_difference",
+              dimensionSignature: "M L^2 T^-2", unit: "J", coordinateFrame: null },
+            { symbol: "tau_DP_s", canonicalQuantityId: "collapse.dp_timescale",
+              dimensionSignature: "T", unit: "s", coordinateFrame: null },
+          ],
+          approximationErrorExpression: null, operatorRef: THEORY_MONOMIAL_PROPOSER_VERSION,
+        },
       },
     ],
     units: [
@@ -633,6 +650,9 @@ export const CURVATURE_COLLAPSE_THEORY_BADGES: TheoryBadgeV1[] = [
     sourceRefs: [
       repoRef("shared/dp-collapse.ts", "DpCollapseResult.tau_s"),
       docRef("docs/DP_COLLAPSE_DERIVATION.md", "tau_via_dp_deltaE"),
+      { kind: "literature_ref", path: "https://arxiv.org/abs/2111.04604", id: "diosi-conjectured-rate",
+        note: "Source for the conjectured self-energy rate; does not establish the separate constant-hazard benchmark." },
+      docRef(DP_HAZARD_PILOT, "conditional-exponential-hazard-composition"),
     ],
     hintKeys: {
       subjects: ["collapse", "objective_collapse", "dp", "timescale"],
@@ -753,6 +773,20 @@ export const CURVATURE_COLLAPSE_THEORY_BADGES: TheoryBadgeV1[] = [
         operatorKind: "scalar_expression",
         inputSymbols: ["dt_s", "tau_DP_s"],
         outputSymbols: ["p_DP_trigger"],
+        generativeContext: {
+          parentModelId: "exploratory_dp_constant_hazard_benchmark",
+          stateId: "same_mass_distribution_pair_and_timestep",
+          validityDomainId: "positive_self_energy_nonnegative_duration_constant_hazard",
+          canonicalBindings: [
+            { symbol: "dt_s", canonicalQuantityId: "collapse.timestep_duration",
+              dimensionSignature: "T", unit: "s", coordinateFrame: null },
+            { symbol: "tau_DP_s", canonicalQuantityId: "collapse.dp_timescale",
+              dimensionSignature: "T", unit: "s", coordinateFrame: null },
+            { symbol: "p_DP_trigger", canonicalQuantityId: "collapse.dp_hazard_probability",
+              dimensionSignature: "1", unit: null, coordinateFrame: null },
+          ],
+          approximationErrorExpression: null, operatorRef: THEORY_EXPONENTIAL_HAZARD_VERSION,
+        },
       },
     ],
     units: [
@@ -761,6 +795,7 @@ export const CURVATURE_COLLAPSE_THEORY_BADGES: TheoryBadgeV1[] = [
     ],
     assumptions: [
       "Benchmark hazard helper for an exploratory DP timescale.",
+      "The exponential survival form additionally assumes a constant hazard over the selected nonnegative timestep; it is not implied by the timescale formula alone.",
       "Probability row is not evidence that objective collapse occurred.",
     ],
     calculatorPayloads: [
@@ -774,6 +809,7 @@ export const CURVATURE_COLLAPSE_THEORY_BADGES: TheoryBadgeV1[] = [
     sourceRefs: [
       repoRef("shared/collapse-benchmark.ts", "hazardProbability"),
       repoRef("shared/dp-collapse.ts", "DpCollapseResult.tau_s"),
+      docRef(DP_HAZARD_PILOT, "conditional-exponential-hazard-composition"),
     ],
     hintKeys: {
       subjects: ["collapse", "objective_collapse", "dp", "hazard", "present"],

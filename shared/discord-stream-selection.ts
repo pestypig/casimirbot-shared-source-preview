@@ -6,6 +6,16 @@ export const discordStreamDurationHoursSchema = z.union([
 ]);
 
 export const codexThreadIdSchema = z.string().uuid();
+export const discordPersonalSessionIdSchema = z.string()
+  .regex(/^discord_session:[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/iu);
+export const discordPersonalStreamIdSchema = z.string()
+  .regex(/^discord_personal_stream:[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/iu);
+export const discordPersonalStreamId = (sessionId: string): string | null =>
+  discordPersonalSessionIdSchema.safeParse(sessionId).success
+    ? `discord_personal_stream:${sessionId.slice("discord_session:".length)}` : null;
+export const discordPersonalSessionIdFromStreamId = (streamId: string): string | null =>
+  discordPersonalStreamIdSchema.safeParse(streamId).success
+    ? `discord_session:${streamId.slice("discord_personal_stream:".length)}` : null;
 export const discordStreamSourceRefSchema = z.string()
   .regex(/^codex-thread:[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/iu);
 export const discordStreamSelectionSchema = z.discriminatedUnion("mode", [
@@ -49,10 +59,11 @@ export const discordStreamEventSchema = z.object({
   device_ref: z.string().regex(/^desktop:[a-f0-9]{64}$/u),
   source_ref: discordStreamSourceRefSchema,
   event_key: z.string().regex(/^[a-f0-9]{64}$/u),
-  lane: z.enum(["cloud_agent_dm", "codex_task", "live_voice", "responses_worker", "minecraft_adapter"]),
+  // Current source grants name Codex threads only. Adapter and voice activity
+  // need their own reviewed source type before they may be posted publicly.
+  lane: z.literal("codex_task"),
   kind: z.enum(["message", "update", "answer", "task_report", "decision", "status"]),
-  author: z.enum(["user", "cloud_agent", "codex_task", "system", "live_voice",
-    "responses_worker", "minecraft_adapter"]),
+  author: z.enum(["user", "codex_task", "system"]),
   source_label: z.string().min(1).max(120),
   text: z.string().min(1).max(1_500),
 }).strict();
@@ -91,15 +102,17 @@ export function discordStreamSourceRef(link: string): string | null {
 export function discordStreamSourceForTurn(frame: {
   helixConversationId: string;
   pairing?: { taskId: string | null };
-}, turn: { sourceChat?: { taskId: string | null };
+}, turn: { lane?: string; sourceChat?: { taskId: string | null };
   sourceRun?: { helixConversationId: string } },
   grantsByHelixChat: ReadonlyMap<string, string>): string | null {
+  // A Codex chat grant must not be reused for the Adapter AI or any other
+  // Float lane merely because it belongs to the same Helix conversation.
+  if (turn.lane !== "codex_task" || turn.sourceRun) return null;
   const task = turn.sourceChat
     ? turn.sourceChat.taskId
-    : turn.sourceRun
-      ? grantsByHelixChat.get(turn.sourceRun.helixConversationId) ?? null
-      : grantsByHelixChat.get(frame.helixConversationId) ?? frame.pairing?.taskId ?? null;
+    : grantsByHelixChat.get(frame.helixConversationId) ?? frame.pairing?.taskId ?? null;
   if (!task) return null;
-  const raw = task.replace(/^(?:codex-task:|codex-thread:local:|codex:thread:)/u, "").toLowerCase();
+  const raw = codexThreadIdFromLink(task) ?? task.replace(
+    /^(?:codex-task:|codex-thread:(?:local:)?|codex:thread:)/u, "").toLowerCase();
   return codexThreadIdSchema.safeParse(raw).success ? `codex-thread:${raw}` : null;
 }

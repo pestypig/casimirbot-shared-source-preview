@@ -1,0 +1,45 @@
+{
+  "status": "unpublished_source_proposal_pending_coordinated_release",
+  "public_base_head": "91913418e1348cb47d2c2460086ebf8ec4e0dc3f",
+  "canonical_source_base_commit": "2113d0e7547b018220da38d6adc4f36b5718fcd4",
+  "canonical_source_state": "Material uncommitted changes on shared main; exact selected bytes below. No private history exported.",
+  "files": [
+    {
+      "path": "shared/schema.ts",
+      "canonical_sha256": "31368a872f842b16b7b5e05c0145634238641418fc7d01de82a90dbc1b980eca",
+      "export_sha256": "d6ffd4e70d9bdb5399cd8ff0a96ff3be1233f0c501eb8652a661fa247be802ab",
+      "bytes": 116607,
+      "transformation": "CRLF to LF only",
+      "previous_proposal_sha256": "59fc64975c1a7aad897ef7a37de9ba2a496d483e665ba5a7dd1d99d835c43e05"
+    }
+  ],
+  "scope": "Post-R382 navigation upload retention and explicitly uncertified navigation/demonstration-plan traces; benchmark trace identity repair.",
+  "rights": "Selected authored first-party source, tests and documentation under the existing owner-confirmed MIT policy. Imported packages and external material are not bundled.",
+  "qualification": {
+    "focused_canonical_tests": 40,
+    "test_files": 7,
+    "changed_root_typecheck": "8 roots and transitive dependencies pass",
+    "math_stage_validation": "323 entries pass; no maturity promotion",
+    "release_gate": "FAIL: whole-current-candidate build and broad schema/type qualification remain unknown; not a standalone preview result"
+  },
+  "source_review": [
+    "The earlier route exclusions were direct-authority-boundary classifications, not discovered embedded credentials. The complete selected route sources and their registration/tenant boundary were reviewed for this source-only proposal.",
+    "The route registration conditionally requires AGI JWT authorization; training trace resolves tenant claims/headers and filters scoped retrieval. Demonstration capture currently does not propagate a tenant identity. Source publication does not qualify live authorization or multi-tenant deployment.",
+    "No sign-in material, current profile identifiers, user messages, game data, audit logs, private local paths, signed capabilities or generated binaries are exported.",
+    "Test credentials/certificates and trace IDs are explicit synthetic fixtures; test-owned temporary directories are bounded before cleanup.",
+    "Diagnostic records reject gate-pass and certificate claims; certificate-backed robotics movement requirements are unchanged."
+  ],
+  "omitted_dependencies": "Other first-party client/server/shared modules and runtime registration, configuration, auth, persistence environment and external packages remain separately supplied. This selection is not a runnable platform.",
+  "remaining": [
+    "Complete full source freeze, build, installed/deployed checks and coordinated publication approval."
+  ],
+  "in_running_R382": false,
+  "published": false,
+  "selected_export_validation": {
+    "source_parity": "pass; CRLF to LF only",
+    "typescript_syntax": "pass",
+    "new_file_content_flags": 0,
+    "scan": "Complete proposed tree and reachable public blobs screened; no novel matches against the prior adjudicated scans.",
+    "publication": "pending full coordinated release review"
+  }
+}

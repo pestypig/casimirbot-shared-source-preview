@@ -28,6 +28,20 @@ export type HelixRealtimeStagePlayContextItemV1 = {
   summary: string;
   observed_at_ms: number | null;
   evidence_refs: string[];
+  /** Identity and leading game tick of the admitted source, when available. */
+  source_id?: string;
+  world_id?: string;
+  source_tick?: number | null;
+  /** Opaque, currently released game actors represented by this context. */
+  player_refs?: string[];
+  /** Exact receipt represented for each released player in a joined summary. */
+  player_evidence?: Array<{
+    player_ref: string;
+    snapshot_ref: string;
+    source_tick: number | null;
+    observed_at_ms: number;
+    event_refs: string[];
+  }>;
 };
 
 export type HelixRealtimeStagePlaySourceIdentityV1 = {
@@ -78,6 +92,7 @@ export type HelixRealtimeStagePlayContextPackV1 = {
   workstation_goal_summaries: HelixRealtimeStagePlayContextItemV1[];
   workstation_sources: HelixRealtimeStagePlaySourceIdentityV1[];
   source_health: HelixRealtimeStagePlayContextItemV1[];
+  environment_situation: HelixRealtimeStagePlayContextItemV1[];
   known_risks: string[];
   known_unknowns: string[];
   confidence_notes: string[];
@@ -90,6 +105,7 @@ export type HelixRealtimeStagePlayContextPackV1 = {
     max_answers: number;
     max_goal_summaries: number;
     max_sources: number;
+    max_environment_lines: number;
     max_evidence_refs: number;
     max_summary_chars: number;
   };
@@ -163,7 +179,7 @@ export type HelixRealtimeStagePlayAskHandoffV1 = {
   worker_admission: HelixRealtimeWorkerAdmissionV2;
   created_at_ms: number;
   route_metadata: Record<string, unknown>;
-  read_only: true;
+  read_only: boolean;
   transcript_is_user_intent_after_admission: true;
   reentry_required: true;
   answer_authority: false;

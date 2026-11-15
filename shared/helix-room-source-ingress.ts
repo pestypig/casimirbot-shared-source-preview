@@ -25,7 +25,7 @@ export type HelixRoomSourceIngressScope =
   (typeof HELIX_ROOM_SOURCE_INGRESS_SCOPES)[number];
 
 export type HelixRoomSourceBindingStatus =
-  "active" | "revoked" | "expired" | "room_closed";
+  "active" | "pending_credential_claim" | "revoked" | "expired" | "room_closed";
 
 export type HelixRoomSourceBinding = {
   schema: typeof HELIX_ROOM_SOURCE_BINDING_SCHEMA;
@@ -94,6 +94,7 @@ export type HelixRoomSourceBindingReceipt = {
 
 export type HelixRoomSourceIngressKind =
   | "world_event_batch"
+  | "player_release"
   | "manifest"
   | "heartbeat"
   | "probe_requests"

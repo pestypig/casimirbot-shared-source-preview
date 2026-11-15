@@ -25,14 +25,24 @@ export const nativeHostedRoomObservedAttachmentSchema = nativeHostedRoomAttachme
   status: z.enum(["reserved", "revoked"]),
 });
 
+export const nativeHostedRoomCandidateUnavailableReasonSchema = z.enum([
+  "task_inactive", "pairing_unavailable", "device_access_changed",
+  "task_client_mismatch", "task_unavailable",
+]);
+export type NativeHostedRoomCandidateUnavailableReason =
+  z.infer<typeof nativeHostedRoomCandidateUnavailableReasonSchema>;
+
 export const nativeHostedRoomOptionsSchema = z.object({
   schema: z.literal("helix.native_hosted_room_options.v1"),
   room_id: helixSharedLiveRoomIdSchema,
   authority: z.string().url(),
   local_revision: z.number().int().positive().nullable(),
   local_status: z.enum(["pending", "selected"]).nullable(),
+  local_selection_ref: z.string().regex(/^native_room_selection:[0-9a-f-]{36}$/u).nullable().optional(),
+  task_transcript_sharing_enabled: z.boolean().optional(),
   attachment: nativeHostedRoomObservedAttachmentSchema.nullable(),
   candidate: roomMissionTargetSchema.nullable(),
+  candidate_unavailable_reason: nativeHostedRoomCandidateUnavailableReasonSchema.optional(),
   dispatch_authority: z.literal(false), answer_authority: z.literal(false),
   raw_content_included: z.literal(false),
 }).strict();

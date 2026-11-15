@@ -1,0 +1,43 @@
+{
+  "schema": "casimirbot.observation_state_types_candidate.v1",
+  "observed_at": "2026-11-15T01:28:04.419968+00:00",
+  "canonical_base_commit": "2113d0e7547b018220da38d6adc4f36b5718fcd4",
+  "public_base_head": "91913418e1348cb47d2c2460086ebf8ec4e0dc3f",
+  "source_identity": "Exact dirty-source hash; source freeze and canonical commit remain pending.",
+  "files": [
+    {
+      "path": "shared/helix-agent-step-observation-packet.ts",
+      "canonical_sha256": "b9637963c1349a4754ae89193d57a519780addb8de3f618fe0f3ccc0c81c22ca",
+      "export_sha256": "b9637963c1349a4754ae89193d57a519780addb8de3f618fe0f3ccc0c81c22ca",
+      "previous_export_sha256": "838dbd450849d8dfff30ca31bf9c6f33f57d035ff04734174320865f9058f222",
+      "transformation": "CRLF to LF only",
+      "bytes": 14559
+    }
+  ],
+  "scope": "Shared observation transport declarations for existing gateway metadata.",
+  "rights_review": "First-party declarations/test assertions added to an already selected public source file. No external implementation, private account, credential or player data added.",
+  "qualification": {
+    "selected_gateway_tests": 20,
+    "source_typecheck_diagnostics_before": 105,
+    "source_typecheck_diagnostics_after": 89,
+    "new_diagnostics": 0,
+    "shared_emitted_javascript_identical": true,
+    "full_typecheck": "still failing"
+  },
+  "dependencies": {
+    "shared_contract_imports": [
+      "shared/helix-environment-connector.ts",
+      "shared/helix-environment-connector-conformance.ts",
+      "shared/helix-scholarly-research-observation.ts"
+    ],
+    "new_shared_imports_present_in_shared_preview": true,
+    "test_implementation": "Existing server-test imports remain subject to the preview scope; this export does not add the gateway runtime."
+  },
+  "limits": [
+    "Unpublished source proposal, not a standalone platform build or installed release.",
+    "Observation metadata and recovery suggestions grant neither action permission nor terminal-answer authority.",
+    "The fixture uses mocked HTML and checks its content-addressed citation; it is not a scholarly fact or physics validation."
+  ],
+  "published": false,
+  "source_frozen": false
+}

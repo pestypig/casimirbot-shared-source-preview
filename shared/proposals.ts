@@ -31,7 +31,7 @@ export const publicPostulateProposalStatuses = [
 ] as const satisfies readonly ProposalStatus[];
 
 export const isPublicPostulateStatus = (status: ProposalStatus | string | null | undefined): boolean =>
-  publicPostulateProposalStatuses.includes(status as ProposalStatus);
+  publicPostulateProposalStatuses.includes(status as (typeof publicPostulateProposalStatuses)[number]);
 
 export const proposalSafetyStatusSchema = z.enum(["unknown", "pending", "running-evals", "passed", "failed"]);
 export type ProposalSafetyStatus = z.infer<typeof proposalSafetyStatusSchema>;

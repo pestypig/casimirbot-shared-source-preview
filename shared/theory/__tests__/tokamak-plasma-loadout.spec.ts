@@ -28,7 +28,7 @@ describe("Tokamak plasma calculator loadout", () => {
     });
 
     expect(loadout.objectContext?.kind).toBe("tokamak_plasma_object");
-    expect(loadout.items.some((item: TheoryCalculatorLoadoutItemV1) => item.kind === "reference_context")).toBe(true);
+    expect(loadout.items.some((item: TheoryCalculatorLoadoutItemV1) => item.kind === "runtime_context")).toBe(true);
     expect(loadout.items.some((item: TheoryCalculatorLoadoutItemV1) => item.kind === "claim_boundary")).toBe(true);
     expect(loadout.items.map((item: TheoryCalculatorLoadoutItemV1) => item.solveExpression)).toEqual(
       expect.arrayContaining([

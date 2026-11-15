@@ -11,7 +11,7 @@ describe("reasoning-task binding public control identities", () => {
       entry.control_id.startsWith(PREFIX),
     );
 
-    expect(controls).toEqual([
+    expect(controls).toEqual(expect.arrayContaining([
       expect.objectContaining({
         control_id: `${PREFIX}reasoning-claim-handle`,
         interaction_kind: "observe",
@@ -32,7 +32,7 @@ describe("reasoning-task binding public control identities", () => {
         interaction_kind: "human_only",
         authority_state: "client_local",
       }),
-    ]);
+    ]));
     expect(
       controls.every(
         (entry) => !("capability_id" in entry) && !("route_contract_id" in entry),

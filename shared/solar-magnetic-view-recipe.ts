@@ -8,6 +8,9 @@ const payloadBase=z.object({
   pfssModelId:z.string().regex(/^solar-pfss:[a-f0-9]{64}$/).nullable(),
   losDiagnosticId:z.string().regex(/^solar-los:[a-f0-9]{64}$/).nullable().optional(),
   coordinateFrame:z.literal('Carrington_display_cartesian'),
+  // Absence replays the original 180-degree-offset renderer; new recipes bind
+  // the corrected Three sphere UV to Carrington Cartesian orientation.
+  surfaceUvConvention:z.literal('three_sphere_uv_carrington_y_pi/1').optional(),
   projection:z.literal('perspective'),
   cameraPosition:finiteCamera,
   cameraTarget:z.literal('solar_center'),

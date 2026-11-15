@@ -1,0 +1,355 @@
+{
+  "schema": "casimirbot.physics_glyph_source_review.v1",
+  "status": "private_working_copy_not_published",
+  "public_base_head": "91913418e1348cb47d2c2460086ebf8ec4e0dc3f",
+  "canonical_base_commit": "2113d0e7547b018220da38d6adc4f36b5718fcd4",
+  "canonical_frozen_source_commit": null,
+  "files": [
+    {
+      "path": "shared/physics-glyphs/contracts.ts",
+      "canonical_sha256": "6d52456e502facd1f16af7df4efd7c83868d52f6e37459ef4a83dc10dfad2388",
+      "export_sha256": "d6f71624a710ae6904e549370242bbba9f87a087d29b7e74f478ad34dcd27384",
+      "bytes": 8849,
+      "transformation": "CRLF to LF",
+      "previous_public_sha256": null
+    },
+    {
+      "path": "shared/atomic-response/atomic-samples.ts",
+      "canonical_sha256": "7ac2f09d441b35a4ba11a1eb04b3c098f29165949b09e8ec88d4359d4457e40e",
+      "export_sha256": "081f26670f7882bc0209d197b0e18e8af162acaa33d3f041d7b8bc2482d10238",
+      "bytes": 8788,
+      "transformation": "CRLF to LF",
+      "previous_public_sha256": null
+    },
+    {
+      "path": "shared/physics-glyphs/scenario-contracts.ts",
+      "canonical_sha256": "4016ca6f453f6758cc12913cd1d3712569bcaba17339c1f1d4dcb25e7498b2ef",
+      "export_sha256": "4016ca6f453f6758cc12913cd1d3712569bcaba17339c1f1d4dcb25e7498b2ef",
+      "bytes": 16840,
+      "transformation": "identity",
+      "previous_public_sha256": null
+    },
+    {
+      "path": "shared/physics-glyphs/scenario-catalog.ts",
+      "canonical_sha256": "8e4f2a768efe4fce5451bd31e9760325f277d84e64efb7aea3dfec1eb0591d64",
+      "export_sha256": "8e4f2a768efe4fce5451bd31e9760325f277d84e64efb7aea3dfec1eb0591d64",
+      "bytes": 13085,
+      "transformation": "identity",
+      "previous_public_sha256": null
+    },
+    {
+      "path": "shared/atomic-emission/operator.ts",
+      "canonical_sha256": "7e92b7151f44ef1209db3569b5d807175387ea388a9750e4668ea05426000243",
+      "export_sha256": "7e92b7151f44ef1209db3569b5d807175387ea388a9750e4668ea05426000243",
+      "bytes": 18473,
+      "transformation": "identity",
+      "previous_public_sha256": null
+    },
+    {
+      "path": "shared/atomic-emission/contracts.ts",
+      "canonical_sha256": "abd3ae9ba122035d477eccade15d096dd25d19d238026a13cbe664d0520be001",
+      "export_sha256": "abd3ae9ba122035d477eccade15d096dd25d19d238026a13cbe664d0520be001",
+      "bytes": 4614,
+      "transformation": "identity",
+      "previous_public_sha256": null
+    },
+    {
+      "path": "shared/atomic-response/system.ts",
+      "canonical_sha256": "b226675ae3d5f748ef907894e263778fb0721159c4f068280a42345d0ad7719e",
+      "export_sha256": "b226675ae3d5f748ef907894e263778fb0721159c4f068280a42345d0ad7719e",
+      "bytes": 5081,
+      "transformation": "identity",
+      "previous_public_sha256": null
+    },
+    {
+      "path": "shared/physics-glyphs/evidence-hash.ts",
+      "canonical_sha256": "75202f66e69f45f49ffea5219e30989e960ba1740d4733a5ad7959b92643309d",
+      "export_sha256": "75202f66e69f45f49ffea5219e30989e960ba1740d4733a5ad7959b92643309d",
+      "bytes": 1633,
+      "transformation": "identity",
+      "previous_public_sha256": null
+    },
+    {
+      "path": "shared/physics-glyphs/glyph-story-contracts.ts",
+      "canonical_sha256": "b84260d052309af04ae5a5eac115cb2cc42187c5fb7500abbfbda7c765c87ca2",
+      "export_sha256": "b84260d052309af04ae5a5eac115cb2cc42187c5fb7500abbfbda7c765c87ca2",
+      "bytes": 534,
+      "transformation": "identity",
+      "previous_public_sha256": null
+    },
+    {
+      "path": "shared/physics-glyphs/scenario-v2-contracts.ts",
+      "canonical_sha256": "cd666320696247da65cb3d1c6d967f17b1e2c9af66930245ba3a5537fd160559",
+      "export_sha256": "cd666320696247da65cb3d1c6d967f17b1e2c9af66930245ba3a5537fd160559",
+      "bytes": 24322,
+      "transformation": "identity",
+      "previous_public_sha256": null
+    },
+    {
+      "path": "shared/physics-glyphs/scenario-v3-contracts.ts",
+      "canonical_sha256": "c7158b670323d9ecdb6518022498ed6a537581d9af753baa60f3d2e25c8037d7",
+      "export_sha256": "e77585c86a0334ed5c338c6d81e2ea52b07c6608dab6682f762fb9231fc163db",
+      "bytes": 27451,
+      "transformation": "CRLF to LF",
+      "previous_public_sha256": null
+    },
+    {
+      "path": "shared/atomic-emission/nist-source-snapshots.ts",
+      "canonical_sha256": "7dca6aa09dbee756f66df7c5e861eefdaf8b920011fc10f118876bd079755a8d",
+      "export_sha256": "72211ca890cb0f806588e02e6aed7e0617b25062c594c9d6de55449301d09aac",
+      "bytes": 1279,
+      "transformation": "CRLF to LF",
+      "previous_public_sha256": null
+    },
+    {
+      "path": "shared/helix-physical-units.ts",
+      "canonical_sha256": "0a8750ac656d51974f68e6289d0ee15a182899f0aa5fb08a3a108198c91edfd6",
+      "export_sha256": "0a8750ac656d51974f68e6289d0ee15a182899f0aa5fb08a3a108198c91edfd6",
+      "bytes": 8374,
+      "transformation": "identity",
+      "previous_public_sha256": "abdf7ad1a25302d1ce7220ee4748a65cee0c46bf6bcfa1343593e71675757ff2"
+    },
+    {
+      "path": "shared/physics-glyphs/particle-catalog.ts",
+      "canonical_sha256": "23105584b1a902633ed004b510bcc5d7310e8766cab9e0fd48a0df475d619bf8",
+      "export_sha256": "23105584b1a902633ed004b510bcc5d7310e8766cab9e0fd48a0df475d619bf8",
+      "bytes": 1186,
+      "transformation": "identity",
+      "previous_public_sha256": null
+    },
+    {
+      "path": "shared/physics-glyphs/scenario-v2-catalog.ts",
+      "canonical_sha256": "e6f6c3375298d1e7819155121206d861c8927eb22f3a144f6e9aba795fd6b1a3",
+      "export_sha256": "e6f6c3375298d1e7819155121206d861c8927eb22f3a144f6e9aba795fd6b1a3",
+      "bytes": 12615,
+      "transformation": "identity",
+      "previous_public_sha256": null
+    },
+    {
+      "path": "shared/atomic-response/foundation.ts",
+      "canonical_sha256": "0c6eee579a506cca255298605cdfd635e4a9d1f33dc7548f13ebf25a069e1402",
+      "export_sha256": "e7f818ee33d5322ad6a9611f94d780864b6c6117b37a964f0190113085be0f73",
+      "bytes": 5037,
+      "transformation": "CRLF to LF",
+      "previous_public_sha256": null
+    },
+    {
+      "path": "shared/physics-glyphs/generation-record.ts",
+      "canonical_sha256": "d38dbd56895ffe888912e10163ad27d719d9251d58d30a14150e31be0a667d61",
+      "export_sha256": "a9eba8676e8d57f962398dd42075d104e49d1d4fa848dd729cdeb28bdcc4e504",
+      "bytes": 19042,
+      "transformation": "CRLF to LF",
+      "previous_public_sha256": null
+    },
+    {
+      "path": "shared/physics-glyphs/evidence-contracts.ts",
+      "canonical_sha256": "c1d1101743a17e5fdd677ad36c9a63a80a6c428f98a39204bd47f459a0bf2800",
+      "export_sha256": "c1d1101743a17e5fdd677ad36c9a63a80a6c428f98a39204bd47f459a0bf2800",
+      "bytes": 3844,
+      "transformation": "identity",
+      "previous_public_sha256": null
+    },
+    {
+      "path": "shared/physics-glyphs/theory-locator-ids.ts",
+      "canonical_sha256": "6036d3b6ed78f3bc6f9e8724434ac0da938b880016b19f47a3441ce55d1c4395",
+      "export_sha256": "6036d3b6ed78f3bc6f9e8724434ac0da938b880016b19f47a3441ce55d1c4395",
+      "bytes": 45189,
+      "transformation": "identity",
+      "previous_public_sha256": null
+    },
+    {
+      "path": "shared/atomic-response/catalog.ts",
+      "canonical_sha256": "3606eed4f9c05f809ea15462d1722a30836575c4783cfcbe0ef53317296b499a",
+      "export_sha256": "3606eed4f9c05f809ea15462d1722a30836575c4783cfcbe0ef53317296b499a",
+      "bytes": 2654,
+      "transformation": "identity",
+      "previous_public_sha256": null
+    },
+    {
+      "path": "shared/physics-glyphs/evidence-atomic.ts",
+      "canonical_sha256": "2c272bee3e35999accd7f6173f8ea1dfe0c759dea13a4ee3bb697937721e949e",
+      "export_sha256": "2c272bee3e35999accd7f6173f8ea1dfe0c759dea13a4ee3bb697937721e949e",
+      "bytes": 5810,
+      "transformation": "identity",
+      "previous_public_sha256": null
+    },
+    {
+      "path": "shared/physics-glyphs/generation-hash.ts",
+      "canonical_sha256": "83ee63856a5902878ca5c1c403b858c8f52fd470ef3546e991fc41b1505b5e1f",
+      "export_sha256": "83ee63856a5902878ca5c1c403b858c8f52fd470ef3546e991fc41b1505b5e1f",
+      "bytes": 705,
+      "transformation": "identity",
+      "previous_public_sha256": null
+    },
+    {
+      "path": "shared/physics-glyphs/admitted-evidence-verifier.ts",
+      "canonical_sha256": "3069993a79502a5972745f20d5e84b0b6dbc7ae93f90b3d31c97dda18da8281d",
+      "export_sha256": "3069993a79502a5972745f20d5e84b0b6dbc7ae93f90b3d31c97dda18da8281d",
+      "bytes": 1198,
+      "transformation": "identity",
+      "previous_public_sha256": null
+    },
+    {
+      "path": "shared/physics-glyphs/legacy-generation-evidence.ts",
+      "canonical_sha256": "3232eacdfba5c559173c638aadfc7f719b68c7fd97889aaaf3e1ce4913e5edbd",
+      "export_sha256": "3232eacdfba5c559173c638aadfc7f719b68c7fd97889aaaf3e1ce4913e5edbd",
+      "bytes": 2057,
+      "transformation": "identity",
+      "previous_public_sha256": null
+    },
+    {
+      "path": "shared/atomic-response/generation-context.ts",
+      "canonical_sha256": "02f3bd0ad32fdc34f6143fbd24f5498b7a3cb3f424a3a4f8f2454fa457b42043",
+      "export_sha256": "02f3bd0ad32fdc34f6143fbd24f5498b7a3cb3f424a3a4f8f2454fa457b42043",
+      "bytes": 2670,
+      "transformation": "identity",
+      "previous_public_sha256": null
+    },
+    {
+      "path": "shared/atomic-response/calculate.ts",
+      "canonical_sha256": "b5b3ac904731d3828fb830eaa6538f147c0d4cab6290f982b6dc5f2a38992584",
+      "export_sha256": "f4b578b0b46d885d2a9469513997cce0a1902f031204300468ec9ee4d9f20d7f",
+      "bytes": 2244,
+      "transformation": "CRLF to LF",
+      "previous_public_sha256": null
+    },
+    {
+      "path": "shared/atomic-response/hydrogen-gas.ts",
+      "canonical_sha256": "24fdf1782331fcfded147359edcf59dc8992f2d48f34ad79f9f2d655342af471",
+      "export_sha256": "24fdf1782331fcfded147359edcf59dc8992f2d48f34ad79f9f2d655342af471",
+      "bytes": 12825,
+      "transformation": "identity",
+      "previous_public_sha256": null
+    },
+    {
+      "path": "shared/physics-glyphs/evidence-ideal-cavity.ts",
+      "canonical_sha256": "16bf939afef8cf8ba65267a77412bfbd1699aa6ed0613be5382fd5644565a24d",
+      "export_sha256": "16bf939afef8cf8ba65267a77412bfbd1699aa6ed0613be5382fd5644565a24d",
+      "bytes": 5335,
+      "transformation": "identity",
+      "previous_public_sha256": null
+    },
+    {
+      "path": "shared/physics-glyphs/evidence-hydrogen-gas.ts",
+      "canonical_sha256": "71106e0b6c4326ab2714159d65f1fa4b42bd21a65de4e9b3a67b9f5d891b5cbf",
+      "export_sha256": "71106e0b6c4326ab2714159d65f1fa4b42bd21a65de4e9b3a67b9f5d891b5cbf",
+      "bytes": 4141,
+      "transformation": "identity",
+      "previous_public_sha256": null
+    },
+    {
+      "path": "scripts/research/data/atomic_response/source-index.v1.json",
+      "canonical_sha256": "e877fe7eebf82be9c9f985134e67178aedb035229c793fc034c3876a599d33b8",
+      "export_sha256": "e877fe7eebf82be9c9f985134e67178aedb035229c793fc034c3876a599d33b8",
+      "bytes": 615,
+      "transformation": "identity",
+      "previous_public_sha256": null
+    },
+    {
+      "path": "shared/physics-glyphs/ideal-cavity.ts",
+      "canonical_sha256": "c2c550f949128cf116ee823603bc9ba5bec08a646d57238d3267802c312cdead",
+      "export_sha256": "c2c550f949128cf116ee823603bc9ba5bec08a646d57238d3267802c312cdead",
+      "bytes": 584,
+      "transformation": "identity",
+      "previous_public_sha256": null
+    },
+    {
+      "path": "shared/workstation-dynamic-tools.ts",
+      "canonical_sha256": "e094f0396ab3745fee0599d789bd69f8cfa43efc84663a1e9ca94745d3ecf5bf",
+      "export_sha256": "e094f0396ab3745fee0599d789bd69f8cfa43efc84663a1e9ca94745d3ecf5bf",
+      "bytes": 82566,
+      "transformation": "identity",
+      "previous_public_sha256": "c42ea5a5433e3b7ef0a20daa493e6aa4308000da0ba330963c06be2abde27bc2"
+    }
+  ],
+  "precedence": "Resolves the physical-units and workstation-dynamic-tools dependency holds in the account/release addenda. The previous 27 exports are unchanged. The theory badge graph and its new dependencies remain held for review.",
+  "review": {
+    "complete_file_reads": [
+      "shared/physics-glyphs/contracts.ts",
+      "shared/atomic-response/atomic-samples.ts",
+      "shared/physics-glyphs/scenario-contracts.ts",
+      "shared/physics-glyphs/scenario-catalog.ts",
+      "shared/atomic-emission/operator.ts",
+      "shared/atomic-emission/contracts.ts",
+      "shared/atomic-response/system.ts",
+      "shared/physics-glyphs/evidence-hash.ts",
+      "shared/physics-glyphs/glyph-story-contracts.ts",
+      "shared/physics-glyphs/scenario-v2-contracts.ts",
+      "shared/physics-glyphs/scenario-v3-contracts.ts",
+      "shared/atomic-emission/nist-source-snapshots.ts",
+      "shared/helix-physical-units.ts",
+      "shared/physics-glyphs/particle-catalog.ts",
+      "shared/physics-glyphs/scenario-v2-catalog.ts",
+      "shared/atomic-response/foundation.ts",
+      "shared/physics-glyphs/generation-record.ts",
+      "shared/physics-glyphs/evidence-contracts.ts",
+      "shared/atomic-response/catalog.ts",
+      "shared/physics-glyphs/evidence-atomic.ts",
+      "shared/physics-glyphs/generation-hash.ts",
+      "shared/physics-glyphs/admitted-evidence-verifier.ts",
+      "shared/physics-glyphs/legacy-generation-evidence.ts",
+      "shared/atomic-response/generation-context.ts",
+      "shared/atomic-response/calculate.ts",
+      "shared/atomic-response/hydrogen-gas.ts",
+      "shared/physics-glyphs/evidence-ideal-cavity.ts",
+      "shared/physics-glyphs/evidence-hydrogen-gas.ts",
+      "scripts/research/data/atomic_response/source-index.v1.json",
+      "shared/physics-glyphs/ideal-cavity.ts"
+    ],
+    "changed_hunks_read": [
+      "shared/workstation-dynamic-tools.ts"
+    ],
+    "generated_snapshot": "Exactly two exported const declarations: a SHA-256 string and a sorted unique array of bounded identifier strings; no imports, executable expressions, URLs, copied badge prose or source data.",
+    "source_rights": "Selected first-party contracts, catalog explanations, calculation implementations and citation metadata reviewed. No article text, external implementation, live account records or credentials observed. Citation HTML/PDF targets are excluded.",
+    "external_dependencies": "zod and @noble/hashes remain external; their existing MIT notices apply. No dependency implementation is copied."
+  },
+  "locator_snapshot": {
+    "path": "shared/physics-glyphs/theory-locator-ids.ts",
+    "stored_id_count": 927,
+    "current_graph_id_count": 958,
+    "stored_graph_hash": "bccf6b0c8214fc758b9314d95a1a85dce708eb6703a606b66b6813c007d70236",
+    "current_graph_hash": "eddfc1e0fdf471e1c38f696fcaa7f9e449c3dba06634cea023175c4dfb46fa8b",
+    "missing_from_snapshot": [
+      "electron.input.muon_GF_SM_EW_box_closure",
+      "electron.input.muon_GF_charged_D_EW_boson_slice",
+      "electron.input.muon_GF_charged_D_EW_boxes",
+      "electron.input.muon_GF_charged_D_EW_fermion_matching",
+      "electron.input.muon_GF_charged_D_below_cut",
+      "electron.input.muon_GF_charged_D_hard_real",
+      "electron.input.muon_GF_charged_D_local_conversion",
+      "electron.input.muon_GF_charged_D_nonsoft_virtual",
+      "electron.input.muon_GF_charged_D_real_photon",
+      "electron.input.muon_GF_charged_D_soft_IR_cancellation",
+      "electron.input.muon_GF_charged_eW_proper_vertex",
+      "electron.input.muon_GF_internal_Pauli_and_source_fields",
+      "electron.input.muon_GF_nonAbelian_eW_source_contacts",
+      "electron.input.muon_GF_ordinary_EW_current",
+      "electron.neutron_beta.bound_hydrogen_archived_charged_contacts",
+      "electron.neutron_beta.bound_hydrogen_charged_dipole",
+      "electron.neutron_beta.bound_hydrogen_hyperfine",
+      "electron.neutron_beta.bound_hydrogen_partial_on_shell_matching",
+      "electron.neutron_beta.bound_hydrogen_photon_threshold_and_axial_response",
+      "electron.neutron_beta.bound_hydrogen_recoil_and_source_comparison",
+      "electron.neutron_beta.radiative_contact_action_order_compatibility",
+      "electron.neutron_beta.radiative_dressed_amputation",
+      "electron.neutron_beta.radiative_electron_down_exchange",
+      "electron.neutron_beta.radiative_external_emission_subset",
+      "electron.neutron_beta.radiative_full_proper_subset",
+      "electron.neutron_beta.radiative_generic_closed_vp",
+      "electron.neutron_beta.radiative_photon_leg_inventory",
+      "electron.neutron_beta.radiative_proper_quark_current",
+      "electron.neutron_beta.radiative_qed_self_vertex",
+      "model.hydrogen_ring_localized_5d_contact",
+      "solar.weak.av18_pp_pion_pair_charged_adjoint_phase_gate"
+    ],
+    "no_longer_in_current_graph": []
+  },
+  "locator_disposition": "Retain the exact frozen source snapshot. It contains identifiers only and is not synchronized with the newer graph. Record validators use identifier membership; this list is not proof, empirical evidence or a verified graph-hash match. Any expansion requires a separate reviewed source change.",
+  "limits": [
+    "Source exposure/dependency review only; no scientific correctness, empirical result, certified physics or physical viability claim.",
+    "Catalog diagrams remain qualitative; numeric operators are limited model calculations with explicit domain checks and missing empirical inputs.",
+    "The recorded 29 focused tests ran against canonical source, not an installed app or this export.",
+    "No runtime workspace/UI/renderer, standalone SDK, source freeze or signed release acceptance supplied by this addendum.",
+    "Reference snapshots and papers, private history, profiles, runtime datasets and binaries are not exported."
+  ]
+}

@@ -3,6 +3,17 @@ import {
   type TheoryBadgeEdgeV1,
   type TheoryBadgeV1,
 } from "../contracts/theory-badge-graph.v1";
+import { THEORY_MONOMIAL_PROPOSER_VERSION } from "./theory-monomial-proposer";
+
+const CASIMIR_COMPOSITION_PILOT = "docs/research/casimir-composition-family-pilot-20261019.md";
+const TILE_MODEL = "ideal_static_parallel_plate_identical_tiles";
+const TILE_STATE = "same_gap_tile_area_and_tile_census";
+const TILE_DOMAIN = "finite_positive_tile_area_nonnegative_count_identical_tiles";
+const TILE_FRAME = "static_tile_layout_frame";
+const MODE_MODEL = "vacuum_ideal_one_dimensional_cavity_mode";
+const MODE_STATE = "same_cavity_length_mode_index_and_photon";
+const MODE_DOMAIN = "positive_length_positive_mode_index_vacuum_ideal_boundaries";
+const MODE_FRAME = "cavity_rest_frame";
 
 const CASIMIR_BOUNDARY: TheoryBadgeClaimBoundaryV1 = {
   diagnosticOnly: true,
@@ -181,13 +192,22 @@ export const CASIMIR_CAVITY_THEORY_BADGES: TheoryBadgeV1[] = [
         operatorKind: "scalar_expression",
         inputSymbols: ["E_area", "A_tile"],
         outputSymbols: ["E_tile"],
+        generativeContext: {
+          parentModelId: TILE_MODEL, stateId: TILE_STATE, validityDomainId: TILE_DOMAIN,
+          canonicalBindings: [
+            { symbol: "E_area", canonicalQuantityId: "casimir.static_energy_per_area", dimensionSignature: "M T^-2", unit: "J/m^2", coordinateFrame: TILE_FRAME },
+            { symbol: "A_tile", canonicalQuantityId: "casimir.tile_area", dimensionSignature: "L^2", unit: "m^2", coordinateFrame: TILE_FRAME },
+            { symbol: "E_tile", canonicalQuantityId: "casimir.signed_tile_energy", dimensionSignature: "M L^2 T^-2", unit: "J", coordinateFrame: TILE_FRAME },
+          ], approximationErrorExpression: null, operatorRef: THEORY_MONOMIAL_PROPOSER_VERSION,
+        },
       },
     ],
     units: [
       { symbol: "E_tile", unit: "J", quantity: "energy", dimensionSignature: "M L^2 T^-2" },
       { symbol: "A_tile", unit: "m^2", quantity: "area", dimensionSignature: "L^2" },
     ],
-    assumptions: ["Tile footprint is supplied by the object binding or pipeline receipt."],
+    assumptions: ["Tile footprint is supplied by the object binding or pipeline receipt.",
+      "Ideal static signed energy-per-area is used for every tile; materials, edges and inter-tile coupling are outside this row."],
     calculatorPayloads: [
       payload({
         id: "casimir_per_tile_energy_payload",
@@ -199,6 +219,7 @@ export const CASIMIR_CAVITY_THEORY_BADGES: TheoryBadgeV1[] = [
     sourceRefs: [
       repoRef("server/energy-pipeline.ts", "calculateStaticCasimir", "Pipeline owner for per-tile and static budget values."),
       docRef("docs/casimir-tile-mechanism.md", "numbers-step-by-step", "Mechanism note with tile footprint defaults."),
+      docRef(CASIMIR_COMPOSITION_PILOT, "conditional-composition"),
     ],
     hintKeys: {
       subjects: ["casimir", "tile", "energy"],
@@ -229,13 +250,22 @@ export const CASIMIR_CAVITY_THEORY_BADGES: TheoryBadgeV1[] = [
         operatorKind: "scalar_expression",
         inputSymbols: ["N_tiles", "E_tile"],
         outputSymbols: ["U_static"],
+        generativeContext: {
+          parentModelId: TILE_MODEL, stateId: TILE_STATE, validityDomainId: TILE_DOMAIN,
+          canonicalBindings: [
+            { symbol: "N_tiles", canonicalQuantityId: "casimir.tile_count", dimensionSignature: "1", unit: "1", coordinateFrame: TILE_FRAME },
+            { symbol: "E_tile", canonicalQuantityId: "casimir.signed_tile_energy", dimensionSignature: "M L^2 T^-2", unit: "J", coordinateFrame: TILE_FRAME },
+            { symbol: "U_static", canonicalQuantityId: "casimir.signed_static_tile_budget", dimensionSignature: "M L^2 T^-2", unit: "J", coordinateFrame: TILE_FRAME },
+          ], approximationErrorExpression: null, operatorRef: THEORY_MONOMIAL_PROPOSER_VERSION,
+        },
       },
     ],
     units: [
       { symbol: "U_static", unit: "J", quantity: "energy", dimensionSignature: "M L^2 T^-2" },
       { symbol: "N_tiles", unit: null, quantity: "count", dimensionSignature: "1" },
     ],
-    assumptions: ["Tile census must come from a layout, pipeline, or explicit object binding."],
+    assumptions: ["Tile census must come from a layout, pipeline, or explicit object binding.",
+      "Identical independent tile energies are assumed; signed static energy is not extractable work."],
     calculatorPayloads: [
       payload({
         id: "casimir_static_budget_payload",
@@ -246,6 +276,7 @@ export const CASIMIR_CAVITY_THEORY_BADGES: TheoryBadgeV1[] = [
     ],
     sourceRefs: [
       repoRef("server/energy-pipeline.ts", "state.U_static", "Pipeline field for static tile budget."),
+      docRef(CASIMIR_COMPOSITION_PILOT, "conditional-composition"),
     ],
     hintKeys: {
       subjects: ["casimir", "tile", "budget", "array"],
@@ -485,13 +516,23 @@ export const CASIMIR_CAVITY_THEORY_BADGES: TheoryBadgeV1[] = [
         operatorKind: "scalar_expression",
         inputSymbols: ["n", "c", "L"],
         outputSymbols: ["f_n"],
+        generativeContext: {
+          parentModelId: MODE_MODEL, stateId: MODE_STATE, validityDomainId: MODE_DOMAIN,
+          canonicalBindings: [
+            { symbol: "n", canonicalQuantityId: "casimir.mode_index", dimensionSignature: "1", unit: "1", coordinateFrame: MODE_FRAME },
+            { symbol: "c", canonicalQuantityId: "physics.speed_of_light_vacuum", dimensionSignature: "L T^-1", unit: "m/s", coordinateFrame: null },
+            { symbol: "L", canonicalQuantityId: "casimir.cavity_length", dimensionSignature: "L", unit: "m", coordinateFrame: MODE_FRAME },
+            { symbol: "f_n", canonicalQuantityId: "casimir.mode_frequency", dimensionSignature: "T^-1", unit: "Hz", coordinateFrame: MODE_FRAME },
+          ], approximationErrorExpression: null, operatorRef: THEORY_MONOMIAL_PROPOSER_VERSION,
+        },
       },
     ],
     units: [
       { symbol: "f_n", unit: "Hz", quantity: "frequency", dimensionSignature: "T^-1" },
       { symbol: "L", unit: "m", quantity: "length", dimensionSignature: "L" },
     ],
-    assumptions: ["Simple standing-wave proxy; boundary conditions and materials are context rows."],
+    assumptions: ["Simple standing-wave proxy; boundary conditions and materials are context rows.",
+      "Use a positive integer mode index and positive cavity length in one cavity rest frame."],
     calculatorPayloads: [
       payload({
         id: "cavity_mode_frequency_payload",
@@ -503,6 +544,7 @@ export const CASIMIR_CAVITY_THEORY_BADGES: TheoryBadgeV1[] = [
     sourceRefs: [
       repoRef("modules/dynamic/dynamic-casimir.ts", "storedEnergyJ", "Dynamic module receives mode/frequency context."),
       docRef("docs/knowledge/cavity-mechanism.md", "cavity-mechanism", "Cavity mechanism knowledge note."),
+      docRef(CASIMIR_COMPOSITION_PILOT, "conditional-composition"),
     ],
     hintKeys: {
       subjects: ["casimir", "cavity", "mode_frequency", "resonator"],
@@ -533,10 +575,19 @@ export const CASIMIR_CAVITY_THEORY_BADGES: TheoryBadgeV1[] = [
         operatorKind: "scalar_expression",
         inputSymbols: ["h", "f_n"],
         outputSymbols: ["E_n"],
+        generativeContext: {
+          parentModelId: MODE_MODEL, stateId: MODE_STATE, validityDomainId: MODE_DOMAIN,
+          canonicalBindings: [
+            { symbol: "h", canonicalQuantityId: "physics.planck_constant", dimensionSignature: "M L^2 T^-1", unit: "J s", coordinateFrame: null },
+            { symbol: "f_n", canonicalQuantityId: "casimir.mode_frequency", dimensionSignature: "T^-1", unit: "Hz", coordinateFrame: MODE_FRAME },
+            { symbol: "E_n", canonicalQuantityId: "casimir.single_photon_mode_energy", dimensionSignature: "M L^2 T^-2", unit: "J", coordinateFrame: MODE_FRAME },
+          ], approximationErrorExpression: null, operatorRef: THEORY_MONOMIAL_PROPOSER_VERSION,
+        },
       },
     ],
     units: [{ symbol: "E_n", unit: "J", quantity: "energy", dimensionSignature: "M L^2 T^-2" }],
-    assumptions: ["Single-mode scalar row only."],
+    assumptions: ["Single-mode scalar row only.",
+      "E_n is one-photon energy at the selected ideal cavity frequency, not cavity vacuum energy or extractable work."],
     calculatorPayloads: [
       payload({
         id: "cavity_mode_photon_energy_payload",
@@ -548,6 +599,7 @@ export const CASIMIR_CAVITY_THEORY_BADGES: TheoryBadgeV1[] = [
     sourceRefs: [
       repoRef("modules/dynamic/dynamic-casimir.ts", "energyDeltaPerPumpCycleJ", "Dynamic module energy context."),
       docRef("docs/knowledge/physics/dynamic-casimir-effect.md", "dynamic-casimir-effect", "Dynamic Casimir knowledge note."),
+      docRef(CASIMIR_COMPOSITION_PILOT, "conditional-composition"),
     ],
     hintKeys: {
       subjects: ["casimir", "cavity", "mode_energy", "quantum"],

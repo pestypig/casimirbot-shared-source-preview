@@ -24,13 +24,13 @@ const profiles = {
     profileId: "untethered-proposed/1",
     maturity: "design_only_no_built_or_calibrated_apparatus",
     support: "proposed_feedback_stabilized_free_core",
-    core: "R422_R424_compact_axial_ring_and_solid_S3_sphere_screen_with_conditional_5mm_8mm_predrilled_single_sphere_comparators_R841_retention_and_later_R424DIA_yaw_control_no_multisphere_first_cart",
+    core: "solid_S3_preferred_unqualified_first_core_S4_optional_comparator_rings_and_perforated_spheres_historical_or_later_controls",
     fluid: "new_bottle_and_material_inputs_not_yet_measured",
-    drives: ["proposed_overhead_lift", "conditional_independent_side_windings", "stir_plate_off_by_default"],
-    temperatureSensors: "no_stage_A_thermistor_one_conditional_stage_B_coil_case_thermistor_fluid_temperature_method_still_needed",
+    drives: ["unqualified_dry_overhead_bias_plus_trim_lift_candidate", "conditional_independent_side_windings_later", "stir_plate_off_by_default"],
+    temperatureSensors: "candidate_coil_case_thermistor_only_fluid_temperature_method_still_needed",
     prepurchaseProtocolIds: ["untethered-solar-field-prepurchase/1", "untethered-dynamo-flow-prepurchase/1"],
     theoryBadgeIds: ["lab.ferrofluid.apparatus_field", "lab.ferrofluid.core_force_balance", "lab.ferrofluid.two_phase_interface", "lab.ferrofluid.bulk_thermal_response", "lab.ferrofluid.energy_ledger", "lab.ferrofluid.relative_axis_response"],
-    sourceRefs: ["docs/research/star-watcher-ferrofluid-sun-apparatus-goal-v1.md", "docs/research/star-watcher-untethered-ferrofluid-core-apparatus-plan-v1.md", "docs/research/star-watcher-untethered-solar-field-purchase-gate-v1.md", "docs/research/star-watcher-untethered-dynamo-flow-feasibility-v1.md"],
+    sourceRefs: ["docs/research/star-watcher-ferrofluid-sun-apparatus-goal-v1.md", "docs/research/star-watcher-ferrofluid-core-purchase-decision-v1.md", "docs/research/star-watcher-ferrofluid-surface-mode-workstation-goal-v1.md", "docs/research/star-watcher-untethered-ferrofluid-core-apparatus-plan-v1.md", "docs/research/star-watcher-untethered-solar-field-purchase-gate-v1.md", "docs/research/star-watcher-untethered-dynamo-flow-feasibility-v1.md"],
   },
 } as const;
 

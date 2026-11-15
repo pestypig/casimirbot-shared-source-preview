@@ -23,6 +23,8 @@ import { buildProbabilityTerrainV1 } from "../probability-terrain";
 import { buildHelixPhysicsAtlasV1 } from "./physics-atlas-blocks";
 import { resolvePhysicsAtlasLens } from "./physics-atlas-lens";
 import { buildTheoryBiomeLayoutV1 } from "./theory-biome-layout";
+import { inspectTheoryGenerativeConnections } from "./theory-generative-connection-leads";
+import { inspectSpinEnsembleReductionLeads } from "./theory-reduction-arrow-pilot";
 import {
   locateTheoryBadges,
   traceTheoryBadgeConnections,
@@ -41,6 +43,8 @@ export type BuildTheoryContextReflectionInput = {
   resolutionMode?: TheoryContextReflectionResolutionMode;
   source?: TheoryContextReflectionSource;
   limit?: number;
+  includeGenerative?: boolean;
+  includeReductionPilot?: boolean;
   generatedAt?: string;
   reflectionId?: string;
 };
@@ -1554,6 +1558,18 @@ export function buildTheoryContextReflection(
     },
     resolution,
     scientificMethod,
+    ...(args.includeGenerative ? { generative: {
+      meaning: "candidate_search_metadata_not_a_derivation_or_evidence" as const,
+      ...inspectTheoryGenerativeConnections({ graph: args.graph, selectedBadgeIds: traceTargetIds }),
+    } } : {}),
+    ...(args.includeReductionPilot ? { reductionPilot: {
+      meaning: "conditional_reduction_metadata_not_a_physical_bridge" as const,
+      arrowLeads: inspectSpinEnsembleReductionLeads({
+        graph: args.graph,
+        selectedBadgeIds: sortedLookupMatches.map((match) => match.badgeId),
+        query,
+      }),
+    } } : {}),
     evidenceForAsk: {
       summary: summaryText({
         domains: inferredDomains,

@@ -14,6 +14,8 @@ export type HelixCommanderProfileLinkCode = {
   link_url: string;
   expires_at: string;
   consumed_at?: string | null;
+  /** Persisted by the trusted link writer for exact-owner retry recovery. */
+  consumed_by_profile_id?: string | null;
   created_at: string;
   single_use: true;
   credential_collection_allowed: false;

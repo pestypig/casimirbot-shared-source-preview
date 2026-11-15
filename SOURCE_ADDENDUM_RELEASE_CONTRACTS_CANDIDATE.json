@@ -1,0 +1,239 @@
+{
+  "schema": "casimirbot.shared_release_contracts_review.v1",
+  "status": "private_working_copy_not_published",
+  "public_base_head": "91913418e1348cb47d2c2460086ebf8ec4e0dc3f",
+  "canonical_base_commit": "2113d0e7547b018220da38d6adc4f36b5718fcd4",
+  "canonical_frozen_source_commit": null,
+  "files": [
+    {
+      "path": "shared/contracts/helix-realtime-stage-play.v1.ts",
+      "canonical_sha256": "bee184f82ca25d5d17447583364632d793cfe2e3c2dae7b43cd6f1b822e63701",
+      "export_sha256": "bee184f82ca25d5d17447583364632d793cfe2e3c2dae7b43cd6f1b822e63701",
+      "bytes": 12396,
+      "transformation": "identity",
+      "previous_public_sha256": "fbd02378856883b831b937948505163edcda0477f7e9550ec81dd4081fe16e5c"
+    },
+    {
+      "path": "shared/contracts/helix-realtime-worker-dispatch.v2.ts",
+      "canonical_sha256": "16a6dcaf5a91f2b523e518b5a76ea8ff94295d2d44922f138beb47734330b21b",
+      "export_sha256": "16a6dcaf5a91f2b523e518b5a76ea8ff94295d2d44922f138beb47734330b21b",
+      "bytes": 2541,
+      "transformation": "identity",
+      "previous_public_sha256": "61bf052834d8d758710008f9a013d615d5eb9df2df24759ac0c70984b6831a16"
+    },
+    {
+      "path": "shared/contracts/helix-shared-live-room-agent.v1.ts",
+      "canonical_sha256": "eacc862e7d2c2967e52abd5fd29ff6c221621418ff0be8193a3c80ad1cbd6f78",
+      "export_sha256": "eacc862e7d2c2967e52abd5fd29ff6c221621418ff0be8193a3c80ad1cbd6f78",
+      "bytes": 21508,
+      "transformation": "identity",
+      "previous_public_sha256": "1e71ba21bc086cb59410bbfea20424e015e50261abe28cb7d47ce530314d0adc"
+    },
+    {
+      "path": "shared/desktop-auth0-account-link.ts",
+      "canonical_sha256": "569a5ebe0d7c64abe53109c680d3bd65d749bafbc0b43e5dc4b0825f69efcbfd",
+      "export_sha256": "569a5ebe0d7c64abe53109c680d3bd65d749bafbc0b43e5dc4b0825f69efcbfd",
+      "bytes": 4048,
+      "transformation": "identity",
+      "previous_public_sha256": "165767bd0f6382c83f90c84a1adebd1875f4fad5e011f3a2b0da0f31548d147c"
+    },
+    {
+      "path": "shared/discord-stream-selection.ts",
+      "canonical_sha256": "d3a33cbf390102be9de279c6e8c536938adcdb9142feaa23b932360e23e31593",
+      "export_sha256": "d3a33cbf390102be9de279c6e8c536938adcdb9142feaa23b932360e23e31593",
+      "bytes": 5715,
+      "transformation": "identity",
+      "previous_public_sha256": "cc7e62865d64755a3237e37e2c80b44273460eee75cb7ff81edfa24a9923258e"
+    },
+    {
+      "path": "shared/discord-voice-bridge.ts",
+      "canonical_sha256": "5167cf5d911065a7f2e0d770d9098205496e55661e5b39aa99dd8d317ead4f84",
+      "export_sha256": "5167cf5d911065a7f2e0d770d9098205496e55661e5b39aa99dd8d317ead4f84",
+      "bytes": 2053,
+      "transformation": "identity",
+      "previous_public_sha256": "3a95a824dce56ab2d56d572e23d877ee6d22faf702b657afc630d4c9604ac134"
+    },
+    {
+      "path": "shared/helix-agent-setup-procedure.ts",
+      "canonical_sha256": "0b95ab52589365b08bb51542563bff893b928a22bcc2384ddb9bc7dc29b2ad66",
+      "export_sha256": "0b95ab52589365b08bb51542563bff893b928a22bcc2384ddb9bc7dc29b2ad66",
+      "bytes": 16427,
+      "transformation": "identity",
+      "previous_public_sha256": "69710cfc7917f370f0652ad38ced854da8ad5fd244591d8c5da98c42bd97b943"
+    },
+    {
+      "path": "shared/helix-committed-ask-route.ts",
+      "canonical_sha256": "1eb217bd56e128f8567b7473a9394045373201d2650e7ddac9c1c5af797c0eda",
+      "export_sha256": "1eb217bd56e128f8567b7473a9394045373201d2650e7ddac9c1c5af797c0eda",
+      "bytes": 4152,
+      "transformation": "identity",
+      "previous_public_sha256": "9c7e41b349eb0e6e60d0549f02f8aab69e46719ee1f3c79099af4a228f8d4892"
+    },
+    {
+      "path": "shared/helix-connector-pairing.ts",
+      "canonical_sha256": "9388660d474ca03bcebbdd0d1aaedf7a57e4f83583847dbf9bb12d3b61730e1d",
+      "export_sha256": "9388660d474ca03bcebbdd0d1aaedf7a57e4f83583847dbf9bb12d3b61730e1d",
+      "bytes": 7792,
+      "transformation": "identity",
+      "previous_public_sha256": "d1f1c04ae2cd3e54ddfd095a45fbb16f03c3017bb03eff1eef90cff2d93b1e45"
+    },
+    {
+      "path": "shared/helix-environment-adapter-profile.ts",
+      "canonical_sha256": "a53a6039a2511413273f5f7ae0a91a43b635b9fecf47e93a3587c73bd42ae523",
+      "export_sha256": "a53a6039a2511413273f5f7ae0a91a43b635b9fecf47e93a3587c73bd42ae523",
+      "bytes": 8937,
+      "transformation": "identity",
+      "previous_public_sha256": "6531dee21fb9fa34135e59ee987870e4bdf8ff241316fc38379cbac58572a158"
+    },
+    {
+      "path": "shared/helix-environment-command.ts",
+      "canonical_sha256": "e38e629ae056dd15cbd1fb1852c9884bf2543455e6879147ae49526b91c0dfbd",
+      "export_sha256": "e38e629ae056dd15cbd1fb1852c9884bf2543455e6879147ae49526b91c0dfbd",
+      "bytes": 17414,
+      "transformation": "identity",
+      "previous_public_sha256": "21904fb2beec0d4c56bb1cf04bba35df6b0c432afdb84236c607d67f5de4a50a"
+    },
+    {
+      "path": "shared/helix-environment-connector.ts",
+      "canonical_sha256": "e87d9965fd8d276f66096799c18fddba5fa4765d84c5ce340036dcb6524bf401",
+      "export_sha256": "e87d9965fd8d276f66096799c18fddba5fa4765d84c5ce340036dcb6524bf401",
+      "bytes": 16535,
+      "transformation": "identity",
+      "previous_public_sha256": "b06d536d9b0f4696ca2f9d70608b8c0b1856b93f8fde21aff4730c4fa4a033d7"
+    },
+    {
+      "path": "shared/helix-environment-probe.ts",
+      "canonical_sha256": "4ec9e7bd98720fe7ad023dbff2a1302cb04feba80dd618e0d66fdda9818c93ec",
+      "export_sha256": "53e2c49f0b85b4ee65793cf29c260db57b45c5c9cb063007c302de4a33a430d6",
+      "bytes": 6071,
+      "transformation": "CRLF to LF",
+      "previous_public_sha256": "e949b7a20f2fd45f7de902c33ed5e16138441e6693bd04cb8d25b26e51bd6366"
+    },
+    {
+      "path": "shared/helix-environment-source-manifest.ts",
+      "canonical_sha256": "2d0a8f1459504e621b28cfc8ad0af9817c739b6ab877b0fff4c8c00f8ebd08c2",
+      "export_sha256": "0831519dd222877efd9fd14706e639c182c5023476b2cf601e4b255690f24c6f",
+      "bytes": 9012,
+      "transformation": "CRLF to LF",
+      "previous_public_sha256": "b0814bda44d40edf9fec51f38ba01d9a8f9704eb0d35d9646e965415fab8c8f8"
+    },
+    {
+      "path": "shared/helix-environment-state-snapshot.ts",
+      "canonical_sha256": "319345841ee89b1c57404364a122c00960a49c6eb6632c62cb62d823608b30df",
+      "export_sha256": "223e8dae032cf3db195e980867341d48b2375e0ce4a9bbd224bf92ee5c27fbb2",
+      "bytes": 6821,
+      "transformation": "CRLF to LF",
+      "previous_public_sha256": "eb55d0b9ca323552ad29f686f189e64becab9b0b3ad9517ffca73228b72246e2"
+    },
+    {
+      "path": "shared/helix-friends-voice-party.ts",
+      "canonical_sha256": "66a0c534e19cbe907bc7a8db3f7617002cf071402b6fbbb3ecef0d99e0aa28fd",
+      "export_sha256": "66a0c534e19cbe907bc7a8db3f7617002cf071402b6fbbb3ecef0d99e0aa28fd",
+      "bytes": 6724,
+      "transformation": "identity",
+      "previous_public_sha256": "a856b7e54f096e9b88ab50d23f8afd6b5c669f393f5265382ffa3b63fd5891a7"
+    },
+    {
+      "path": "shared/helix-hosted-room-instruction.ts",
+      "canonical_sha256": "036911883f028ffbd8b5b038ad262f05e3671c12aa2b3bfd7690ffa38d639321",
+      "export_sha256": "036911883f028ffbd8b5b038ad262f05e3671c12aa2b3bfd7690ffa38d639321",
+      "bytes": 2663,
+      "transformation": "identity",
+      "previous_public_sha256": "e49487f732fe6cf4d3a5f95ee9c0268b91a7cd707e3690dd5416724272856adb"
+    },
+    {
+      "path": "shared/helix-native-hosted-room-mission.ts",
+      "canonical_sha256": "fc9a098dedb5c771661996dcd988e2ccc61739659110aa29b693cfcf1fda0be0",
+      "export_sha256": "fc9a098dedb5c771661996dcd988e2ccc61739659110aa29b693cfcf1fda0be0",
+      "bytes": 3009,
+      "transformation": "identity",
+      "previous_public_sha256": "c87fa74e13918cc61b775c35e047aa53b218d8b24db8de1683d5caa6f529c0cd"
+    },
+    {
+      "path": "shared/helix-native-hosted-room-results.ts",
+      "canonical_sha256": "94a0763be53ad5fdc994d4532fc9545694649a9f09e921da052cc726f71cbf47",
+      "export_sha256": "94a0763be53ad5fdc994d4532fc9545694649a9f09e921da052cc726f71cbf47",
+      "bytes": 4258,
+      "transformation": "identity",
+      "previous_public_sha256": "a045dafc0c15141e3e3677a53edb15d9e3a3d62cc887190a554c4a1c516c4816"
+    },
+    {
+      "path": "shared/helix-reasoning-task-binding.ts",
+      "canonical_sha256": "2f768145591b979a5b70f560cdbef758dd76d9c4f93f606110f229624af4b4ce",
+      "export_sha256": "2f768145591b979a5b70f560cdbef758dd76d9c4f93f606110f229624af4b4ce",
+      "bytes": 3950,
+      "transformation": "identity",
+      "previous_public_sha256": "895cee95c59e07ce7e487f98fc1f790cab6ec511c0825cf892f5b92d6a0214e8"
+    },
+    {
+      "path": "shared/helix-room-source-ingress.ts",
+      "canonical_sha256": "ecacf7f82130cf38939592b29414730c41fd85100e7978e0901418ce8ff2040f",
+      "export_sha256": "ecacf7f82130cf38939592b29414730c41fd85100e7978e0901418ce8ff2040f",
+      "bytes": 6607,
+      "transformation": "identity",
+      "previous_public_sha256": "0f29012ce34ee86ea356dd930236882346dff1f890a165e62d2c1091936fb38c"
+    },
+    {
+      "path": "shared/helix-shared-realtime-room.ts",
+      "canonical_sha256": "288d090858430e955945d747143d6242a2c167cd62d1d2445ff1e5d45694a7b8",
+      "export_sha256": "288d090858430e955945d747143d6242a2c167cd62d1d2445ff1e5d45694a7b8",
+      "bytes": 11860,
+      "transformation": "identity",
+      "previous_public_sha256": "3bbea64c2386370057bf6c29b02e5a1e9fa62cc4de6c308a1e8c3314ce522c90"
+    },
+    {
+      "path": "shared/managed-ai-device-link.ts",
+      "canonical_sha256": "5f327b475c537d64bd9c4fc6e5db95839a2324c205b1dc1299d958c89738c98e",
+      "export_sha256": "50e3d09716d78215fbbd74c6945ce47741543a062babb9217e4eeed2c2c969fa",
+      "bytes": 1467,
+      "transformation": "CRLF to LF",
+      "previous_public_sha256": "a071fa7af3b44d4189b98f95a75719d4a0852c192f66b09ee84031a8e6174d89"
+    },
+    {
+      "path": "shared/helix-friend-stream.ts",
+      "canonical_sha256": "65a1d322efdbcb9c7272c90b15aea63ef563704bc601a805e19760fa39f1164d",
+      "export_sha256": "65a1d322efdbcb9c7272c90b15aea63ef563704bc601a805e19760fa39f1164d",
+      "bytes": 4101,
+      "transformation": "identity",
+      "previous_public_sha256": null
+    },
+    {
+      "path": "shared/helix-native-reviewed-build-plan.ts",
+      "canonical_sha256": "20b97febac849a37825946c08dbf16153af7ff7ea9e5738d9570f6f25b7ba28c",
+      "export_sha256": "20b97febac849a37825946c08dbf16153af7ff7ea9e5738d9570f6f25b7ba28c",
+      "bytes": 2365,
+      "transformation": "identity",
+      "previous_public_sha256": null
+    }
+  ],
+  "held": [
+    {
+      "path": "shared/helix-account-session.ts",
+      "canonical_sha256": "95bac3e720b835a0e8433194462cc5fa8ad0a6bb7ca9d2b2ccc6c54acded0521",
+      "hold_reason": "Expanded ordinary-account policy requires review of its generated panel catalog dependency and matching server admission evidence."
+    },
+    {
+      "path": "shared/theory/helix-theory-badge-graph.ts",
+      "canonical_sha256": "98fe231914266ffa731dd3e727497945b16be306fbcb2918a58159b690b8fe49",
+      "hold_reason": "New research-badge imports require their own first-party, dependency and claim-boundary review."
+    },
+    {
+      "path": "shared/helix-physical-units.ts",
+      "canonical_sha256": "0a8750ac656d51974f68e6289d0ee15a182899f0aa5fb08a3a108198c91edfd6",
+      "hold_reason": "Two new unit definitions retained for scientific-source review alongside their dimension dependencies."
+    },
+    {
+      "path": "shared/workstation-dynamic-tools.ts",
+      "canonical_sha256": "e094f0396ab3745fee0599d789bd69f8cfa43efc84663a1e9ca94745d3ecf5bf",
+      "hold_reason": "New Physics Glyph command schema dependency requires full artifact contract review."
+    }
+  ],
+  "precedence": "This proposal supersedes the prior Friends two-file candidate for listed paths only. All other public files retain their older published provenance.",
+  "review": "Changed hunks of the 23 previously public files read; the two added schema files read completely. Contracts, fixed guidance and schema logic only; actual account, room, provider and game authority remain in separately reviewed implementations.",
+  "limits": [
+    "Full current shared tree is not synchronized. Post-R378 setup/resident work and held dependencies remain separately reviewed.",
+    "Not a runnable SDK, service deployment, installed qualification or live account assurance.",
+    "No external dependency packages or private canonical Git history exported.",
+    "Canonical source freeze and exact publication review remain pending."
+  ]
+}

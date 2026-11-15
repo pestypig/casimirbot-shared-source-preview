@@ -1387,7 +1387,7 @@ export type StagePlayLiveSourceImmersionStateV1 = {
   } | null;
   lastValidation?: {
     validationId: string;
-    priorPredictionId: string;
+    priorPredictionId?: string | null;
     result: StagePlayLiveSourceImmersionPredictionValidationResultV1;
     evidenceSummary: string;
   } | null;

@@ -1,0 +1,255 @@
+{
+  "schema": "casimirbot.theory_graph_source_review.v1",
+  "status": "private_working_copy_not_published",
+  "public_base_head": "91913418e1348cb47d2c2460086ebf8ec4e0dc3f",
+  "canonical_base_commit": "2113d0e7547b018220da38d6adc4f36b5718fcd4",
+  "canonical_frozen_source_commit": null,
+  "files": [
+    {
+      "path": "shared/theory/helix-theory-badge-graph.ts",
+      "canonical_sha256": "98fe231914266ffa731dd3e727497945b16be306fbcb2918a58159b690b8fe49",
+      "export_sha256": "98fe231914266ffa731dd3e727497945b16be306fbcb2918a58159b690b8fe49",
+      "bytes": 48998,
+      "transformation": "identity",
+      "previous_public_sha256": "47f78d71ae717cfe49e5b24afa8a5526aad943a25f5179e5895fb65e85c3b4ad"
+    },
+    {
+      "path": "shared/contracts/theory-badge-graph.v1.ts",
+      "canonical_sha256": "00ec85a28c8c0617283d4fafe7928f3ae2525c7d75e8fc82cd924b5d673595c1",
+      "export_sha256": "00ec85a28c8c0617283d4fafe7928f3ae2525c7d75e8fc82cd924b5d673595c1",
+      "bytes": 33995,
+      "transformation": "identity",
+      "previous_public_sha256": "334b0b49e6297e5aada5ad45a4e94c70be1d26fc7a528223c05b533889d97f95"
+    },
+    {
+      "path": "shared/theory/physics-glyph-language-v2-badges.ts",
+      "canonical_sha256": "172ec3129e5031cf5c5a31a88d203bff8d69c0a616cdd61240578d5053bcb5c6",
+      "export_sha256": "172ec3129e5031cf5c5a31a88d203bff8d69c0a616cdd61240578d5053bcb5c6",
+      "bytes": 2577,
+      "transformation": "identity",
+      "previous_public_sha256": null
+    },
+    {
+      "path": "shared/theory/casimir-cavity-theory-badges.ts",
+      "canonical_sha256": "f728d494a4e9d0ec828f329b37f95f775d04d1ec3d8cbc0646718b861e0235b0",
+      "export_sha256": "f728d494a4e9d0ec828f329b37f95f775d04d1ec3d8cbc0646718b861e0235b0",
+      "bytes": 53170,
+      "transformation": "identity",
+      "previous_public_sha256": "2b5ff48f58cc9a718d7ca66b0fae83784339742163c79f8be4cbc6ca3c840e04"
+    },
+    {
+      "path": "shared/theory/tokamak-plasma-theory-badges.ts",
+      "canonical_sha256": "12866807cd38a0c96972eea880e08d289bab0e1356cbf7a6dc268119d7f83a0a",
+      "export_sha256": "12866807cd38a0c96972eea880e08d289bab0e1356cbf7a6dc268119d7f83a0a",
+      "bytes": 32103,
+      "transformation": "identity",
+      "previous_public_sha256": "19ab09e178cd50d2d9166c8b6ae7d8f745573316bfa9424167fc240a7ee48166"
+    },
+    {
+      "path": "shared/theory/galactic-dynamics-theory-badges.ts",
+      "canonical_sha256": "f007772617b687aa8ae5e2301d619fe4e33aba71ee455b857b973101b9bbb0f3",
+      "export_sha256": "f007772617b687aa8ae5e2301d619fe4e33aba71ee455b857b973101b9bbb0f3",
+      "bytes": 28952,
+      "transformation": "identity",
+      "previous_public_sha256": "2874f8764771bf07dc60dee2f1f379d9180ba8b8942c866c50dbd1595525e15c"
+    },
+    {
+      "path": "shared/theory/curvature-collapse-theory-badges.ts",
+      "canonical_sha256": "33abddcf053395b3719929667b607dc82da24dc4f19e7cb27686f18d7daa47d7",
+      "export_sha256": "33abddcf053395b3719929667b607dc82da24dc4f19e7cb27686f18d7daa47d7",
+      "bytes": 50371,
+      "transformation": "identity",
+      "previous_public_sha256": "594eb258cf599ca7c65d5093e6b8ee6df522c0268e12e06753b2aacc8dd03319"
+    },
+    {
+      "path": "shared/theory/atomic-emission-hydrogen-theory-badges.ts",
+      "canonical_sha256": "510db59cba4ca45365954917213e62d49e6ae305f535ce8d0ca5fd1c782e66a3",
+      "export_sha256": "510db59cba4ca45365954917213e62d49e6ae305f535ce8d0ca5fd1c782e66a3",
+      "bytes": 8212,
+      "transformation": "identity",
+      "previous_public_sha256": null
+    },
+    {
+      "path": "shared/theory/atomic-procedural-e1-theory-badges.ts",
+      "canonical_sha256": "0ac4009210f933e235a093660a85b06caa6506cb3220fa8ac2561c6bd1f67db9",
+      "export_sha256": "0ac4009210f933e235a093660a85b06caa6506cb3220fa8ac2561c6bd1f67db9",
+      "bytes": 4003,
+      "transformation": "identity",
+      "previous_public_sha256": null
+    },
+    {
+      "path": "shared/theory/hydrogen-gas-response-theory-badges.ts",
+      "canonical_sha256": "82f7ba488a0eb930211c347bccad652e683af41b525f84a002e9d25b71f9d8dd",
+      "export_sha256": "82f7ba488a0eb930211c347bccad652e683af41b525f84a002e9d25b71f9d8dd",
+      "bytes": 6438,
+      "transformation": "identity",
+      "previous_public_sha256": null
+    },
+    {
+      "path": "shared/theory/ferrofluid-thermal-apparatus-theory-badges.ts",
+      "canonical_sha256": "16d53ed0475ce2d287bafdc6ab0dcf2809b0719a4896b55887dafc3bddaa952a",
+      "export_sha256": "16d53ed0475ce2d287bafdc6ab0dcf2809b0719a4896b55887dafc3bddaa952a",
+      "bytes": 30731,
+      "transformation": "identity",
+      "previous_public_sha256": "401843ea0c31dd4f36c28c96cbbf475924f0e82c6bca3b9c066ec373fa228911"
+    },
+    {
+      "path": "shared/theory/ferrofluid-exterior-field-theory-badges.ts",
+      "canonical_sha256": "706a3b265c44a0ec6dc0c1beb4331f8280c6797161fb5679bdee6df87df3e12e",
+      "export_sha256": "706a3b265c44a0ec6dc0c1beb4331f8280c6797161fb5679bdee6df87df3e12e",
+      "bytes": 8516,
+      "transformation": "identity",
+      "previous_public_sha256": null
+    },
+    {
+      "path": "shared/theory/one-electron-5d-spin-theory-badges.ts",
+      "canonical_sha256": "d00d8da3e686105f89b53ea23aff743a51260a7194d32b2bee3d2fdb72535f6d",
+      "export_sha256": "d00d8da3e686105f89b53ea23aff743a51260a7194d32b2bee3d2fdb72535f6d",
+      "bytes": 11728,
+      "transformation": "identity",
+      "previous_public_sha256": null
+    },
+    {
+      "path": "shared/theory/electron-r2-neutrino-bridge-theory-badges.ts",
+      "canonical_sha256": "6ffee9711b55ef11a36fe4f4e781e8c130e8370fe3ec2cd9cbf41385b4eaaf34",
+      "export_sha256": "6ffee9711b55ef11a36fe4f4e781e8c130e8370fe3ec2cd9cbf41385b4eaaf34",
+      "bytes": 38736,
+      "transformation": "identity",
+      "previous_public_sha256": null
+    },
+    {
+      "path": "shared/theory/quantum-entanglement-causal-information-theory-badges.ts",
+      "canonical_sha256": "0d21fa247fed960d3128bb0b1fe2a8b07cd11a9f62558c3a64ed1e6a26588b05",
+      "export_sha256": "0d21fa247fed960d3128bb0b1fe2a8b07cd11a9f62558c3a64ed1e6a26588b05",
+      "bytes": 24427,
+      "transformation": "identity",
+      "previous_public_sha256": null
+    },
+    {
+      "path": "shared/theory/geomagnetic-radical-pair-theory-badges.ts",
+      "canonical_sha256": "bdbab9234e99565093b536a9e326462b170b7dd94b93a8f1c3e31c6148d64b05",
+      "export_sha256": "bdbab9234e99565093b536a9e326462b170b7dd94b93a8f1c3e31c6148d64b05",
+      "bytes": 11509,
+      "transformation": "identity",
+      "previous_public_sha256": null
+    },
+    {
+      "path": "shared/theory/electron-fusion-dipole-theory-badges.ts",
+      "canonical_sha256": "eb9ed5cec01094abb14f9f75760c67e3c012ec466331fa07e3cc6e4fb5089b7f",
+      "export_sha256": "a8c95e11d74dfa125c08dfab99268a7f22e9cae584766d44b0058bf2a93efe31",
+      "bytes": 1318073,
+      "transformation": "CRLF to LF",
+      "previous_public_sha256": null
+    },
+    {
+      "path": "shared/theory/electron-neutron-beta-theory-badges.ts",
+      "canonical_sha256": "72bd8b5db14b6ee9d7f799240df34fff51386f3ee99a2a46c049511a9cd28a71",
+      "export_sha256": "72bd8b5db14b6ee9d7f799240df34fff51386f3ee99a2a46c049511a9cd28a71",
+      "bytes": 453630,
+      "transformation": "identity",
+      "previous_public_sha256": null
+    },
+    {
+      "path": "shared/theory/electron-neutron-bound-beta-theory-badges.ts",
+      "canonical_sha256": "bb3b4b1d3cf718f093ac3350ed607d77917276681ca4428051be3d970ac37c31",
+      "export_sha256": "bb3b4b1d3cf718f093ac3350ed607d77917276681ca4428051be3d970ac37c31",
+      "bytes": 22498,
+      "transformation": "identity",
+      "previous_public_sha256": null
+    },
+    {
+      "path": "shared/theory/solar-tsi-neutrino-observable-badges.ts",
+      "canonical_sha256": "52ebe8afd3091505a932f5be3943c5a8a2124ab1aa428f7749f95688ad37bf06",
+      "export_sha256": "52ebe8afd3091505a932f5be3943c5a8a2124ab1aa428f7749f95688ad37bf06",
+      "bytes": 5813,
+      "transformation": "identity",
+      "previous_public_sha256": null
+    },
+    {
+      "path": "shared/theory/gp-cross-scale-congruence-theory-badges.ts",
+      "canonical_sha256": "ee831fb70276303f644e2c2e95847f7c56b443fda78b1e77eb457be7f749a78c",
+      "export_sha256": "ee831fb70276303f644e2c2e95847f7c56b443fda78b1e77eb457be7f749a78c",
+      "bytes": 7028,
+      "transformation": "identity",
+      "previous_public_sha256": null
+    },
+    {
+      "path": "shared/theory/theory-monomial-proposer.ts",
+      "canonical_sha256": "5262096babb6de28ff7e3a9c0d316163c302a85c09da49e2b34e228c32a5af36",
+      "export_sha256": "5262096babb6de28ff7e3a9c0d316163c302a85c09da49e2b34e228c32a5af36",
+      "bytes": 44902,
+      "transformation": "identity",
+      "previous_public_sha256": null
+    }
+  ],
+  "review": {
+    "complete_new_file_reads": [
+      "shared/theory/physics-glyph-language-v2-badges.ts",
+      "shared/theory/atomic-emission-hydrogen-theory-badges.ts",
+      "shared/theory/atomic-procedural-e1-theory-badges.ts",
+      "shared/theory/hydrogen-gas-response-theory-badges.ts",
+      "shared/theory/ferrofluid-exterior-field-theory-badges.ts",
+      "shared/theory/one-electron-5d-spin-theory-badges.ts",
+      "shared/theory/electron-r2-neutrino-bridge-theory-badges.ts",
+      "shared/theory/quantum-entanglement-causal-information-theory-badges.ts",
+      "shared/theory/geomagnetic-radical-pair-theory-badges.ts",
+      "shared/theory/electron-neutron-bound-beta-theory-badges.ts",
+      "shared/theory/solar-tsi-neutrino-observable-badges.ts",
+      "shared/theory/gp-cross-scale-congruence-theory-badges.ts",
+      "shared/theory/theory-monomial-proposer.ts"
+    ],
+    "complete_existing_changed_hunk_reads": [
+      "shared/contracts/theory-badge-graph.v1.ts",
+      "shared/theory/casimir-cavity-theory-badges.ts",
+      "shared/theory/curvature-collapse-theory-badges.ts",
+      "shared/theory/ferrofluid-thermal-apparatus-theory-badges.ts",
+      "shared/theory/galactic-dynamics-theory-badges.ts",
+      "shared/theory/helix-theory-badge-graph.ts",
+      "shared/theory/tokamak-plasma-theory-badges.ts"
+    ],
+    "structural_catalog_reviews": [
+      {
+        "path": "shared/theory/electron-fusion-dipole-theory-badges.ts",
+        "sha256": "eb9ed5cec01094abb14f9f75760c67e3c012ec466331fa07e3cc6e4fb5089b7f",
+        "manual_logic_review": "All top-level arrow helper definitions read. Catalog bodies reviewed structurally and through compiled metadata; not a line-by-line scientific derivation or literature authentication.",
+        "runtime_inputs": 1,
+        "exported_badges": 205,
+        "exported_edges": 568,
+        "all_badges_diagnostic_and_nonpromotional": true
+      },
+      {
+        "path": "shared/theory/electron-neutron-beta-theory-badges.ts",
+        "sha256": "72bd8b5db14b6ee9d7f799240df34fff51386f3ee99a2a46c049511a9cd28a71",
+        "manual_logic_review": "All top-level arrow helper definitions read. Catalog bodies reviewed structurally and through compiled metadata; not a line-by-line scientific derivation or literature authentication.",
+        "runtime_inputs": 1,
+        "exported_badges": 102,
+        "exported_edges": 227,
+        "all_badges_diagnostic_and_nonpromotional": true
+      }
+    ],
+    "method": "First-party source exposure and dependency review. Thirteen new files and seven existing changed hunks manually read. Two large catalogs checked structurally with full helper reads, bounded local control flow, isolated compilation and claim metadata inspection; their scientific prose was not reviewed line by line.",
+    "source_rights_limits": "Selected first-party code and catalog metadata only. Referenced papers, snapshots, datasets, scripts, model outputs and private history are excluded. Structural and heuristic checks cannot establish authorship or independently authenticate citations.",
+    "claims": "23 diagnosticOnly=false reference entries: 12 inherited and 11 new entanglement/causality references. All four validation/mechanism/promotion flags are false across the full graph. Source review does not authenticate empirical evidence.",
+    "classified_pattern_hits": [
+      {
+        "path": "shared/theory/electron-fusion-dipole-theory-badges.ts",
+        "category": "provider_token",
+        "line": 162,
+        "matched_value_sha256": "a1692348fabd9ba0a112c15ac7613fd66b4e813fee9815a22a8643243373da1e",
+        "disposition": "Reviewed false positive: sk- occurs within a first-party research document filename. The document title identifies Super-Kamiokande; this is a source reference, not a provider credential."
+      }
+    ],
+    "unresolved_pattern_hits": 0
+  },
+  "precedence": "Supersedes the theory graph dependency-review hold in earlier candidate addenda for this private proposal only. Previous 59 source exports are unchanged. Final source freeze and content/rights approval remain pending.",
+  "presentation_fix": "Five displayLatex strings retain TeX backslashes using String.raw. All non-display exported badge fields were compared unchanged; this is not a new mathematical relation.",
+  "locator_disposition": "Retain the existing 927-ID locator snapshot unchanged. It is not synchronized with this graph and does not authenticate graph hashes or research results.",
+  "limits": [
+    "Private source proposal only. Exact source freeze, final content/rights approval and publication remain pending.",
+    "No scientific correctness, empirical validation, physical viability, proof maturity or independent literature verification claimed.",
+    "Thirteen new files have full manual reads; two large catalog bodies have structural and metadata review, not line-by-line scientific review.",
+    "Catalog operator identifiers and source references do not include the referenced runtime calculations, datasets or evidence receipts.",
+    "Frozen Physics Glyph locator remains at 927 IDs while the graph has 958; no locator admission expansion is performed.",
+    "No standalone SDK, application build, installed release, live service or game action qualification supplied."
+  ]
+}

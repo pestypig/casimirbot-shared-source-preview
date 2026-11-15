@@ -57,7 +57,7 @@ export const helixAdapterAiActivityPageSchema = z.object({
   raw_content_included: z.literal(false),
   private_reasoning_included: z.literal(false),
 }).strict().superRefine((page, ctx) => {
-  if (page.events.some(event => !["responses_action", "adapter_action_result"].includes(event.source_kind) ||
+  if (page.events.some(event => !["responses_action", "responses_monitor", "adapter_action_result"].includes(event.source_kind) ||
       event.helix_conversation_ref !== page.helix_conversation_id ||
       event.reasoning_binding_ref !== page.reasoning_binding_id ||
       event.reasoning_binding_epoch !== page.binding_epoch ||

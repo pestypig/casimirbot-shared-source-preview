@@ -245,7 +245,7 @@ export function validateCharacterSituationComparisonV1(value: unknown): string[]
   }
   if (!Array.isArray(value.activatedProfileWeights)) issues.push("activatedProfileWeights must be an array");
   if (!Array.isArray(value.matchedRules)) issues.push("matchedRules must be an array");
-  if (!FRUITION_POSTURE_VALUES.has(value.predictedPosture)) issues.push("predictedPosture is invalid");
+  if (typeof value.predictedPosture !== "string" || !FRUITION_POSTURE_VALUES.has(value.predictedPosture)) issues.push("predictedPosture is invalid");
   if (!isRecord(value.behavioralHypothesis)) {
     issues.push("behavioralHypothesis must be an object");
   } else {

@@ -3,6 +3,14 @@ import {
   type TheoryBadgeEdgeV1,
   type TheoryBadgeV1,
 } from "../contracts/theory-badge-graph.v1";
+import { THEORY_MONOMIAL_PROPOSER_VERSION, THEORY_RADICAL_SUBSTITUTION_VERSION } from
+  "./theory-monomial-proposer";
+
+const GALACTIC_RADICAL_NOTE = "docs/research/galactic-radical-composition-pilot-20261019.md";
+const CIRCULAR_MODEL = "spherical_newtonian_circular_orbit_control";
+const CIRCULAR_STATE = "same_galaxy_radius_and_enclosed_mass_profile";
+const CIRCULAR_DOMAIN = "positive_radius_nonnegative_enclosed_mass_circular_orbit";
+const CIRCULAR_FRAME = "galactocentric_circular_orbit_frame";
 
 const GALACTIC_BOUNDARY: TheoryBadgeClaimBoundaryV1 = {
   diagnosticOnly: true,
@@ -200,10 +208,30 @@ export const GALACTIC_DYNAMICS_THEORY_BADGES: TheoryBadgeV1[] = [
         operatorKind: "scalar_expression",
         inputSymbols: ["G", "M_enc", "r_kpc"],
         outputSymbols: ["v_rot"],
+        generativeContext: {
+          parentModelId: CIRCULAR_MODEL, stateId: CIRCULAR_STATE,
+          validityDomainId: CIRCULAR_DOMAIN,
+          canonicalBindings: [
+            { symbol: "G", canonicalQuantityId: "physics.gravitational_constant", dimensionSignature: "M^-1 L^3 T^-2",
+              unit: "kpc (km/s)^2/Msun", coordinateFrame: null },
+            { symbol: "M_enc", canonicalQuantityId: "galactic.enclosed_mass_at_radius", dimensionSignature: "M",
+              unit: "Msun", coordinateFrame: CIRCULAR_FRAME },
+            { symbol: "r_kpc", canonicalQuantityId: "galactic.orbit_radius", dimensionSignature: "L",
+              unit: "kpc", coordinateFrame: CIRCULAR_FRAME },
+            { symbol: "v_rot", canonicalQuantityId: "galactic.circular_speed", dimensionSignature: "L T^-1",
+              unit: "km/s", coordinateFrame: CIRCULAR_FRAME },
+          ],
+          approximationErrorExpression: null, operatorRef: THEORY_RADICAL_SUBSTITUTION_VERSION,
+        },
       },
     ],
     units: [{ symbol: "v_rot", unit: "km/s", quantity: "speed", dimensionSignature: "L T^-1" }],
     assumptions: ["Reduced circular-orbit control row.", "Mass model and radius units must be explicit."],
+    observables: [{ id: "galactic.observable.circular_speed", canonicalObservableId: "galactic.observable.circular_speed",
+      symbol: "v_rot", quantity: "Circular speed of a specified tracer at one galactocentric radius",
+      mathematicalType: "scalar", unit: "km/s", dimensionSignature: "L T^-1",
+      coordinateFrame: CIRCULAR_FRAME, operationalDefinitionRef: GALACTIC_RADICAL_NOTE,
+      responseModelRef: GALACTIC_RADICAL_NOTE }],
     calculatorPayloads: [
       payload({
         id: "galactic_circular_velocity_payload",
@@ -214,6 +242,9 @@ export const GALACTIC_DYNAMICS_THEORY_BADGES: TheoryBadgeV1[] = [
     ],
     sourceRefs: [
       repoRef("shared/starsim-galactic-rotation-controls.ts", "baryonic_newtonian", "Baryonic Newtonian control model."),
+      { kind: "literature_ref", path: "https://openstax.org/books/university-physics-volume-1/pages/13-4-satellite-orbits-and-energy",
+        note: "Circular-orbit Newtonian relation; this source does not establish a spherical galaxy model for an observed system." },
+      docRef(GALACTIC_RADICAL_NOTE, "conditional-radical-composition"),
     ],
     hintKeys: {
       subjects: ["galactic", "rotation_curve", "newtonian", "gravity"],
@@ -244,10 +275,29 @@ export const GALACTIC_DYNAMICS_THEORY_BADGES: TheoryBadgeV1[] = [
         operatorKind: "scalar_expression",
         inputSymbols: ["v_rot", "r_kpc"],
         outputSymbols: ["a_c"],
+        generativeContext: {
+          parentModelId: CIRCULAR_MODEL, stateId: CIRCULAR_STATE,
+          validityDomainId: CIRCULAR_DOMAIN,
+          canonicalBindings: [
+            { symbol: "v_rot", canonicalQuantityId: "galactic.circular_speed", dimensionSignature: "L T^-1",
+              unit: "km/s", coordinateFrame: CIRCULAR_FRAME },
+            { symbol: "r_kpc", canonicalQuantityId: "galactic.orbit_radius", dimensionSignature: "L",
+              unit: "kpc", coordinateFrame: CIRCULAR_FRAME },
+            { symbol: "a_c", canonicalQuantityId: "galactic.centripetal_acceleration", dimensionSignature: "L T^-2",
+              unit: "(km/s)^2/kpc", coordinateFrame: CIRCULAR_FRAME },
+          ],
+          approximationErrorExpression: null, operatorRef: THEORY_MONOMIAL_PROPOSER_VERSION,
+        },
       },
     ],
     units: [{ symbol: "a_c", unit: "(km/s)^2/kpc", quantity: "acceleration", dimensionSignature: "L T^-2" }],
     assumptions: ["Unit conversion is explicit in downstream interpretation."],
+    observables: [{ id: "galactic.observable.centripetal_acceleration",
+      canonicalObservableId: "galactic.observable.centripetal_acceleration", symbol: "a_c",
+      quantity: "Kinematic acceleration derived from circular speed and radius",
+      mathematicalType: "scalar", unit: "(km/s)^2/kpc", dimensionSignature: "L T^-2",
+      coordinateFrame: CIRCULAR_FRAME, operationalDefinitionRef: GALACTIC_RADICAL_NOTE,
+      responseModelRef: GALACTIC_RADICAL_NOTE }],
     calculatorPayloads: [
       payload({
         id: "galactic_centripetal_acceleration_payload",
@@ -257,7 +307,10 @@ export const GALACTIC_DYNAMICS_THEORY_BADGES: TheoryBadgeV1[] = [
       }),
     ],
     sourceRefs: [
-      repoRef("shared/starsim-galactic-rotation-controls.ts", "mond_low_acceleration", "Low-acceleration control-model context."),
+      repoRef("shared/starsim-galactic-rotation-controls.ts", "baryonic_newtonian", "Baryonic Newtonian null-model context; this runtime accepts supplied velocities rather than deriving the circular-orbit equation."),
+      { kind: "literature_ref", path: "https://openstax.org/books/university-physics-volume-1/pages/13-4-satellite-orbits-and-energy",
+        note: "Centripetal acceleration and circular-orbit Newtonian balance; no galaxy observation is inferred." },
+      docRef(GALACTIC_RADICAL_NOTE, "conditional-radical-composition"),
     ],
     hintKeys: {
       subjects: ["galactic", "rotation_curve", "acceleration", "low_acceleration"],

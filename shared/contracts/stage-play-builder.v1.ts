@@ -297,9 +297,8 @@ export function normalizeStagePlayGraphDraftV1(value: unknown): {
       });
     }
   }
-  const checkpoint = isRecord(candidate.checkpointPolicy ?? candidate.checkpoint_policy)
-    ? candidate.checkpointPolicy ?? candidate.checkpoint_policy as Record<string, unknown>
-    : {};
+  const checkpointCandidate = candidate.checkpointPolicy ?? candidate.checkpoint_policy;
+  const checkpoint = isRecord(checkpointCandidate) ? checkpointCandidate : {};
   const draft: StagePlayGraphDraftV1 = {
     artifactId: STAGE_PLAY_GRAPH_DRAFT_ARTIFACT_ID,
     schemaVersion: STAGE_PLAY_GRAPH_DRAFT_SCHEMA_VERSION,

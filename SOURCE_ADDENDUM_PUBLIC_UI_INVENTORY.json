@@ -1,0 +1,38 @@
+{
+  "observed_at": "2026-11-15T05:38:11.025247+00:00",
+  "status": "reviewed unpublished source proposal",
+  "canonical_base_commit": "2113d0e7547b018220da38d6adc4f36b5718fcd4",
+  "source_identity": "Recorded dirty main source; not a clean build of the base commit. Exact source/export hashes below.",
+  "scope": "Current public UI control identity and descriptive metadata reconciliation; no new gateway, route, account or game permission.",
+  "transformation": "CRLF normalized to LF only.",
+  "rights_review": "First-party modifications to existing selected CasimirBot source. No new dependencies, assets, datasets, private history, user fixtures or third-party copied content in this delta. Existing omissions and notices remain.",
+  "checks": [
+    "88 focused canonical tests pass; 16 inventory tests rerun after test typing correction.",
+    "Tooling compiler passes; all 66 annotated component syntax/behavior-source checks pass.",
+    "Three existing route authority bindings unchanged."
+  ],
+  "maturity": "Source-only preview; no installed, signed, public deployment or scientific maturity claim.",
+  "files": [
+    {
+      "path": "shared/__tests__/helix-public-ui-control-inventory.test.ts",
+      "previous_export_sha256": "684168e59dd486f8ecce31abc0ce641200c992519a27cb7eaacbdf33e47a73b4",
+      "canonical_sha256": "8526284b4bfd7aa1e864dd4bef14ef43823056cc45bafa97d29a853881876ac7",
+      "export_sha256": "ce9f05efde028754c539fb7b92636f593c3eb78cb68240825f99f99752836fa4",
+      "metadata_only_component": false
+    },
+    {
+      "path": "shared/__tests__/helix-reasoning-binding-public-controls.test.ts",
+      "previous_export_sha256": "84343a139ca7cc6d726927d0b943ff3a9d34bc4b45f4a6265e41487582b77bf9",
+      "canonical_sha256": "e659403de50450ee6fc69aa713fa3aef6360384dc164e04cdb5d68018169b1ef",
+      "export_sha256": "e659403de50450ee6fc69aa713fa3aef6360384dc164e04cdb5d68018169b1ef",
+      "metadata_only_component": false
+    },
+    {
+      "path": "shared/helix-public-ui-control-catalog.generated.ts",
+      "previous_export_sha256": "fa2588cf94b6e4e582769555d1e2e388f0a58f06296e5393fcdf42dcf2f569f1",
+      "canonical_sha256": "d66aa38412ff599baeae334b47d34670ae80a6c2fcdc13e3f5eddffacab942aa",
+      "export_sha256": "d66aa38412ff599baeae334b47d34670ae80a6c2fcdc13e3f5eddffacab942aa",
+      "metadata_only_component": false
+    }
+  ]
+}

@@ -1,4 +1,4 @@
-import { HELIX_USER_WORKSTATION_PANEL_IDS } from "./helix-account-session";
+import { HELIX_USER_DISCOVERABLE_WORKSTATION_PANEL_IDS } from "./helix-account-session";
 
 export const HELIX_PUBLIC_UI_SURFACE_CATALOG_SCHEMA =
   "helix.public_ui_surface_catalog.v1" as const;
@@ -39,7 +39,7 @@ export type HelixPublicUiSurfaceCatalogEntry = {
   surface_id: string;
   family: HelixPublicUiSurfaceFamily;
   account_scope: HelixPublicUiAccountScope;
-  panel_id?: (typeof HELIX_USER_WORKSTATION_PANEL_IDS)[number];
+  panel_id?: (typeof HELIX_USER_DISCOVERABLE_WORKSTATION_PANEL_IDS)[number];
   description: string;
 };
 
@@ -83,7 +83,7 @@ export type HelixPublicUiMcpBinding = {
 };
 
 const PUBLIC_PANEL_SURFACES: HelixPublicUiSurfaceCatalogEntry[] =
-  HELIX_USER_WORKSTATION_PANEL_IDS.map((panelId) => ({
+  HELIX_USER_DISCOVERABLE_WORKSTATION_PANEL_IDS.map((panelId) => ({
     surface_id: `workstation.panel.${panelId}`,
     family: "workstation_panel",
     account_scope: "user",

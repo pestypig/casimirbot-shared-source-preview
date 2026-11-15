@@ -1,0 +1,25 @@
+{
+  "observed_at": "2026-11-14T06:19:42.266130+00:00",
+  "public_base_head": "91913418e1348cb47d2c2460086ebf8ec4e0dc3f",
+  "files": [
+    {
+      "path": "shared/contracts/solar-flare-observable-contract.v1.ts",
+      "canonical_sha256": "ca76bc52d7d9617c919d2e1bc6d329c2a84eb9c74c6986f3572d39d3a78ffb0a",
+      "export_sha256": "ca76bc52d7d9617c919d2e1bc6d329c2a84eb9c74c6986f3572d39d3a78ffb0a",
+      "previous_public_sha256": "c0e979222fd4d67e3fe6b14054dee73d4ea98ae3b1c11697281dccc6785d1f2d",
+      "bytes": 3743,
+      "transformation": "identity"
+    }
+  ],
+  "unchanged_reviewed_files": [],
+  "validation_tests": [],
+  "classification": "presentation and evidence normalization",
+  "review": [
+    "Widen four literal-inferred React state types to number, preserving defaults, callbacks and emitted JavaScript.",
+    "Explicitly narrow a Map lookup from badge-or-undefined before reading its display level.",
+    "Normalize an absent optional frontier seed to undefined; both downstream consumers retain the same nullish default. No tool admission, execution policy, search calculations or authority changes.",
+    "Omit only the generic schema discriminator before declaring the existing solar-specific discriminator. All other inherited fields and runtime bytes remain unchanged."
+  ],
+  "source_frozen": false,
+  "published": false
+}

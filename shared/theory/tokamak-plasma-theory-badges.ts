@@ -12,6 +12,18 @@ const TOKAMAK_BOUNDARY: TheoryBadgeClaimBoundaryV1 = {
   promotionAllowed: false,
 };
 
+const BETA_SOURCE = "https://www-pub.iaea.org/mtcd/publications/pdf/csp_001c/pdf/ov2_5.pdf";
+const BETA_PROTOCOL = "docs/research/cross-scale-generative-theory-graph-proposal-20261016.md";
+const BETA_MODEL = "reduced_local_tokamak_plasma_beta";
+const BETA_STATE = "one_local_plasma_and_magnetic_field_state";
+const BETA_DOMAIN = "positive_nonzero_local_magnetic_pressure";
+const BETA_FRAME = "local_plasma_frame";
+const betaBind = (symbol: string, canonicalQuantityId: string, dimensionSignature: string,
+  unit: string, coordinateFrame: string | null = null) => ({
+  symbol, canonicalQuantityId, dimensionSignature, unit, coordinateFrame,
+});
+const magneticPressureBinding = betaBind("p_B", "tokamak.magnetic_pressure", "M L^-1 T^-2", "Pa", BETA_FRAME);
+
 const repoRef = (path: string, id?: string, note?: string): TheoryBadgeV1["sourceRefs"][number] => ({
   kind: "repo_module",
   path,
@@ -66,6 +78,15 @@ export const TOKAMAK_PLASMA_THEORY_BADGES: TheoryBadgeV1[] = [
         operatorKind: "scalar_expression",
         inputSymbols: ["B_T", "mu0"],
         outputSymbols: ["p_B"],
+        generativeContext: {
+          parentModelId: BETA_MODEL, stateId: BETA_STATE, validityDomainId: BETA_DOMAIN,
+          approximationErrorExpression: null, operatorRef: "theory-monomial-proposer/v1",
+          canonicalBindings: [
+            betaBind("B_T", "tokamak.magnetic_field", "M T^-2 I^-1", "T", BETA_FRAME),
+            betaBind("mu0", "physics.vacuum_permeability", "M L T^-2 I^-2", "N/A^2"),
+            { ...magneticPressureBinding },
+          ],
+        },
       },
     ],
     units: [
@@ -73,7 +94,8 @@ export const TOKAMAK_PLASMA_THEORY_BADGES: TheoryBadgeV1[] = [
       { symbol: "B_T", unit: "T", quantity: "magnetic_field", dimensionSignature: "M T^-2 I^-1" },
       { symbol: "mu0", unit: "N/A^2", quantity: "vacuum_permeability", dimensionSignature: "M L T^-2 I^-2" },
     ],
-    assumptions: ["Reduced scalar pressure proxy.", "Does not solve MHD equilibrium."],
+    assumptions: ["Reduced scalar pressure proxy.", "Does not solve MHD equilibrium.",
+      "The field magnitude and pressure must refer to one local state and frame; this is not a volume-averaged or normalized beta."],
     calculatorPayloads: [
       payload({
         id: "tokamak_magnetic_pressure_payload",
@@ -85,7 +107,15 @@ export const TOKAMAK_PLASMA_THEORY_BADGES: TheoryBadgeV1[] = [
     sourceRefs: [
       repoRef("shared/tokamak-energy-field.ts", "TokamakRZEnergySnapshot", "RZ energy fields include magnetic-energy-density channels."),
       repoRef("shared/tokamak-stability-proxies.ts", "TokamakStabilityMetrics", "Stability proxy fields include reduced diagnostic metrics."),
+      { kind: "literature_ref", id: BETA_SOURCE, path: BETA_SOURCE,
+        note: "IAEA START study defines central beta using plasma pressure and magnetic field; no device data are imported here." },
+      docRef(BETA_PROTOCOL, "tokamak-beta-operational-protocol", "Conditional local beta comparison and independent test plan."),
     ],
+    observables: [{ id: "tokamak.observable.magnetic_pressure_proxy",
+      canonicalObservableId: "tokamak.observable.magnetic_pressure_proxy",
+      symbol: "p_B", quantity: "Derived local magnetic-pressure proxy", mathematicalType: "scalar",
+      unit: "Pa", dimensionSignature: "M L^-1 T^-2", coordinateFrame: BETA_FRAME,
+      operationalDefinitionRef: BETA_PROTOCOL, responseModelRef: null }],
     hintKeys: {
       subjects: ["tokamak", "plasma", "magnetic_pressure", "magnetic_field"],
       symbols: ["p_B", "B_T", "mu0"],
@@ -164,6 +194,15 @@ export const TOKAMAK_PLASMA_THEORY_BADGES: TheoryBadgeV1[] = [
         operatorKind: "scalar_expression",
         inputSymbols: ["p_Pa", "p_B"],
         outputSymbols: ["beta"],
+        generativeContext: {
+          parentModelId: BETA_MODEL, stateId: BETA_STATE, validityDomainId: BETA_DOMAIN,
+          approximationErrorExpression: null, operatorRef: "theory-monomial-proposer/v1",
+          canonicalBindings: [
+            betaBind("p_Pa", "tokamak.thermal_pressure", "M L^-1 T^-2", "Pa", BETA_FRAME),
+            { ...magneticPressureBinding },
+            betaBind("beta", "tokamak.plasma_beta", "1", "1", BETA_FRAME),
+          ],
+        },
       },
     ],
     units: [
@@ -171,7 +210,8 @@ export const TOKAMAK_PLASMA_THEORY_BADGES: TheoryBadgeV1[] = [
       { symbol: "p_Pa", unit: "Pa", quantity: "thermal_pressure", dimensionSignature: "M L^-1 T^-2" },
       { symbol: "p_B", unit: "Pa", quantity: "magnetic_pressure", dimensionSignature: "M L^-1 T^-2" },
     ],
-    assumptions: ["Reduced scalar beta row.", "Does not establish equilibrium or confinement quality."],
+    assumptions: ["Reduced scalar beta row.", "Does not establish equilibrium or confinement quality.",
+      "Thermal and magnetic pressures must be co-located and contemporaneous in one local plasma frame."],
     calculatorPayloads: [
       payload({
         id: "tokamak_beta_proxy_payload",
@@ -182,7 +222,15 @@ export const TOKAMAK_PLASMA_THEORY_BADGES: TheoryBadgeV1[] = [
     ],
     sourceRefs: [
       repoRef("shared/tokamak-stability-proxies.ts", "TokamakStabilityMetrics", "Reduced tokamak diagnostic metric context."),
+      { kind: "literature_ref", id: BETA_SOURCE, path: BETA_SOURCE,
+        note: "IAEA START study distinguishes local and average beta; only the local scalar ratio is represented." },
+      docRef(BETA_PROTOCOL, "tokamak-beta-operational-protocol", "Conditional local beta comparison and independent test plan."),
     ],
+    observables: [{ id: "tokamak.observable.local_beta_proxy",
+      canonicalObservableId: "tokamak.observable.local_beta_proxy",
+      symbol: "beta", quantity: "Derived local thermal-to-magnetic pressure ratio", mathematicalType: "scalar",
+      unit: "1", dimensionSignature: "1", coordinateFrame: BETA_FRAME,
+      operationalDefinitionRef: BETA_PROTOCOL, responseModelRef: null }],
     hintKeys: {
       subjects: ["tokamak", "plasma", "beta", "pressure"],
       symbols: ["beta", "p_Pa", "p_B"],

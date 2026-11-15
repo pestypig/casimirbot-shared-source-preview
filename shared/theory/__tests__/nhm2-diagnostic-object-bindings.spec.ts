@@ -23,3 +23,25 @@ describe("NHM2 diagnostic object bindings", () => {
     expect(context.claimBoundaryNotes.join(" ")).toMatch(/do not validate NHM2/i);
   });
 });
+
+describe("NHM2 wall density bindings", () => {
+  it.each([
+    { label: "absent", required: undefined, available: undefined },
+    { label: "zero", required: 0, available: 0 },
+    { label: "negative", required: -2, available: -3 },
+    { label: "partial", required: 4, available: undefined },
+  ])("preserves $label diagnostic input without inventing a value", ({ required, available }) => {
+    const context = buildNhm2DiagnosticObjectBindings({
+      T00_wall_required: required,
+      T00_wall_available: available,
+    });
+    for (const [symbol, value] of [["T00_wall_required", required], ["T00_wall_available", available]] as const) {
+      expect(Object.hasOwn(context.variableBindings, symbol)).toBe(value !== undefined);
+      expect(context.variableBindings[symbol]).toBe(value);
+      expect(context.observables[symbol]).toBe(value ?? null);
+      expect(context.units[symbol]).toBe("J/m^3");
+    }
+    expect(context.source).toBe("manual");
+    expect(context.claimBoundaryNotes.join(" ")).toMatch(/do not validate NHM2/i);
+  });
+});

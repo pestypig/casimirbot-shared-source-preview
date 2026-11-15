@@ -199,7 +199,7 @@ export type BuildTheoryFrontierSearchV1Input = Omit<
   generatedAt?: string;
   scholarlyLookupRequests?: TheoryFrontierScholarlyLookupRequestV1[];
   stageTrace?: TheoryFrontierSearchStageTraceV1;
-  optimization?: Partial<TheoryFrontierSearchOptimizationV1> & {
+  optimization?: Partial<Omit<TheoryFrontierSearchOptimizationV1, "candidateBudget">> & {
     candidateBudget?: Partial<TheoryFrontierSearchOptimizationV1["candidateBudget"]>;
   };
   summary?: Partial<TheoryFrontierSearchV1["summary"]>;
@@ -631,9 +631,10 @@ export function validateTheoryFrontierSearchV1(value: unknown): string[] {
       issues.push("stageTrace.proceduralModel must be coarse_to_fine_seed_finding_precedent");
     }
     const expectedCheapFields = ["scale_envelope", "domain", "fidelity", "semantic_chunk", "claim_pressure"];
+    const cheapBiomeFields = value.stageTrace.cheapBiomeFields;
     if (
-      !Array.isArray(value.stageTrace.cheapBiomeFields) ||
-      expectedCheapFields.some((field, index) => value.stageTrace.cheapBiomeFields[index] !== field)
+      !Array.isArray(cheapBiomeFields) ||
+      expectedCheapFields.some((field, index) => cheapBiomeFields[index] !== field)
     ) {
       issues.push("stageTrace.cheapBiomeFields are invalid");
     }
@@ -645,9 +646,10 @@ export function validateTheoryFrontierSearchV1(value: unknown): string[] {
       "observable_artifact_requirements",
       "source_reference_falsifier_coverage",
     ];
+    const progressiveCongruenceFilters = value.stageTrace.progressiveCongruenceFilters;
     if (
-      !Array.isArray(value.stageTrace.progressiveCongruenceFilters) ||
-      expectedFilters.some((field, index) => value.stageTrace.progressiveCongruenceFilters[index] !== field)
+      !Array.isArray(progressiveCongruenceFilters) ||
+      expectedFilters.some((field, index) => progressiveCongruenceFilters[index] !== field)
     ) {
       issues.push("stageTrace.progressiveCongruenceFilters are invalid");
     }

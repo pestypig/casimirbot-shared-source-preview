@@ -142,17 +142,18 @@ export function validateTheoryFrontierExactContractVerificationV1(value: unknown
   if (!Array.isArray(value.issues) || !value.issues.every((issue: unknown) => typeof issue === "string")) {
     issues.push("issues must be an array of strings");
   }
-  if (!isRecord(value.checkedRequirements)) {
+  const checkedRequirements = value.checkedRequirements;
+  if (!isRecord(checkedRequirements)) {
     issues.push("checkedRequirements must be an object");
   } else {
     for (const key of CHECKED_REQUIREMENT_KEYS) {
-      if (typeof value.checkedRequirements[key] !== "boolean") {
+      if (typeof checkedRequirements[key] !== "boolean") {
         issues.push(`checkedRequirements.${key} must be boolean`);
       }
     }
     if (
       value.exactContractSatisfied === true &&
-      CHECKED_REQUIREMENT_KEYS.some((key) => value.checkedRequirements[key] !== true)
+      CHECKED_REQUIREMENT_KEYS.some((key) => checkedRequirements[key] !== true)
     ) {
       issues.push("exactContractSatisfied requires every checked requirement to be true");
     }

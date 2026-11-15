@@ -366,7 +366,7 @@ export const isCasimirMaterialReceipt = (
     Array.isArray(record.literatureRefs) &&
     record.literatureRefs.length === CASIMIR_MATERIAL_RECEIPT_LITERATURE_REFS.length &&
     CASIMIR_MATERIAL_RECEIPT_LITERATURE_REFS.every(
-      (entry, index) => record.literatureRefs?.[index] === entry,
+      (entry, index) => (record.literatureRefs as readonly unknown[])?.[index] === entry,
     ) &&
     claimBoundary?.diagnosticOnly === true &&
     claimBoundary?.idealCasimirDoesNotValidateTileSource === true

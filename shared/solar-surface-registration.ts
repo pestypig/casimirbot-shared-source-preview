@@ -44,6 +44,11 @@ function pixelMatrixDegPerPixel(header:Header):[[number,number],[number,number]]
   return [[cdelt1*pc(1,1),cdelt1*pc(1,2)],[cdelt2*pc(2,1),cdelt2*pc(2,2)]];
 }
 
+/** Linear WCS matrix for small image-plane residuals, in degrees per FITS pixel. */
+export function solarWcsPixelMatrixDegrees(header:Header):[[number,number],[number,number]]{
+  return pixelMatrixDegPerPixel(header);
+}
+
 /** Project Carrington sphere-chart points through one native helioprojective TAN WCS. */
 export function solarSurfaceImageMapFromWcs(
   chart:SurfaceChart,

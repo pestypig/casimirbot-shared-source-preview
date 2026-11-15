@@ -40,5 +40,10 @@ export const nativeRoomInstructionCatalogSchema = z.object({
   selection_ref: z.string().min(3).max(320), selection_revision: z.number().int().positive(),
   task_label: z.string().min(1).max(320),
   captures: z.array(hostedRoomHandoffEvidenceSchema).max(20),
+  minecraft_world_pairs: z.array(z.object({
+    hosted_source_binding_id: z.string().min(1).max(180),
+    local_environment_binding_id: z.string().min(1).max(320),
+    world_id: z.string().min(1).max(200),
+  }).strict()).max(16).default([]),
   raw_content_included: z.literal(false), dispatch_authority: z.literal(false),
 }).strict();

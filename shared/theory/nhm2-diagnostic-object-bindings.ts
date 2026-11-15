@@ -11,6 +11,8 @@ export type Nhm2DiagnosticObjectBindingInput = {
   E_cycle?: number;
   T_cycle?: number;
   P_avg?: number;
+  T00_wall_required?: number;
+  T00_wall_available?: number;
   source_required?: number;
   source_available?: number;
   R_source?: number;
@@ -38,6 +40,8 @@ export function buildNhm2DiagnosticObjectBindings(
     E_cycle: input.E_cycle,
     T_cycle: input.T_cycle,
     P_avg: input.P_avg,
+    T00_wall_required: input.T00_wall_required,
+    T00_wall_available: input.T00_wall_available,
     source_required: input.source_required,
     source_available: input.source_available,
     R_source: input.R_source,
@@ -61,6 +65,8 @@ export function buildNhm2DiagnosticObjectBindings(
       E_cycle: input.E_cycle ?? null,
       T_cycle: input.T_cycle ?? null,
       P_avg: input.P_avg ?? null,
+      T00_wall_required: input.T00_wall_required ?? null,
+      T00_wall_available: input.T00_wall_available ?? null,
       source_required: input.source_required ?? null,
       source_available: input.source_available ?? null,
       R_source: input.R_source ?? null,
@@ -78,6 +84,8 @@ export function buildNhm2DiagnosticObjectBindings(
       E_cycle: "J",
       T_cycle: "s",
       P_avg: "W",
+      T00_wall_required: "J/m^3",
+      T00_wall_available: "J/m^3",
       source_required: "J/m^3",
       source_available: "J/m^3",
       R_source: "J/m^3",

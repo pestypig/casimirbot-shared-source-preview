@@ -6,6 +6,7 @@ import {
   type TheoryBadgeV1,
 } from "../contracts/theory-badge-graph.v1";
 import { HELIX_CALCULATOR_SETUP_CONTEXT_SCHEMA } from "../helix-calculator-setup-context";
+import { PHYSICS_GLYPH_V2_BADGES, PHYSICS_GLYPH_V2_EDGES } from "./physics-glyph-language-v2-badges";
 import {
   FIRST_PRINCIPLES_THEORY_BADGES,
   FIRST_PRINCIPLES_THEORY_EDGES,
@@ -106,12 +107,25 @@ import {
 import {
   buildAtomicRadiationStateTheoryBadgesV1,
 } from "./atomic-radiation-state-theory-badges";
+import { ATOMIC_EMISSION_HYDROGEN_BADGES, ATOMIC_EMISSION_HYDROGEN_EDGES } from "./atomic-emission-hydrogen-theory-badges";
+import { ATOMIC_PROCEDURAL_E1_BADGES, ATOMIC_PROCEDURAL_E1_EDGES } from "./atomic-procedural-e1-theory-badges";
+import { HYDROGEN_GAS_RESPONSE_BADGES, HYDROGEN_GAS_RESPONSE_EDGES } from "./hydrogen-gas-response-theory-badges";
 import {
   buildFoundationalPhysicsBridgeTheoryBadgesV1,
 } from "./foundational-physics-bridge-theory-badges";
 import { buildFerrofluidThermalApparatusBadgesV1 } from "./ferrofluid-thermal-apparatus-theory-badges";
+import { FERROFLUID_EXTERIOR_FIELD_BADGES, FERROFLUID_EXTERIOR_FIELD_EDGES } from "./ferrofluid-exterior-field-theory-badges";
 import { buildRelationalOrientationBadgesV1 } from "./relational-orientation-theory-badges";
 import { buildQcdSpinCorrelationBadgesV1 } from "./qcd-spin-correlation-theory-badges";
+import { ONE_ELECTRON_5D_SPIN_BADGES, ONE_ELECTRON_5D_SPIN_EDGES } from "./one-electron-5d-spin-theory-badges";
+import { ELECTRON_R2_NEUTRINO_BRIDGE_BADGES, ELECTRON_R2_NEUTRINO_BRIDGE_EDGES } from "./electron-r2-neutrino-bridge-theory-badges";
+import { QUANTUM_ENTANGLEMENT_CAUSAL_INFORMATION_BADGES, QUANTUM_ENTANGLEMENT_CAUSAL_INFORMATION_EDGES } from "./quantum-entanglement-causal-information-theory-badges";
+import { GEOMAGNETIC_RADICAL_PAIR_BADGES, GEOMAGNETIC_RADICAL_PAIR_EDGES } from "./geomagnetic-radical-pair-theory-badges";
+import { ELECTRON_FUSION_DIPOLE_BADGES, ELECTRON_FUSION_DIPOLE_EDGES } from "./electron-fusion-dipole-theory-badges";
+import { ELECTRON_NEUTRON_BETA_BADGES, ELECTRON_NEUTRON_BETA_EDGES } from "./electron-neutron-beta-theory-badges";
+import { ELECTRON_NEUTRON_BOUND_BETA_BADGES, ELECTRON_NEUTRON_BOUND_BETA_EDGES } from "./electron-neutron-bound-beta-theory-badges";
+import { SOLAR_TSI_NEUTRINO_OBSERVABLE_BADGES, SOLAR_TSI_NEUTRINO_OBSERVABLE_EDGES } from "./solar-tsi-neutrino-observable-badges";
+import { GP_CROSS_SCALE_CONGRUENCE_BADGES, GP_CROSS_SCALE_CONGRUENCE_EDGES } from "./gp-cross-scale-congruence-theory-badges";
 
 const DIAGNOSTIC_BOUNDARY: TheoryBadgeClaimBoundaryV1 = {
   diagnosticOnly: true,
@@ -997,7 +1011,7 @@ export function buildHelixTheoryBadgeGraphV1(): TheoryBadgeGraphV1 {
     graphId: "nhm2-theory-badge-graph",
     title: "Helix Theory Badge Graph",
     description:
-      "Diagnostic physics theory badges, scalar calculator loadouts, unit signatures, runtime references, NHM2 full-solve tensor/observer/closure provenance, and claim boundaries for relativity history, NHM2, StarSim, cosmic distance ladder, solar spectrum, solar/stellar reference, native-resolution solar KHI and nanoflare diagnostics, ferrofluid thermal apparatus, relational orientation and tidal alignment, stellar spectroscopy, astrochemistry/prebiotic, pre-boundary bioenergetics, viability regulation, low-temperature quantum bounds, evolutionary biophysics, Casimir cavity, tokamak plasma, galactic dynamics, electromagnetic source coupling, bosonic dark-matter screens, and curvature/collapse contexts.",
+      "Diagnostic physics theory badges, scalar calculator loadouts, unit signatures, runtime references, NHM2 full-solve tensor/observer/closure provenance, and claim boundaries for relativity history, NHM2, StarSim, cosmic distance ladder, solar spectrum, solar/stellar reference, native-resolution solar KHI and nanoflare diagnostics, ferrofluid thermal and exterior-field apparatus, relational orientation and tidal alignment, quantum entanglement and causal information, electron-field fusion and local dipole phase comparisons, synthetic geomagnetic radical-pair spin chemistry, stellar spectroscopy, astrochemistry/prebiotic, pre-boundary bioenergetics, viability regulation, low-temperature quantum bounds, evolutionary biophysics, Casimir cavity, tokamak plasma, galactic dynamics, electromagnetic source coupling, bosonic dark-matter screens, and curvature/collapse contexts.",
     badges: [
       ...FIRST_PRINCIPLES_THEORY_BADGES,
       ...relativityHistory.badges,
@@ -1032,10 +1046,24 @@ export function buildHelixTheoryBadgeGraphV1(): TheoryBadgeGraphV1 {
       ...collectiveModeSynchrony.badges,
       ...crossScaleConnectiveTissue.badges,
       ...atomicRadiationStates.badges,
+      ...ATOMIC_EMISSION_HYDROGEN_BADGES,
+      ...ATOMIC_PROCEDURAL_E1_BADGES,
+      ...HYDROGEN_GAS_RESPONSE_BADGES,
       ...foundationalPhysicsBridges.badges,
+      ...PHYSICS_GLYPH_V2_BADGES,
       ...ferrofluidThermalApparatus.badges,
+      ...FERROFLUID_EXTERIOR_FIELD_BADGES,
       ...relationalOrientation.badges,
       ...qcdSpinCorrelation.badges,
+      ...ONE_ELECTRON_5D_SPIN_BADGES,
+      ...ELECTRON_R2_NEUTRINO_BRIDGE_BADGES,
+      ...QUANTUM_ENTANGLEMENT_CAUSAL_INFORMATION_BADGES,
+      ...GEOMAGNETIC_RADICAL_PAIR_BADGES,
+      ...ELECTRON_FUSION_DIPOLE_BADGES,
+      ...ELECTRON_NEUTRON_BETA_BADGES,
+      ...ELECTRON_NEUTRON_BOUND_BETA_BADGES,
+      ...SOLAR_TSI_NEUTRINO_OBSERVABLE_BADGES,
+      ...GP_CROSS_SCALE_CONGRUENCE_BADGES,
     ],
     edges: [
       ...FIRST_PRINCIPLES_THEORY_EDGES,
@@ -1071,10 +1099,24 @@ export function buildHelixTheoryBadgeGraphV1(): TheoryBadgeGraphV1 {
       ...collectiveModeSynchrony.edges,
       ...crossScaleConnectiveTissue.edges,
       ...atomicRadiationStates.edges,
+      ...ATOMIC_EMISSION_HYDROGEN_EDGES,
+      ...ATOMIC_PROCEDURAL_E1_EDGES,
+      ...HYDROGEN_GAS_RESPONSE_EDGES,
       ...foundationalPhysicsBridges.edges,
+      ...PHYSICS_GLYPH_V2_EDGES,
       ...ferrofluidThermalApparatus.edges,
+      ...FERROFLUID_EXTERIOR_FIELD_EDGES,
       ...relationalOrientation.edges,
       ...qcdSpinCorrelation.edges,
+      ...ONE_ELECTRON_5D_SPIN_EDGES,
+      ...ELECTRON_R2_NEUTRINO_BRIDGE_EDGES,
+      ...QUANTUM_ENTANGLEMENT_CAUSAL_INFORMATION_EDGES,
+      ...GEOMAGNETIC_RADICAL_PAIR_EDGES,
+      ...ELECTRON_FUSION_DIPOLE_EDGES,
+      ...ELECTRON_NEUTRON_BETA_EDGES,
+      ...ELECTRON_NEUTRON_BOUND_BETA_EDGES,
+      ...SOLAR_TSI_NEUTRINO_OBSERVABLE_EDGES,
+      ...GP_CROSS_SCALE_CONGRUENCE_EDGES,
     ],
   });
 }

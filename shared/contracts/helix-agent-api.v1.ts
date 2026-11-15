@@ -305,6 +305,7 @@ export const helixAgentApiErrorCodeSchema = z.enum([
   "host_not_allowed",
   "https_required",
   "scope_policy_not_configured",
+  "native_mcp_client_identity_unavailable",
   "internal_error",
 ]);
 

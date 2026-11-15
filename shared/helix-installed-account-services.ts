@@ -1,4 +1,5 @@
 import { z } from "zod";
+import type { HelixAccountType } from "./helix-account-session";
 
 export const HELIX_INSTALLED_ACCOUNT_SERVICES_SCHEMA =
   "helix.installed_account_services.v1" as const;
@@ -36,7 +37,7 @@ export const helixInstalledAccountServicesSchema = z.object({
   ok: z.literal(true),
   generated_at: z.string().datetime(),
   profile_ref: z.string().min(1).max(240),
-  account_type: z.literal("developer"),
+  account_type: z.enum(["developer", "user"]),
   runtime: z.object({
     surface: z.literal("desktop_native"),
     private_service: z.literal("ready"),
@@ -89,6 +90,7 @@ export type HelixInstalledAccountServices = z.infer<
 
 export const buildHelixInstalledAccountServices = (input: {
   profileRef: string;
+  accountType: HelixAccountType;
   providerCredentialBrokerReady: boolean;
   now?: Date;
 }): HelixInstalledAccountServices => helixInstalledAccountServicesSchema.parse({
@@ -96,7 +98,7 @@ export const buildHelixInstalledAccountServices = (input: {
   ok: true,
   generated_at: (input.now ?? new Date()).toISOString(),
   profile_ref: input.profileRef,
-  account_type: "developer",
+  account_type: input.accountType,
   runtime: {
     surface: "desktop_native",
     private_service: "ready",

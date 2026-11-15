@@ -2615,6 +2615,32 @@ export const movementEpisodePayloadSchema = z.object({
 });
 export type MovementEpisodePayload = z.infer<typeof movementEpisodePayloadSchema>;
 
+const uncertifiedEpisodePayloadSchema = z.object({
+  episodeId: z.string(),
+  traceId: z.string().optional(),
+  certification: z.literal("uncertified"),
+  certificateRefs: z.tuple([]),
+  primitivePath: z.array(z.string()).default([]),
+  metrics: movementEpisodeMetricsSchema,
+  events: z.array(movementEpisodeEventSchema).default([]),
+  replaySeed: z.string().optional(),
+  notes: z.array(z.string()).optional(),
+}).strict();
+// Local navigation updates a display model, not a measured or gated actuator.
+// Keep its diagnostic data separate from certificate-linked robotics episodes.
+export const navigationDiagnosticPayloadSchema = uncertifiedEpisodePayloadSchema.extend({
+  provenanceClass: z.literal("navigation.local-model"),
+});
+export type NavigationDiagnosticPayload = z.infer<typeof navigationDiagnosticPayloadSchema>;
+
+// Retargeting segments submitted frames into a plan. It does not execute that
+// plan or obtain the certificate required by a robotics movement episode.
+export const demonstrationRetargetDiagnosticPayloadSchema = uncertifiedEpisodePayloadSchema.extend({
+  provenanceClass: z.literal("demonstration.submitted-frames"),
+  kinematicValidity: z.object({ ok: z.boolean(), violations: z.array(z.string()) }),
+});
+export type DemonstrationRetargetDiagnosticPayload = z.infer<typeof demonstrationRetargetDiagnosticPayloadSchema>;
+
 export const replaySummaryProvenanceSchema = z.object({
   provenanceClass: z.enum(["robotics.demonstration", "robotics.hardware", "robotics.simulation"]),
   sensorChannelCoverage: z.array(z.string()).min(1),
@@ -2632,8 +2658,27 @@ export const trainingTracePayloadSchema = z.discriminatedUnion("kind", [
   }),
   z.object({ kind: z.literal("dataset_export"), data: agiDatasetExportSchema }),
   z.object({ kind: z.literal("movement_episode"), data: movementEpisodePayloadSchema }),
+  z.object({ kind: z.literal("navigation_diagnostic"), data: navigationDiagnosticPayloadSchema }),
+  z.object({ kind: z.literal("demonstration_retarget_diagnostic"), data: demonstrationRetargetDiagnosticPayloadSchema }),
 ]);
 export type TrainingTracePayload = z.infer<typeof trainingTracePayloadSchema>;
+
+export const refineUncertifiedDiagnosticTrace = (
+  trace: { payload?: { kind: string }; pass: boolean; certificate?: unknown; source?: { proxy?: boolean } },
+  context: z.RefinementCtx,
+): void => {
+  if (trace.payload?.kind !== "navigation_diagnostic" &&
+      trace.payload?.kind !== "demonstration_retarget_diagnostic") return;
+  if (trace.pass !== false) {
+    context.addIssue({ code: z.ZodIssueCode.custom, path: ["pass"], message: "Uncertified diagnostics cannot assert a gate pass" });
+  }
+  if (trace.certificate !== undefined) {
+    context.addIssue({ code: z.ZodIssueCode.custom, path: ["certificate"], message: "Uncertified diagnostics cannot carry a certificate" });
+  }
+  if (trace.source?.proxy !== true) {
+    context.addIssue({ code: z.ZodIssueCode.custom, path: ["source", "proxy"], message: "Uncertified diagnostics must identify their model source" });
+  }
+};
 
 export const trainingTraceSchema = z.object({
   kind: z.literal("training-trace"),
@@ -2656,7 +2701,7 @@ export const trainingTraceSchema = z.object({
   payload: trainingTracePayloadSchema.optional(),
   eventRefs: z.array(z.string()).optional(),
   notes: z.array(z.string()).optional(),
-});
+}).superRefine(refineUncertifiedDiagnosticTrace);
 export type TrainingTraceRecord = z.infer<typeof trainingTraceSchema>;
 
 export const adapterActionSchema = z
