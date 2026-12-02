@@ -1,0 +1,14 @@
+{
+  "canonical_commit": "dea42c253d0b996d0766855790ea25a0cff62e3e",
+  "scope": "Shared schemas for reviewed Minecraft chest transfers and the bounded Responses action menu. Provider credentials and the native bridge are outside this preview.",
+  "files": [
+    {
+      "path": "shared/helix-companion-resident-provider-request.ts",
+      "sha256": "adf7aeb7349c352cbe66b2d496b528b90ad385c1c1bcd3c87b1fd38a6642f774"
+    },
+    {
+      "path": "shared/helix-setup-contract-intent.ts",
+      "sha256": "a0eeaa3e6abc3b579485a1a4022f5869d5581a610926c7f5161522cc720196f1"
+    }
+  ]
+}
