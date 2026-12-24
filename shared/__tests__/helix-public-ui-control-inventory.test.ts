@@ -13,6 +13,7 @@ import {
 import { HELIX_PUBLIC_UI_CONTROL_CATALOG } from "../helix-public-ui-control-catalog.generated";
 import {
   buildHelixPublicUiControlInventory,
+  assertPublishableControls,
   HELIX_PUBLIC_UI_SOURCE_SCOPES,
 } from "../../scripts/lib/helix-public-ui-control-inventory";
 
@@ -58,18 +59,25 @@ describe("Helix public UI control inventory", () => {
     );
 
     expect(new Set(ids).size).toBe(ids.length);
+    assertPublishableControls(inventory);
+    const first = inventory[0];
+    expect(() => assertPublishableControls([first, first])).toThrow(/Duplicate public control/);
+    expect(() => assertPublishableControls([{ ...first, locator_kind: "label" }])).toThrow(/Missing explicit/);
+    expect(() => assertPublishableControls([{ ...first, interaction_classification_source: "mechanical_default" }])).toThrow(/Missing explicit/);
+    expect(() => assertPublishableControls([{ ...first, authority_classification_source: "surface_default" }])).toThrow(/Missing explicit/);
     expect(surfaceCounts).toEqual({
-  "helix.ask": 124,
-  "helix.ask.shared_live_room": 252,
+  "helix.ask": 201,
+  "helix.ask.shared_live_room": 259,
   "workstation.mobile_launcher": 17,
-  "workstation.panel.account-session": 62,
-  "workstation.panel.agent-access": 128,
+  "workstation.panel.account-session": 117,
+  "workstation.panel.agent-access": 139,
   "workstation.panel.agi-task-history": 2,
   "workstation.panel.docs-viewer": 14,
   "workstation.panel.image-lens": 35,
   "workstation.panel.local-harness": 2,
   "workstation.panel.moral-graph": 7,
   "workstation.panel.narrator": 7,
+  "workstation.panel.organic-interfaces": 31,
   "workstation.panel.postulate-board": 2,
   "workstation.panel.scientific-calculator": 33,
   "workstation.panel.theory-badge-graph": 61,
@@ -178,15 +186,15 @@ describe("Helix public UI control inventory", () => {
     expect(inventory.some((entry) => entry.source_path.endsWith("ScientificCalculatorLiveSourceControls.tsx"))).toBe(true);
     expect(inventory.some((entry) => entry.source_path.endsWith("TheoryAchievementMap.tsx"))).toBe(true);
     expect(interactionCounts).toEqual({
-  "act": 202,
-  "configure": 246,
-  "human_only": 274,
-  "navigate": 42,
-  "observe": 20
+  "act": 216,
+  "configure": 311,
+  "human_only": 340,
+  "navigate": 60,
+  "observe": 38
 });
     expect(authorityCounts).toEqual({
-  "blocked_pending_contract": 249,
-  "client_local": 532,
+  "blocked_pending_contract": 326,
+  "client_local": 636,
   "route_owned": 3
 });
     expect(
@@ -281,7 +289,7 @@ describe("Helix public UI control inventory", () => {
       ...(entry.route_contract_id ? { route_contract_id: entry.route_contract_id } : {}),
     }));
     expect(HELIX_PUBLIC_UI_CONTROL_CATALOG).toEqual(inventoryProjection);
-    expect(HELIX_PUBLIC_UI_CONTROL_CATALOG).toHaveLength(784);
+    expect(HELIX_PUBLIC_UI_CONTROL_CATALOG).toHaveLength(965);
     expect(
       HELIX_PUBLIC_UI_CONTROL_CATALOG.every((entry) =>
         Object.keys(entry).every((key) => [

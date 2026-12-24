@@ -1,0 +1,18 @@
+{
+  "canonical_commit": "af2d3b3ecfd0f5b79875bb7618bde585885d0c2a",
+  "scope": "Control inventory and panel identifiers",
+  "files": [
+    {
+      "path": "shared/__tests__/helix-public-ui-control-inventory.test.ts",
+      "sha256": "30701e0c97c578c5aae0f02b3fa268f874a60335abce0512f764273e8bd096e2"
+    },
+    {
+      "path": "shared/helix-plan.ts",
+      "sha256": "240649c123c3d21e194fd83180d589f56cf9e03e7f91fa85e529e5db5a4eb312"
+    },
+    {
+      "path": "shared/helix-workstation-panel-ids.generated.ts",
+      "sha256": "2b723e0cfa03d7c44159557abb07ca66b97a5d0e1ffbba1bd640c2ca56411a5a"
+    }
+  ]
+}

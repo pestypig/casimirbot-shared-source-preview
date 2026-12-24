@@ -1,3 +1,7 @@
+## Control inventory and panel identifiers · December 24, 2026
+
+These [selected revisions](SOURCE_ADDENDUM_ALPHA105_SELECTION.json) match canonical commit `af2d3b3ecfd0f5b79875bb7618bde585885d0c2a`. The inventories below still apply to all other paths. This excerpt omits dependencies including private host services, additional shared modules and runtime assets. It cannot build the product on its own. Source availability does not grant access to a device or prove release acceptance.
+
 ## Observer grid source split · December 24, 2026
 
 The finite grid calculation previously in the NHM2 command-line tool now lives in a shared module. The [selected file](SOURCE_ADDENDUM_OBSERVER_GRID_SPLIT.json) matches canonical commit `5ed5386c7df2afde78fed6774aa6d07bdb6b5094`. See the [other half of the split](https://github.com/pestypig/casimirbot-nhm2-tools-source-preview). Other files keep their recorded revisions. These source excerpts omit inputs and dependencies. No calculation, proof or physical validation accompanies this change.

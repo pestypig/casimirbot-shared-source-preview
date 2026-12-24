@@ -2,7 +2,7 @@ import { z } from "zod";
 
 export const HELIX_PLAN_VERSION = "1.0" as const;
 
-const peakSchema = z
+export const peakSchema = z
   .object({
     f: z.number().min(5).max(20_000),
     q: z.number().min(0.1).max(50),
