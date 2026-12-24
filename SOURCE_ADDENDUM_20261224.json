@@ -1,0 +1,10 @@
+{
+  "canonical_commit": "5ed5386c7df2afde78fed6774aa6d07bdb6b5094",
+  "scope": "Companion planning request schemas",
+  "files": [
+    {
+      "path": "shared/helix-companion-resident-provider-request.ts",
+      "sha256": "5b029e98a8ca6ca9631d02216cbf6b5a8ad2948312ca80fc39292fee595c20d8"
+    }
+  ]
+}
