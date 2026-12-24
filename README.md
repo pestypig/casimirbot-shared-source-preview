@@ -1,3 +1,7 @@
+## Observer grid source split · December 24, 2026
+
+The finite grid calculation previously in the NHM2 command-line tool now lives in a shared module. The [selected file](SOURCE_ADDENDUM_OBSERVER_GRID_SPLIT.json) matches canonical commit `5ed5386c7df2afde78fed6774aa6d07bdb6b5094`. See the [other half of the split](https://github.com/pestypig/casimirbot-nhm2-tools-source-preview). Other files keep their recorded revisions. These source excerpts omit inputs and dependencies. No calculation, proof or physical validation accompanies this change.
+
 ## Companion planning request schemas · December 24, 2026
 
 The [selected files](SOURCE_ADDENDUM_20261224.json) match canonical commit `5ed5386c7df2afde78fed6774aa6d07bdb6b5094`. All other files retain their earlier revisions. This partial source preview omits parts of the application, runtime dependencies and media. It does not establish release approval, hardware safety or live service access.

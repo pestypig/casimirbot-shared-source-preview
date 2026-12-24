@@ -1,0 +1,10 @@
+{
+  "canonical_commit": "5ed5386c7df2afde78fed6774aa6d07bdb6b5094",
+  "scope": "Observer grid source extraction only",
+  "files": [
+    {
+      "path": "shared/nhm2-observer-grid.v1.ts",
+      "sha256": "8f16327243d06499ff0693a82c6d2cf9657cfc5aabee586c7c17b80baa2f90dc"
+    }
+  ]
+}
